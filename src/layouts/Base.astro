@@ -37,16 +37,16 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
       (function () {
         var h = document.documentElement;
         h.classList.add('js');
-        try {
-          var y = localStorage.getItem('yazi'); if (y && y !== '0') h.dataset.yazi = y;
-          if (localStorage.getItem('kontrast') === 'yuksek') h.dataset.kontrast = 'yuksek';
-          ['baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik'].forEach(function (k) {
-            if (localStorage.getItem(k) === '1') h.classList.add(k);
-          });
-          var m = localStorage.getItem('hareket');
-          if (m === 'kapali' || (!m && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('hareketsiz');
-          else if (m === 'acik') h.classList.add('hareket-acik');
-        } catch (e) {}
+        // Depolama kapalıysa (gizli pencere, gömülü çerçeve) ayar yok sayılır; sistem tercihi yine uygulanır
+        var oku = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var y = oku('yazi'); if (y && y !== '0') h.dataset.yazi = y;
+        if (oku('kontrast') === 'yuksek') h.dataset.kontrast = 'yuksek';
+        ['baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik'].forEach(function (k) {
+          if (oku(k) === '1') h.classList.add(k);
+        });
+        var m = oku('hareket');
+        if (m === 'kapali' || (!m && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('hareketsiz');
+        else if (m === 'acik') h.classList.add('hareket-acik');
         // Sayfa geçişi: hareketsiz modda atla; açılış dairesi tıklanan noktadan başlasın
         addEventListener('pagereveal', function (e) {
           var vt = e.viewTransition;
