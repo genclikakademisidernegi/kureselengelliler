@@ -589,7 +589,10 @@ async function baslat() {
   // Başlık yazı tipi yüklenmeden ölçüm alınırsa imleçler yanlış yere gider
   await Promise.race([document.fonts?.ready ?? Promise.resolve(), bekle(600)]);
   if (!hareketVar() || ctx) return;
-  const gec = performance.now() > 2300; // yedek CSS gösterimi devreye girdiyse girişi yeniden oynatma
+  // Yedek CSS gösterimi (2,5 sn) içeriği açmaya başladıysa girişi yeniden oynatma.
+  // Saat yerine görünürlüğe bakılır: sunucu yavaşsa yedek sayaç da geç başlar.
+  const ornek = hero?.querySelector<HTMLElement>('.h-gir');
+  const gec = ornek ? parseFloat(getComputedStyle(ornek).opacity) > 0.05 : true;
   const asagida = hero ? scrollY > hero.offsetHeight * 0.6 : true;
   hareketiKur(!gec && !asagida);
 }
