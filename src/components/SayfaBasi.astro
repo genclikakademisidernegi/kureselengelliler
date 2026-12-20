@@ -1,7 +1,15 @@
 ---
+// İç sayfa başlığı: nokta ızgaralı tuval, sayfa simgesi ve başlığı seçen bir imleç.
+// Simgenin view-transition adı, ana sayfadaki aynı simgeyle sayfa geçişinde birleşmesini sağlar.
+import Icon from './Icon.astro';
+import Imlec from './Imlec.astro';
 import { url } from '../lib/util';
-interface Props { title: string; aciklama?: string; kirinti?: { title: string; href?: string }[] }
-const { title, aciklama, kirinti = [] } = Astro.props;
+import { sayfaIkonu } from '../data/menu';
+interface Props { title: string; aciklama?: string; kirinti?: { title: string; href?: string }[]; ikon?: string; renk?: string }
+const { title, aciklama, kirinti = [], ikon, renk } = Astro.props;
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const yol = Astro.url.pathname.slice(BASE.length) || '/';
+const si = sayfaIkonu(yol);
 ---
 <div class="sayfa-bas">
   <div class="kap">
@@ -12,7 +20,10 @@ const { title, aciklama, kirinti = [] } = Astro.props;
         <li aria-current="page">{title}</li>
       </ol>
     </nav>
-    <h1>{title}</h1>
+    <div class="sb-baslik">
+      <span class={`ikon-kutu sb-ikon renk-${renk ?? si.renk}`} style={si.vt && !ikon ? `view-transition-name: ${si.vt}` : undefined} aria-hidden="true"><Icon name={ikon ?? si.ikon} size={28} /></span>
+      <h1><span class="sb-h1">{title}<span class="secim-kutu" data-ad="Başlık" aria-hidden="true"><i></i><i></i><i></i><i></i></span><Imlec ad="Sen" renk="mor" class="sb-imlec" /></span></h1>
+    </div>
     {aciklama && <p>{aciklama}</p>}
     <slot />
   </div>

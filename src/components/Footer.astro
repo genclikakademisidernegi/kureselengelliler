@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Braille from './Braille.astro';
 import site from '../data/site.json';
 import { blogUrl } from '../data/menu';
 import { url } from '../lib/util';
@@ -53,6 +54,10 @@ const tel = site.contact.phone.replace(/\s/g, '');
           <li><a href={url('/proje-basvuru/')}>Proje başvuru formu</a></li>
         </ul>
       </div>
+    </div>
+    <div class="alt-braille">
+      <Braille kelime="birlikte" />
+      <p>Braille alfabesiyle: “birlikte”</p>
     </div>
     <p class="dev-yazi" aria-hidden="true">KGED</p>
     <div class="telif">

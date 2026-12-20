@@ -100,3 +100,28 @@ export const rehberKonulari = [
 export function hazirlanan() {
   return kurumsal.flatMap((g) => g.ogeler.filter((o) => !o.hazir).map((o) => ({ ...o, grup: g })));
 }
+
+/** İç sayfa başlıklarında gösterilen simge. `vt`, ana sayfadaki aynı simgeyle sayfa geçişinde birleşir. */
+export const sayfaIkonlari: Record<string, { ikon: string; renk: string; vt?: string }> = {
+  '/avrupa-firsatlari/': { ikon: 'globe', renk: 'mor', vt: 'ikon-firsat' },
+  '/projeler/': { ikon: 'rocket', renk: 'yesil', vt: 'ikon-proje' },
+  '/engelli-haklari-rehberi/': { ikon: 'scale', renk: 'turuncu', vt: 'ikon-rehber' },
+  '/ekibimiz/': { ikon: 'users', renk: 'mavi', vt: 'ikon-ekip' },
+  '/eurodesk/': { ikon: 'compass', renk: 'sari', vt: 'ikon-eurodesk' },
+  '/blog/': { ikon: 'pen', renk: 'pembe', vt: 'ikon-blog' },
+  '/haberler/': { ikon: 'news', renk: 'mavi' },
+  '/iletisim/': { ikon: 'mail', renk: 'pembe' },
+  '/kurumsal/': { ikon: 'building', renk: 'mor' },
+  '/hakkinda/': { ikon: 'info', renk: 'sari' },
+  '/yonetim-kurulu/': { ikon: 'users', renk: 'mor' },
+  '/kurumsal-ortaklarimiz/': { ikon: 'handshake', renk: 'turuncu' },
+  '/uye-ol/': { ikon: 'idcard', renk: 'yesil' },
+  '/proje-basvuru/': { ikon: 'idea', renk: 'sari' },
+};
+
+export function sayfaIkonu(yol: string): { ikon: string; renk: string; vt?: string } {
+  if (sayfaIkonlari[yol]) return sayfaIkonlari[yol];
+  if (yol.startsWith('/haberler/') || yol.startsWith('/kategori/')) return { ikon: 'news', renk: 'mavi' };
+  for (const g of kurumsal) if (g.ogeler.some((o) => o.href === yol)) return { ikon: g.ikon, renk: g.renk };
+  return { ikon: 'file', renk: 'mor' };
+}

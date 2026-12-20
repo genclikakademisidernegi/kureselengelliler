@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Imlec from '../components/Imlec.astro';
+import Braille from '../components/Braille.astro';
+import CerceveAd from '../components/CerceveAd.astro';
 import FirsatKarti from '../components/FirsatKarti.astro';
 import site from '../data/site.json';
 import ekip from '../data/ekip.json';
@@ -9,6 +12,7 @@ import { rehberKonulari, blogUrl } from '../data/menu';
 import { haberler, kategoriSlug } from '../lib/icerik';
 import { acikFirsatlar, tur, kisaTarih, saltoKaynak } from '../lib/firsat';
 import { url, kucuk, srcset, tarih, isoTarih, ozet } from '../lib/util';
+import '../styles/ana-sayfa.css';
 
 const tum = await haberler();
 const blogYazilari = tum.filter((h) => h.data.blog);
@@ -21,6 +25,7 @@ const govdeOzeti = (b?: string) => (b ?? '').replace(/^(\s*(\*{1,3})[^\n]+?\2\s*
 
 const firsatlar = acikFirsatlar();
 const ilkFirsatlar = firsatlar.slice(0, 24);
+const erisilebilirTum = firsatlar.filter((f) => f.erisilebilir).length;
 const erisilebilirSayi = ilkFirsatlar.filter((f) => f.erisilebilir).length;
 const turSayilari = Object.entries(
   ilkFirsatlar.reduce<Record<string, number>>((a, f) => ((a[f.tur] = (a[f.tur] || 0) + 1), a), {})
@@ -30,34 +35,42 @@ const yil = new Date().getFullYear() - site.founded;
 const ekipSayisi = ekip.yonetimKurulu.length + ekip.ekip.length;
 const yuzler = [...ekip.yonetimKurulu, ...ekip.ekip].filter((k) => k.photo).slice(0, 4);
 
-const kelimeler = [
-  { t: 'Herkese' }, { t: 'eşit yaşam', vurgu: true }, { t: 'olanakları' }, { t: 'için' }, { t: 'birlikte' }, { t: 'üretiyoruz.' },
-];
-
+const kelimeler = ['Herkese', 'eşit yaşam', 'olanaklarını', 'birlikte', 'tasarlıyoruz.'];
 const fotolar = {
   ana: '/uploads/2025/07/WhatsApp-Image-2025-07-30-at-14.48.06.jpeg',
   yuvarlak: '/uploads/2026/03/WhatsApp-Image-2026-03-28-at-14.52.52.jpeg',
   kucuk: '/uploads/2025/08/IMG_7176-scaled.jpeg',
 };
 
-const vitrin = [
-  { ikon: 'volume', renk: 'mavi', baslik: 'Sesli okuma', metin: 'Sayfaları ya da seçtiğiniz metni Türkçe seslendirir; okunan bölüm vurgulanır.', grup: 'Görme' },
-  { ikon: 'contrast', renk: 'mor', baslik: 'Yüksek kontrast', metin: 'Siyah zemin, beyaz yazı ve sarı bağlantılarla az gören kullanıcılar için net görünüm.', grup: 'Görme' },
-  { ikon: 'text-size', renk: 'turuncu', baslik: 'Yazı büyütme', metin: 'Yazılar beş kademede büyür; sayfa düzeni bozulmadan okunur.', grup: 'Görme' },
-  { ikon: 'eye', renk: 'yesil', baslik: 'Okunaklı yazı tipi', metin: 'Az görenler için tasarlanan Atkinson Hyperlegible yazı tipini kullanıyoruz.', grup: 'Görme' },
-  { ikon: 'hand', renk: 'pembe', baslik: 'Türk İşaret Dili', metin: 'TİD anlatım videoları hazır olan sayfalarda yüzen bir pencerede açılır.', grup: 'İşitme' },
-  { ikon: 'cc', renk: 'sari', baslik: 'Altyazılar', metin: 'Tek dokunuşla sitedeki videolarda altyazılar her zaman açık kalır.', grup: 'İşitme' },
-  { ikon: 'cursor', renk: 'mavi', baslik: 'Klavyeyle tam erişim', metin: 'Tüm menüler ve düğmeler klavyeyle kullanılabilir; odak her zaman görünür.', grup: 'Hareket' },
-  { ikon: 'motion', renk: 'yesil', baslik: 'Hareketi durdurma', metin: 'Animasyonlar tek düğmeyle durur; cihazınızın “hareketi azalt” ayarına uyar.', grup: 'Odak' },
+const sayilar = [
+  { n: yil, ek: '+', etiket: 'yıllık deneyim', cerceve: 'Deneyim', renk: 'turuncu' },
+  { n: site.projeler.length, ek: '', etiket: 'öne çıkan proje', cerceve: 'Projeler', renk: 'yesil' },
+  { n: ekipSayisi, ek: '', etiket: 'kişilik ekip', cerceve: 'Ekip', renk: 'mor' },
+  { n: ortaklar.length, ek: '', etiket: 'kurumsal ortak', cerceve: 'Ortaklar', renk: 'mavi' },
+  firsatlar.length > 0
+    ? { n: firsatlar.length, ek: '', etiket: 'açık Avrupa fırsatı', cerceve: 'Canlı veri', renk: 'pembe' }
+    : { n: tum.length, ek: '', etiket: 'haber ve yazı', cerceve: 'Yazılar', renk: 'pembe' },
+];
+
+const projeler = site.projeler.slice(-4).reverse();
+const projeRenk = ['mor', 'yesil', 'turuncu', 'mavi'];
+
+const ozellikler = [
+  { ikon: 'volume', ad: 'Sesli okuma' },
+  { ikon: 'hand', ad: 'Türk İşaret Dili' },
+  { ikon: 'cc', ad: 'Altyazılar' },
+  { ikon: 'keyboard', ad: 'Klavyeyle tam erişim' },
+  { ikon: 'ruler', ad: 'Okuma çizgisi' },
+  { ikon: 'cursor', ad: 'Büyük imleç' },
 ];
 ---
 <Base>
-  <!-- ============ GİRİŞ ============ -->
-  <section class="hero" aria-labelledby="hero-baslik">
-    <div class="izgara-arkaplan" aria-hidden="true"></div>
+  <!-- ============ GİRİŞ: birlikte tasarlanan tuval ============ -->
+  <section class="hero" aria-labelledby="hero-baslik" data-hero>
+    <div class="hero-zemin" aria-hidden="true"></div>
     <div class="kap hero-izgara">
-      <div>
-        <a class="cip" href={url('/avrupa-firsatlari/')}>
+      <div class="hero-metin">
+        <a class="cip h-gir" href={url('/avrupa-firsatlari/')}>
           <span class="cip-nokta" aria-hidden="true"></span>
           {firsatlar.length > 0 ? `${firsatlar.length} açık Avrupa fırsatı · her gün güncelleniyor` : 'Herkes İçin Avrupa Fırsatları'}
           <Icon name="arrow" size={16} />
@@ -65,55 +78,79 @@ const vitrin = [
         <h1 id="hero-baslik">
           {kelimeler.map((k, i) => (
             <>
-              {k.vurgu ? (
-                <span class="kelime vurgu"><span style={`--k:${i}`}><span class="renkli">{k.t}</span></span><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 6, 160 4, 296 14" /></svg></span>
+              {i === 1 ? (
+                <span class="kelime vurgu"><span class="maske"><span class="ic renkli">{k}</span></span><span class="secim-kutu" data-ad="Vurgu" style="--sk: var(--pembe); --sk-metin: #0f1130" aria-hidden="true"><i></i><i></i><i></i><i></i></span><Imlec ad="Gönüllü" renk="pembe" class="imlec-gonullu" /></span>
               ) : (
-                <span class="kelime"><span style={`--k:${i}`}>{k.t}</span></span>
+                <span class="kelime"><span class="maske"><span class="ic">{k}</span></span></span>
               )}{' '}
             </>
           ))}
         </h1>
-        <p class="giris">{site.founded}’ten beri Bursa’dan; engelli bireylerin ve gençlerin kültür-sanat, spor, istihdam ve hak savunuculuğu alanlarında toplumsal yaşama eşit katılımı için ulusal ve uluslararası projeler yürütüyoruz.</p>
-        <div class="btn-grup">
-          <a class="btn btn-renkli" href={url('/avrupa-firsatlari/')}>Fırsatları keşfet <Icon name="arrow" size={18} /></a>
+        <p class="giris h-gir">{site.founded}’ten beri Bursa’dan; engelli bireylerin ve gençlerin kültür-sanat, spor, istihdam ve hak savunuculuğu alanlarında toplumsal yaşama eşit katılımı için ulusal ve uluslararası projeler yürütüyoruz.</p>
+        <div class="btn-grup h-gir">
+          <span class="cta-sar">
+            <a class="btn btn-renkli" href={url('/avrupa-firsatlari/')}>Fırsatları keşfet <Icon name="arrow" size={18} /></a>
+            <Imlec ad="Sen" renk="mor" class="imlec-sen" />
+          </span>
           <a class="btn btn-acik" href={url('/hakkinda/')}>Bizi tanıyın</a>
         </div>
-        <ul class="hero-ozellikler">
+        <ul class="hero-ozellikler h-gir">
           <li><Icon name="check" size={18} /> Eurodesk Türkiye temas noktası</li>
           <li><Icon name="check" size={18} /> Erasmus+ gençlik projeleri</li>
           <li><Icon name="check" size={18} /> Sesli okuma ve TİD desteği</li>
         </ul>
       </div>
 
-      <div class="kolaj">
-        <svg class="akis-cizgileri" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
-          <path style="stroke:var(--turuncu);opacity:.5" d="M-20 130 C 120 40, 260 230, 420 120 S 640 60, 640 210" />
-          <path style="stroke:var(--yesil);opacity:.45" d="M-20 320 C 140 400, 300 210, 460 330 S 620 430, 640 370" />
-          <path style="stroke:var(--mor);opacity:.45" d="M40 640 C 120 480, 320 560, 380 420 S 560 260, 640 300" />
-          <path style="stroke:var(--mavi);opacity:.4" d="M110 -20 C 170 140, 60 260, 210 380 S 330 520, 260 640" />
-          <path style="stroke:var(--pembe);opacity:.4" d="M640 520 C 520 450, 470 610, 320 640" />
-        </svg>
-        <div class="katman foto-1">
-          <div class="foto"><img src={kucuk(fotolar.ana, 960)} srcset={srcset(fotolar.ana)} sizes="(max-width: 980px) 90vw, 560px" alt="Tekerlekli sandalye dansı atölyesinde kollarını göğsünde birleştirerek hareket eden katılımcılar" fetchpriority="high" /></div>
+      <div class="hero-tuval">
+        <CerceveAd ad="Kapsayıcı gelecek" olcu="" class="h-gir" />
+        <div class="artboard">
+          <span class="artboard-cerceve" aria-hidden="true"></span>
+          <figure class="parca foto-ana" style="--d: 7px">
+            <img src={kucuk(fotolar.ana, 960)} srcset={srcset(fotolar.ana)} sizes="(max-width: 980px) 80vw, 480px" alt="Tekerlekli sandalye dansı atölyesinde kollarını göğsünde birleştirerek hareket eden katılımcılar" fetchpriority="high" />
+          </figure>
+          <figure class="parca foto-kucuk" style="--d: 22px">
+            <img src={kucuk(fotolar.kucuk, 480)} alt="Yeşeren Gençlik projesinde gençler dere kenarında doğa atölyesinde" />
+          </figure>
+          <figure class="parca foto-yuvarlak" style="--d: 16px">
+            <img src={kucuk(fotolar.yuvarlak, 480)} alt="Uluslararası gençlik değişimi katılımcıları, aralarında tekerlekli sandalye kullanan gençlerle toplu fotoğrafta" />
+            <span class="secim-kutu" style="--sk: var(--mavi)" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="olcu" data-olcu-hedef aria-hidden="true"></span>
+            <span class="kilavuz kilavuz-y" data-mesafe="24" aria-hidden="true"></span>
+            <span class="kilavuz kilavuz-x" data-mesafe="16" aria-hidden="true"></span>
+            <Imlec ad="Eğitmen" renk="mavi" class="imlec-egitmen" />
+          </figure>
+          <div class="parca not" style="--d: 26px">
+            <p class="not-yazi">Biz olmadan, bizler için asla.</p>
+            <Braille kelime="birlikte" harfli class="not-braille" />
+            <span class="sr-only">Notun altında Braille alfabesiyle “birlikte” yazıyor.</span>
+            <Imlec ad="Genç" renk="yesil" class="imlec-genc" />
+          </div>
+          <a class="parca bilesen" href={url('/eurodesk/')} style="--d: 12px">
+            <span class="bilesen-ikon" aria-hidden="true"><Icon name="instance" size={18} /></span>
+            <span><b>Eurodesk</b><small>Türkiye temas noktası</small></span>
+          </a>
+          <a class="parca yorum" href={url('/avrupa-firsatlari/')} style="--d: 18px">
+            <span class="yorum-pin" aria-hidden="true"><img src={url('/logo.png')} alt="" width="36" height="36" /></span>
+            <span class="yorum-balon">
+              <b>KGED <small>· şimdi</small></b>
+              <span>{erisilebilirTum > 0 ? `${erisilebilirTum} Avrupa etkinliği engelli katılımcılar için erişilebilir.` : 'Avrupa fırsatları her gün güncelleniyor.'}</span>
+              <u>Fırsatlara göz at</u>
+            </span>
+          </a>
         </div>
-        <div class="katman foto-2">
-          <div class="foto"><img src={kucuk(fotolar.yuvarlak, 480)} alt="Uluslararası gençlik değişimi katılımcıları, aralarında tekerlekli sandalye kullanan gençlerle toplu fotoğrafta" /></div>
-        </div>
-        <div class="katman foto-3">
-          <div class="foto"><img src={kucuk(fotolar.kucuk, 480)} alt="Yeşeren Gençlik projesinde gençler dere kenarında doğa atölyesinde" /></div>
-        </div>
-        <div class="yuzen yuzen-1" aria-hidden="true">
-          <span class="ikon-kutu renk-yesil"><Icon name="wheelchair" size={20} /></span>
-          <span>Erişilebilir etkinlikler<small>Herkes için tasarlanır</small></span>
-        </div>
-        <div class="yuzen yuzen-2" aria-hidden="true">
-          <span class="ikon-kutu renk-turuncu"><Icon name="award" size={20} /></span>
-          <span>{yil}+ yıl<small>sivil toplum deneyimi</small></span>
-        </div>
-        <div class="yuzen yuzen-3">
-          <span class="yildizlar" aria-hidden="true"><Icon name="star" size={20} /></span>
-          <span><a href={url('/eurodesk/')}>Eurodesk temas noktası</a><small>Avrupa fırsatlarında yanınızdayız</small></span>
-        </div>
+      </div>
+    </div>
+
+    <div class="kap hero-alt">
+      <div class="oynatici h-gir" role="group" aria-label="Giriş animasyonu ve erişilebilirlik">
+        <button type="button" class="oynat-dugme" data-oynat>
+          <span class="i-dur"><Icon name="pause" size={18} /></span><span class="i-oyna"><Icon name="play" size={18} /></span>
+          <span class="dugme-yazi" data-oynat-yazi>Durdur</span>
+        </button>
+        <button type="button" class="oynat-dugme" data-bastan><Icon name="reset" size={18} /><span class="dugme-yazi">Baştan oynat</span></button>
+        <span class="ayrac" aria-hidden="true"></span>
+        <button type="button" data-oku><Icon name="volume" size={18} /><span class="dugme-yazi">Sayfayı dinle</span></button>
+        <button type="button" data-panel-ac aria-haspopup="dialog" aria-controls="erisim-panel"><Icon name="access" size={18} /><span class="dugme-yazi">Erişilebilirlik</span></button>
       </div>
     </div>
   </section>
@@ -143,78 +180,122 @@ const vitrin = [
   </section>
 
   <!-- ============ RAKAMLAR ============ -->
-  <div class="kap">
-    <ul class="sayilar" data-say-grup aria-label="Rakamlarla derneğimiz">
-      <li><i style="background:var(--turuncu)"></i><b><span data-say={yil}>{yil}</span>+</b><span>yıllık deneyim</span></li>
-      <li><i style="background:var(--yesil)"></i><b><span data-say={site.projeler.length}>{site.projeler.length}</span></b><span>öne çıkan proje</span></li>
-      <li><i style="background:var(--mor)"></i><b><span data-say={ekipSayisi}>{ekipSayisi}</span></b><span>kişilik ekip</span></li>
-      <li><i style="background:var(--mavi)"></i><b><span data-say={ortaklar.length}>{ortaklar.length}</span></b><span>kurumsal ortak</span></li>
-      <li><i style="background:var(--pembe)"></i><b><span data-say={tum.length}>{tum.length}</span></b><span>haber ve yazı</span></li>
-    </ul>
-  </div>
+  <section class="sayilar-bolum" aria-labelledby="sayi-baslik">
+    <div class="kap">
+      <h2 id="sayi-baslik" class="sr-only">Rakamlarla derneğimiz</h2>
+      <ul class="sayilar">
+        {sayilar.map((s) => (
+          <li style={`--renk: var(--${s.renk})`}>
+            <CerceveAd ad={s.cerceve} />
+            <div class="sayi-kart">
+              <b><span class="sayac" data-sayac={s.n}>{s.n}</span>{s.ek}</b>
+              <span>{s.etiket}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-  <!-- ============ NELER YAPIYORUZ ============ -->
+  <!-- ============ ÇALIŞMA ALANLARIMIZ: çerçeveler ============ -->
   <section class="bolum" aria-labelledby="neler-baslik">
     <div class="kap">
-      <div class="bolum-bas" data-anim>
+      <div class="bolum-bas">
         <div>
-          <p class="ust-baslik">Neler yapıyoruz</p>
-          <h2 id="neler-baslik">Fırsatlara eşit erişim için çok yönlü çalışıyoruz</h2>
+          <p class="ust-baslik">Çalışma alanlarımız</p>
+          <h2 id="neler-baslik" data-satir>Fırsatlara eşit erişim için çok yönlü çalışıyoruz</h2>
         </div>
-        <p>Avrupa fırsatlarından hak savunuculuğuna, projelerden gençlerin kaleminden çıkan yazılara kadar her şey tek çatı altında.</p>
+        <p data-anim>Avrupa fırsatlarından hak savunuculuğuna, projelerden gençlerin kaleminden çıkan yazılara kadar her şey tek çatı altında.</p>
       </div>
       <ul class="bento">
-        <li class="bento-kutu b-genis b-mor" data-anim style="--sira:0">
-          <span class="buyuk-ikon" aria-hidden="true"><Icon name="globe" size={30} /></span>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url('/avrupa-firsatlari/')}>Herkes İçin Avrupa Fırsatları</a></h3>
-          <p>Erasmus+, Avrupa Dayanışma Programı (ESC) ve DiscoverEU fırsatlarını her gün güncel ve erişilebilir biçimde sunuyoruz.</p>
-          {firsatlar.length > 0 && (
-            <ul class="bento-liste">
-              {firsatlar.slice(0, 3).map((f) => (
-                <li><span lang="en">{ozet(f.baslik, 52)}</span><small>Son başvuru {kisaTarih(f.sonBasvuru)}</small></li>
-              ))}
-            </ul>
-          )}
-        </li>
-        <li class="bento-kutu b-uzun b-yesil" data-anim style="--sira:1">
-          <span class="buyuk-ikon" aria-hidden="true"><Icon name="rocket" size={30} /></span>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url('/projeler/')}>Projelerimiz</a></h3>
-          <p>Kültür-sanat, spor, istihdam ve sosyal girişimcilik alanlarında ulusal ve uluslararası projeler.</p>
-          <div class="bento-foto">
-            <img src={kucuk(site.projeler[5].cover, 480)} alt="" loading="lazy" />
-            <p class="rozet"><b data-say={site.projeler.length}>{site.projeler.length}</b><small>öne çıkan proje</small></p>
+        <li class="cerceve b-genis">
+          <CerceveAd ad="Avrupa fırsatları" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-mor">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-firsat" aria-hidden="true"><Icon name="globe" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url('/avrupa-firsatlari/')}>Herkes İçin Avrupa Fırsatları</a></h3>
+              <p>Erasmus+, Avrupa Dayanışma Programı (ESC) ve DiscoverEU fırsatlarını her gün güncel ve erişilebilir biçimde sunuyoruz.</p>
+              {firsatlar.length > 0 && (
+                <ul class="bento-liste">
+                  {firsatlar.slice(0, 3).map((f) => (
+                    <li><span lang="en">{ozet(f.baslik, 52)}</span><small>Son başvuru {kisaTarih(f.sonBasvuru)}</small></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
         </li>
-        <li class="bento-kutu b-turuncu" data-anim style="--sira:2">
-          <span class="buyuk-ikon" aria-hidden="true"><Icon name="scale" size={30} /></span>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url('/engelli-haklari-rehberi/')}>Engelli Hakları Rehberi</a></h3>
-          <p>Eğitimden istihdama haklarınızı sade bir dille anlatıyoruz.</p>
-          <ul class="bento-etiket" aria-label="Rehber konuları">
-            {rehberKonulari.map((k) => <li style={`--ik: var(--${k.renk}-m)`}><Icon name={k.ikon} size={14} />{k.kisa}</li>)}
-          </ul>
-        </li>
-        <li class="bento-kutu b-mavi" data-anim style="--sira:3">
-          <div class="yigin" aria-hidden="true">
-            {yuzler.map((k) => <img src={kucuk(k.photo, 480)} alt="" loading="lazy" />)}
+        <li class="cerceve b-uzun">
+          <CerceveAd ad="Projeler" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-yesil">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-proje" aria-hidden="true"><Icon name="rocket" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url('/projeler/')}>Projelerimiz</a></h3>
+              <p>Kültür-sanat, spor, istihdam ve sosyal girişimcilik alanlarında ulusal ve uluslararası projeler.</p>
+              <div class="bento-foto">
+                <img src={kucuk(site.projeler[5].cover, 480)} alt="" loading="lazy" />
+                <p class="rozet"><b>{site.projeler.length}</b><small>öne çıkan proje</small></p>
+              </div>
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url('/ekibimiz/')}>Ekibimiz</a></h3>
-          <p>{ekipSayisi} kişilik gönüllü ve uzman ekibimizle tanışın.</p>
         </li>
-        <li class="bento-kutu b-sari" data-anim style="--sira:4">
-          <span class="buyuk-ikon" aria-hidden="true"><Icon name="compass" size={30} /></span>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url('/eurodesk/')}>Eurodesk</a></h3>
-          <p>Yurt dışında eğitim, gönüllülük ve staj sorularınıza yanıt veriyoruz.</p>
+        <li class="cerceve">
+          <CerceveAd ad="Hak rehberi" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-turuncu">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-rehber" aria-hidden="true"><Icon name="scale" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url('/engelli-haklari-rehberi/')}>Engelli Hakları Rehberi</a></h3>
+              <p>Eğitimden istihdama haklarınızı sade bir dille anlatıyoruz.</p>
+              <ul class="bento-etiket" aria-label="Rehber konuları">
+                {rehberKonulari.map((k) => <li style={`--ik: var(--${k.renk}-m)`}><Icon name={k.ikon} size={14} />{k.kisa}</li>)}
+              </ul>
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
         </li>
-        <li class="bento-kutu b-pembe" data-anim style="--sira:5">
-          <span class="buyuk-ikon" aria-hidden="true"><Icon name="pen" size={30} /></span>
-          <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-          <h3><a href={url(blogUrl)}>Blog</a></h3>
-          <p>Gençlerin kaleminden proje günlükleri ve deneyimler.</p>
+        <li class="cerceve">
+          <CerceveAd ad="Ekip" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-mavi">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-ekip" aria-hidden="true"><Icon name="users" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url('/ekibimiz/')}>Ekibimiz</a></h3>
+              <p>{ekipSayisi} kişilik gönüllü ve uzman ekibimizle tanışın.</p>
+              <div class="yigin" aria-hidden="true">
+                {yuzler.map((k) => <img src={kucuk(k.photo, 480)} alt="" loading="lazy" />)}
+              </div>
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </li>
+        <li class="cerceve">
+          <CerceveAd ad="Eurodesk" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-sari">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-eurodesk" aria-hidden="true"><Icon name="compass" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url('/eurodesk/')}>Eurodesk</a></h3>
+              <p>Yurt dışında eğitim, gönüllülük ve staj sorularınıza yanıt veriyoruz.</p>
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </li>
+        <li class="cerceve">
+          <CerceveAd ad="Blog" olcu="" />
+          <div class="cerceve-kap">
+            <div class="bento-kutu b-pembe">
+              <span class="buyuk-ikon" style="view-transition-name: ikon-blog" aria-hidden="true"><Icon name="pen" size={30} /></span>
+              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
+              <h3><a href={url(blogUrl)}>Blog</a></h3>
+              <p>Gençlerin kaleminden proje günlükleri ve deneyimler.</p>
+            </div>
+            <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
         </li>
       </ul>
     </div>
@@ -223,13 +304,13 @@ const vitrin = [
   <!-- ============ AVRUPA FIRSATLARI ============ -->
   <section class="bolum firsat-bolum" aria-labelledby="firsat-baslik" id="firsatlar">
     <div class="kap">
-      <div class="bolum-bas" data-anim>
+      <div class="bolum-bas">
         <div>
           <p class="ust-baslik">Her gün güncel</p>
-          <h2 id="firsat-baslik">Herkes İçin Avrupa Fırsatları</h2>
-          <p>Türkiye’den katılımcılara açık eğitim kursları, seminerler ve ortaklık etkinlikleri SALTO-YOUTH Avrupa Eğitim Takvimi’nden her gün otomatik olarak buraya geliyor.</p>
+          <h2 id="firsat-baslik" data-satir>Herkes İçin Avrupa Fırsatları</h2>
+          <p data-anim>Türkiye’den katılımcılara açık eğitim kursları, seminerler ve ortaklık etkinlikleri SALTO-YOUTH Avrupa Eğitim Takvimi’nden her gün otomatik olarak buraya geliyor.</p>
         </div>
-        <a class="btn btn-acik" href={url('/avrupa-firsatlari/')}>Tüm fırsatlar <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-acik" href={url('/avrupa-firsatlari/')} data-anim>Tüm fırsatlar <Icon name="arrow" size={18} /></a>
       </div>
 
       {ilkFirsatlar.length > 0 ? (
@@ -241,7 +322,8 @@ const vitrin = [
             ))}
             {erisilebilirSayi > 0 && <li><button class="erisim-filtre" type="button" aria-pressed="false" data-erisim-filtre><Icon name="wheelchair" size={16} />Erişilebilir <span class="adet">{erisilebilirSayi}</span></button></li>}
           </ul>
-          <ul class="firsat-izgara" aria-live="polite">
+          <p class="sr-only" aria-live="polite" data-firsat-durum></p>
+          <ul class="firsat-izgara">
             {ilkFirsatlar.map((f, i) => <FirsatKarti f={f} gizli={i >= 6} />)}
           </ul>
           <p class="bos-durum" data-bos hidden>Bu türde şu an açık fırsat yok. <a href={url('/avrupa-firsatlari/')}>Tüm fırsatlara göz atın.</a></p>
@@ -260,35 +342,120 @@ const vitrin = [
     </div>
   </section>
 
-  <!-- ============ HAK REHBERİ ============ -->
-  <section class="bolum" aria-labelledby="rehber-baslik">
-    <div class="kap rehber">
-      <div class="rehber-sol" data-anim="sol">
-        <p class="ust-baslik">Hak savunuculuğu</p>
-        <h2 id="rehber-baslik">Engelli Hakları Rehberi</h2>
-        <p>Eğitimden istihdama, sağlıktan ulaşıma; engelli bireylerin ve ailelerinin bilmesi gereken hakları sade bir dille, adım adım anlatıyoruz.</p>
-        <div class="btn-grup"><a class="btn" href={url('/engelli-haklari-rehberi/')}>Rehberi incele <Icon name="arrow" size={18} /></a></div>
-        <div class="uyari"><Icon name="info" /><p style="margin:0">Rehber içerikleri hazırlanıyor. Yayımlanan bilgiler genel bilgilendirme amaçlıdır; kişisel durumunuz için ilgili kuruma ya da derneğimize danışın.</p></div>
+  <!-- ============ ERİŞİLEBİLİRLİK LABORATUVARI ============ -->
+  <section class="bolum lab" id="erisilebilirlik" aria-labelledby="lab-baslik">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div>
+          <p class="ust-baslik">Erişilebilirlik laboratuvarı</p>
+          <h2 id="lab-baslik" data-satir>Siteyi kendinize göre ayarlayın</h2>
+          <p data-anim>Görme, işitme ve dikkat ihtiyaçlarınıza göre sayfanın görünüşünü değiştirin. Ayarları önce burada deneyin; beğendiğinizi tek dokunuşla tüm siteye uygulayın.</p>
+        </div>
       </div>
-      <ul class="rehber-izgara">
-        {rehberKonulari.map((k, i) => (
-          <li data-anim style={`--sira:${i % 2}`}>
-            <div class="rehber-kart">
-              <span class={`ikon-kutu renk-${k.renk}`} aria-hidden="true"><Icon name={k.ikon} size={24} /></span>
-              <h3><a href={url(`/engelli-haklari-rehberi/#${k.id}`)}>{k.baslik}</a></h3>
-              <p>{k.ozet}</p>
+
+      <div class="lab-izgara">
+        <div class="lab-tuval">
+          <CerceveAd ad="Önizleme" olcu="canlı" />
+          <div class="onizleme" data-onizleme>
+            <article class="onizleme-kart" aria-label="Önizleme kartı">
+              <div class="onizleme-ust">
+                <span class="ikon-kutu renk-turuncu" aria-hidden="true"><Icon name="scale" size={22} /></span>
+                <span class="onizleme-etiket">Hak rehberi</span>
+              </div>
+              <h3 class="onizleme-baslik">Eğitim hakkınızı biliyor musunuz?</h3>
+              <p class="onizleme-metin">Engelli öğrenciler kaynaştırma eğitimi, özel eğitim desteği ve sınavlarda ek süre gibi düzenlemelerden yararlanabilir. Ayrıntıları <a href={url('/engelli-haklari-rehberi/#egitim')}>Engelli Hakları Rehberi</a>’nde sade bir dille anlatıyoruz.</p>
+              <div class="onizleme-alt">
+                <span class="erisim-rozet"><Icon name="wheelchair" size={16} /> Erişilebilir içerik</span>
+                <span class="ses-dalga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </article>
+            <span class="secim-kutu lab-secim" style="--sk: var(--mor)" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="olcu" data-olcu-hedef aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <form class="denetci" aria-labelledby="denetci-baslik" onsubmit="return false" data-denetci>
+          <div class="denetci-ust">
+            <h3 id="denetci-baslik"><Icon name="sliders" size={18} /> Görünüm ayarları</h3>
+            <span class="denetci-rozet" aria-hidden="true">Önizleme</span>
+          </div>
+          <div class="denetci-grup">
+            <div class="kaydirici-satir">
+              <label for="lab-yazi">Yazı boyutu</label>
+              <output for="lab-yazi" data-lab-cikti>%100</output>
+              <input id="lab-yazi" type="range" min="0" max="4" step="1" value="0" aria-valuetext="normal" data-lab-yazi />
+              <div class="kaydirici-olcek" aria-hidden="true"><span>A</span><span>A</span></div>
             </div>
-          </li>
-        ))}
+          </div>
+          <div class="denetci-grup">
+            <p class="denetci-grup-ad" aria-hidden="true">Görme</p>
+            <label class="anahtar"><span><Icon name="contrast" size={18} /> Yüksek kontrast</span><input type="checkbox" role="switch" data-lab="kontrast" /><i aria-hidden="true"></i></label>
+            <label class="anahtar"><span><Icon name="underline" size={18} /> Bağlantıları vurgula</span><input type="checkbox" role="switch" data-lab="baglanti-vurgula" /><i aria-hidden="true"></i></label>
+            <label class="anahtar"><span><Icon name="spacing" size={18} /> Geniş satır aralığı</span><input type="checkbox" role="switch" data-lab="genis-aralik" /><i aria-hidden="true"></i></label>
+          </div>
+          <div class="denetci-grup">
+            <p class="denetci-grup-ad" aria-hidden="true">Dikkat ve hareket</p>
+            <label class="anahtar"><span><Icon name="motion" size={18} /> Animasyonları durdur</span><input type="checkbox" role="switch" data-lab="hareketsiz" /><i aria-hidden="true"></i></label>
+          </div>
+          <div class="denetci-dugmeler">
+            <button type="button" class="btn btn-acik btn-kucuk" data-lab-dinle><Icon name="volume" size={18} /> Önizlemeyi dinle</button>
+            <button type="button" class="btn btn-kucuk" data-lab-uygula>Tüm sitede uygula <Icon name="arrow" size={18} /></button>
+          </div>
+          <p class="lab-durum" role="status" data-lab-durum></p>
+        </form>
+      </div>
+
+      <ul class="ozellik-cipleri" aria-label="Sitedeki diğer erişilebilirlik özellikleri">
+        {ozellikler.map((o, i) => <li data-anim style={`--sira:${i}`}><Icon name={o.ikon} size={18} />{o.ad}</li>)}
       </ul>
     </div>
   </section>
 
-  <!-- ============ EURODESK ============ -->
-  <section class="bolum" style="padding-top:0" aria-labelledby="eurodesk-baslik">
+  <!-- ============ HAK REHBERİ: katmanlar paneli ============ -->
+  <section class="bolum rehber-bolum" aria-labelledby="rehber-baslik">
     <div class="kap">
-      <div class="eurodesk" data-anim="olcek">
+      <div class="bolum-bas">
         <div>
+          <p class="ust-baslik">Hak savunuculuğu</p>
+          <h2 id="rehber-baslik" data-satir>Engelli Hakları Rehberi</h2>
+          <p data-anim>Eğitimden istihdama, sağlıktan ulaşıma; engelli bireylerin ve ailelerinin bilmesi gereken hakları sade bir dille, adım adım anlatıyoruz.</p>
+        </div>
+        <a class="btn" href={url('/engelli-haklari-rehberi/')} data-anim>Rehberi incele <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="katman-duzen">
+        <nav class="katmanlar" aria-labelledby="katman-baslik">
+          <p class="katman-ust" id="katman-baslik"><Icon name="layers" size={16} /> Rehber konuları</p>
+          <ol>
+            {rehberKonulari.map((k) => (
+              <li><a href={`#rehber-${k.id}`} data-katman={k.id}><span class="katman-ikon" aria-hidden="true"><Icon name="frame" size={14} /></span>{k.baslik}</a></li>
+            ))}
+          </ol>
+          <div class="uyari"><Icon name="info" /><p style="margin:0">Rehber içerikleri hazırlanıyor. Bilgiler genel bilgilendirme amaçlıdır; kişisel durumunuz için ilgili kuruma ya da derneğimize danışın.</p></div>
+        </nav>
+        <ol class="katman-cerceveler">
+          {rehberKonulari.map((k, i) => (
+            <li id={`rehber-${k.id}`} class="katman-cerceve" data-cerceve={k.id}>
+              <CerceveAd ad={`${String(i + 1).padStart(2, '0')} · ${k.kisa}`} />
+              <div class="rehber-kart">
+                <span class={`ikon-kutu renk-${k.renk}`} aria-hidden="true"><Icon name={k.ikon} size={24} /></span>
+                <div>
+                  <h3><a href={url(`/engelli-haklari-rehberi/#${k.id}`)}>{k.baslik}</a></h3>
+                  <p>{k.ozet}</p>
+                </div>
+                <span class="secim-kutu" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EURODESK: prototip akışı ============ -->
+  <section class="bolum eurodesk-bolum" aria-labelledby="eurodesk-baslik">
+    <div class="kap">
+      <div class="eurodesk-sahne">
+        <div class="eurodesk-metin">
           <p class="ust-baslik">Eurodesk Türkiye temas noktası</p>
           <h2 id="eurodesk-baslik">Avrupa’daki fırsatlar için ilk durağınız</h2>
           <p>Eurodesk Türkiye temas noktası olarak engelli ve engelli olmayan gençlerin uluslararası fırsatlara eşit erişimini destekliyoruz. Erasmus+, Avrupa Dayanışma Programı ve DiscoverEU hakkındaki sorularınızı yanıtlıyoruz.</p>
@@ -302,50 +469,72 @@ const vitrin = [
             <li><a href="https://timetomove.info/" target="_blank" rel="noopener noreferrer">Time to Move <Icon name="external" size={16} /><span class="sr-only"> (yeni sekmede açılır)</span></a></li>
           </ul>
         </div>
-        <div class="yildiz-halka" aria-hidden="true">
+        <ol class="akis" aria-label="Eurodesk ile bir soru nasıl yanıtlanır">
+          <li class="akis-adim adim-soru">
+            <CerceveAd ad="01 · Soru" />
+            <div class="akis-kart">
+              <span class="akis-avatar renk-pembe" aria-hidden="true">G</span>
+              <p><b>Genç katılımcı</b>Yurt dışında gönüllü olmak istiyorum ama tekerlekli sandalye kullanıyorum. Nereden başlamalıyım?</p>
+            </div>
+            <svg class="noodle" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M18 2 C 18 34, 82 26, 82 58" /></svg>
+          </li>
+          <li class="akis-adim adim-yanit">
+            <CerceveAd ad="02 · Eurodesk yanıtı" />
+            <div class="akis-kart">
+              <span class="akis-avatar renk-mavi" aria-hidden="true"><Icon name="compass" size={18} /></span>
+              <p><b>Eurodesk</b>Avrupa Dayanışma Programı ile 18–30 yaş arası gençler Avrupa’da gönüllü olabilir; yol, konaklama ve sigorta giderleri program tarafından karşılanır.</p>
+            </div>
+            <svg class="noodle noodle-ters" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M82 2 C 82 34, 18 26, 18 58" /></svg>
+          </li>
+          <li class="akis-adim adim-basvuru">
+            <CerceveAd ad="03 · Başvuru" />
+            <div class="akis-kart">
+              <span class="akis-avatar renk-yesil" aria-hidden="true"><Icon name="check" size={18} /></span>
+              <p><b>Başvuru</b>Engelli katılımcılar refakatçi ya da erişilebilir ulaşım gibi ek ihtiyaçları için kapsayıcılık desteği isteyebilir.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="yildiz-halka eurodesk-yildiz" aria-hidden="true">
           <div class="don">
             {Array.from({ length: 12 }, (_, i) => (
               <span style={`--i:${i}`}><svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.3 6.9.6-5.2 4.6 1.6 6.8L12 17.2l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z" /></svg></span>
             ))}
           </div>
-          <div class="merkez"><span>Eurodesk<small>Türkiye<br />temas noktası</small></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ PROJELER ============ -->
-  <section class="bolum" style="padding-top:0" aria-labelledby="proje-baslik">
+  <!-- ============ PROJELER: üst üste binen kartlar ============ -->
+  <section class="bolum proje-bolum" aria-labelledby="proje-baslik">
     <div class="kap">
-      <div class="bolum-bas" data-anim>
+      <div class="bolum-bas">
         <div>
           <p class="ust-baslik">Projelerimiz</p>
-          <h2 id="proje-baslik">Fark yaratan projeler</h2>
+          <h2 id="proje-baslik" data-satir>Fark yaratan projeler</h2>
         </div>
-        <div class="btn-grup">
-          <div class="kaydir-dugmeler">
-            <button type="button" data-kaydir="-1" aria-controls="proje-ray" aria-label="Önceki projeler"><Icon name="arrow-left" /></button>
-            <button type="button" data-kaydir="1" aria-controls="proje-ray" aria-label="Sonraki projeler"><Icon name="arrow" /></button>
-          </div>
-          <a class="btn btn-acik" href={url('/projeler/')}>Tüm projeler</a>
-        </div>
+        <a class="btn btn-acik" href={url('/projeler/')} data-anim>Tüm projeler ({site.projeler.length}) <Icon name="arrow" size={18} /></a>
       </div>
-      <ul class="kaydirici-ray" id="proje-ray">
-        {site.projeler.map((p, i) => (
-          <li data-anim style={`--sira:${Math.min(i, 3)}`}>
-            <a class="proje-kart" href={url(p.href)}>
-              <img src={kucuk(p.cover, 480)} srcset={srcset(p.cover)} sizes="360px" alt="" loading="lazy" />
-              <span class="ok" aria-hidden="true"><Icon name="arrow" /></span>
-              <div><small>Proje</small><b>{p.title}</b></div>
+      <ol class="proje-yigin">
+        {projeler.map((p, i) => (
+          <li class="proje-katman" style={`--i:${i}`}>
+            <a class={`proje-kart pk-${projeRenk[i % projeRenk.length]}`} href={url(p.href)}>
+              <span class="proje-gorsel"><img src={kucuk(p.cover, 960)} srcset={srcset(p.cover)} sizes="(max-width: 860px) 90vw, 760px" alt="" loading="lazy" /></span>
+              <span class="proje-bilgi">
+                <span class="proje-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="proje-tur">Proje</span>
+                <b>{p.title}</b>
+                <span class="proje-git">Projeyi incele <Icon name="arrow" size={18} /></span>
+              </span>
             </a>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
   <!-- ============ HABERLER + BLOG ============ -->
-  <section class="bolum" style="padding-top:0" aria-label="Haberler ve blog">
+  <section class="bolum haber-bolum" style="padding-top:0" aria-label="Haberler ve blog" data-oku-alan>
     <div class="kap ikili">
       <div>
         <div class="bolum-bas">
@@ -385,101 +574,33 @@ const vitrin = [
         </ul>
       </div>
     </div>
-  </section>
-
-  <!-- ============ ERİŞİLEBİLİRLİK ============ -->
-  <section class="bolum" style="padding-top:0" id="erisilebilirlik" aria-labelledby="erisim-vitrin-baslik">
-    <div class="kap">
-      <div class="vitrin" data-anim>
-        <div class="bolum-bas">
-          <div>
-            <p class="ust-baslik">Herkes için tasarlandı</p>
-            <h2 id="erisim-vitrin-baslik">Görme ve işitme engelli ziyaretçiler için erişilebilir</h2>
-            <p>Bu site WCAG 2.2 AA ilkeleri gözetilerek hazırlanıyor. Sağ alttaki erişilebilirlik düğmesinden ayarları dilediğiniz an değiştirebilirsiniz.</p>
-          </div>
-          <div class="btn-grup">
-            <button class="btn" type="button" data-panel-ac aria-haspopup="dialog" aria-controls="erisim-panel"><Icon name="access" size={20} /> Ayarları aç</button>
-            <button class="btn btn-acik" type="button" data-oku><Icon name="volume" size={20} /> Sayfayı dinle</button>
-          </div>
-        </div>
-        <ul class="vitrin-izgara">
-          {vitrin.map((v) => (
-            <li>
-              <span class={`ikon-kutu renk-${v.renk}`} aria-hidden="true"><Icon name={v.ikon} size={20} /></span>
-              <span class="grup">{v.grup}</span>
-              <h3 style="margin-top:.35rem">{v.baslik}</h3>
-              <p>{v.metin}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <span class="oku-imleci" aria-hidden="true">Oku <Icon name="arrow" size={16} /></span>
   </section>
 
   <!-- ============ ÇAĞRI ============ -->
   <section class="bolum" style="padding-top:0" aria-labelledby="cagri-baslik">
     <div class="kap">
-      <div class="cagri" data-anim="olcek">
+      <div class="cagri" data-cagri>
         <span class="suslu" aria-hidden="true" style="width:340px;height:340px;background:var(--mor);left:-80px;top:-120px"></span>
-        <span class="suslu" aria-hidden="true" style="width:300px;height:300px;background:var(--turuncu);right:-60px;bottom:-140px;animation-delay:-4s"></span>
-        <span class="suslu" aria-hidden="true" style="width:220px;height:220px;background:var(--yesil);right:30%;top:-140px;animation-delay:-8s"></span>
-        <p class="ust-baslik" style="color:#dde0f5;justify-content:center">Biz olmadan, bizler için asla</p>
-        <h2 id="cagri-baslik">Daha kapsayıcı bir geleceği birlikte kuralım</h2>
+        <span class="suslu" aria-hidden="true" style="width:300px;height:300px;background:var(--pembe);right:-60px;bottom:-140px;animation-delay:-4s"></span>
+        <span class="suslu" aria-hidden="true" style="width:220px;height:220px;background:var(--mavi);right:30%;top:-140px;animation-delay:-8s"></span>
+        <div class="cagri-izgara" aria-hidden="true"></div>
+        <p class="ust-baslik">Biz olmadan, bizler için asla</p>
+        <h2 id="cagri-baslik" data-satir>Daha kapsayıcı bir geleceği birlikte tasarlayalım</h2>
         <p>Engelli bireylerin ve gençlerin kendilerini ilgilendiren her süreçte söz sahibi olması için çalışıyoruz. Üye olun, gönüllü olun ya da proje fikrinizle başvurun.</p>
         <div class="btn-grup">
           <a class="btn" href={url('/uye-ol/')}>Üye ol <Icon name="arrow" size={18} /></a>
           <a class="btn btn-acik" href={url('/proje-basvuru/')}>Proje başvurusu</a>
           <a class="btn btn-acik" href={url('/iletisim/')}>Bize ulaşın</a>
         </div>
+        <Imlec ad="Sen de katıl" renk="sari" class="cagri-imlec" />
+        <Imlec ad="Gönüllü" renk="pembe" class="cagri-imlec-2" />
+        <Imlec ad="Eğitmen" renk="mavi" class="cagri-imlec-3" />
       </div>
     </div>
   </section>
 </Base>
 
 <script>
-  import { firsatlariTazele } from '../lib/firsat-tarayici';
-  // Ortak şeridi: kaydırmayı durdur / sürdür
-  const serit = document.querySelector<HTMLElement>('.serit');
-  const sDugme = serit?.querySelector<HTMLButtonElement>('[data-serit-durdur]');
-  sDugme?.addEventListener('click', () => {
-    const durdu = serit!.classList.toggle('durdu');
-    sDugme.setAttribute('aria-pressed', String(durdu));
-    sDugme.querySelector('span')!.textContent = durdu ? 'Kaydırmayı sürdür' : 'Kaydırmayı durdur';
-  });
-
-  // Proje kaydırıcısı
-  const ray = document.getElementById('proje-ray');
-  document.querySelectorAll<HTMLButtonElement>('[data-kaydir]').forEach((b) => b.addEventListener('click', () => {
-    const kart = ray?.querySelector('li');
-    ray?.scrollBy({ left: Number(b.dataset.kaydir) * ((kart?.clientWidth ?? 320) + 16), behavior: 'smooth' });
-  }));
-
-  // Fırsatlar: kalan gün, süzme (her türde en çok 6 kart)
-  const kutu = document.querySelector<HTMLElement>('[data-firsatlar]');
-  if (kutu) {
-    firsatlariTazele(kutu);
-    const bos = kutu.querySelector<HTMLElement>('[data-bos]')!;
-    const erisimBtn = kutu.querySelector<HTMLButtonElement>('[data-erisim-filtre]');
-    let secili = '';
-    const goster = (tur: string) => {
-      secili = tur;
-      const erisim = erisimBtn?.getAttribute('aria-pressed') === 'true';
-      let n = 0;
-      kutu.querySelectorAll<HTMLElement>('.firsat').forEach((k) => {
-        const uygun = (!tur || k.dataset.tur === tur) && (!erisim || k.hasAttribute('data-erisilebilir'));
-        k.hidden = !(uygun && n < 6);
-        if (uygun) n++;
-      });
-      bos.hidden = n > 0;
-    };
-    kutu.querySelectorAll<HTMLButtonElement>('[data-filtre]').forEach((b) => b.addEventListener('click', () => {
-      kutu.querySelectorAll('[data-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      goster(b.dataset.filtre!);
-    }));
-    erisimBtn?.addEventListener('click', () => {
-      erisimBtn.setAttribute('aria-pressed', String(erisimBtn.getAttribute('aria-pressed') !== 'true'));
-      goster(secili);
-    });
-    goster('');
-  }
+  import '../scripts/ana-sayfa';
 </script>

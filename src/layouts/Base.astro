@@ -47,6 +47,21 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
           if (m === 'kapali' || (!m && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('hareketsiz');
           else if (m === 'acik') h.classList.add('hareket-acik');
         } catch (e) {}
+        // Sayfa geçişi: hareketsiz modda atla; açılış dairesi tıklanan noktadan başlasın
+        addEventListener('pagereveal', function (e) {
+          var vt = e.viewTransition;
+          if (!vt) return;
+          if (h.classList.contains('hareketsiz')) { vt.skipTransition(); return; }
+          h.classList.add('vt-gecis');
+          try {
+            var n = (sessionStorage.getItem('vt-nokta') || '').split(',');
+            if (n.length === 2) { h.style.setProperty('--vt-x', n[0] + 'px'); h.style.setProperty('--vt-y', n[1] + 'px'); }
+          } catch (x) {}
+          vt.finished.finally(function () { h.classList.remove('vt-gecis'); });
+        });
+        addEventListener('pageswap', function (e) {
+          if (e.viewTransition && h.classList.contains('hareketsiz')) e.viewTransition.skipTransition();
+        });
       })();
     </script>
   </head>
@@ -172,6 +187,7 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
         const n = Math.max(0, Math.min(4, Number(html.dataset.yazi || 0) + Number(b.dataset.yazi)));
         if (n) html.dataset.yazi = String(n); else delete html.dataset.yazi;
         kaydet('yazi', String(n)); yaziGoster();
+        document.dispatchEvent(new CustomEvent('kged:ayar'));
       }));
 
       // Aç/kapa ayarları
@@ -192,19 +208,41 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
         const k = b.dataset.ayar!;
         b.setAttribute('aria-pressed', String(durum[k] ? durum[k]() : html.classList.contains(k)));
       });
-      ayarDugmeleri.forEach((b) => b.addEventListener('click', () => {
-        const k = b.dataset.ayar!;
-        const acik = b.getAttribute('aria-pressed') !== 'true';
+      // Diğer bileşenler (ana sayfadaki laboratuvar, animasyonlar) ayar değişimini bu olaylarla öğrenir
+      const yay = (ad: string, detail?: unknown) => document.dispatchEvent(new CustomEvent(ad, { detail }));
+      const hareketVarmi = () => !html.classList.contains('hareketsiz');
+      function ayarla(k: string, acik: boolean) {
+        const onceki = hareketVarmi();
         if (uygula[k]) uygula[k](acik);
         else { html.classList.toggle(k, acik); kaydet(k, acik ? '1' : null); }
-        dugmeleriGuncelle();
+        if (onceki !== hareketVarmi()) yay('kged:hareket', { acik: hareketVarmi() });
+      }
+      ayarDugmeleri.forEach((b) => b.addEventListener('click', () => {
+        ayarla(b.dataset.ayar!, b.getAttribute('aria-pressed') !== 'true');
+        dugmeleriGuncelle(); yay('kged:ayar');
       }));
       panel.querySelector('[data-sifirla]')!.addEventListener('click', () => {
+        const onceki = hareketVarmi();
         ['yazi', 'kontrast', 'hareket', 'tid', 'altyazi', 'baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik'].forEach((k) => kaydet(k, null));
         delete html.dataset.yazi; delete html.dataset.kontrast;
         html.classList.remove('baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik', 'hareket-acik');
         html.classList.toggle('hareketsiz', matchMedia('(prefers-reduced-motion: reduce)').matches);
         tidGoster(); altyazilar(); yaziGoster(); dugmeleriGuncelle();
+        if (onceki !== hareketVarmi()) yay('kged:hareket', { acik: hareketVarmi() });
+        yay('kged:ayar');
+      });
+      // Başka bir bileşen ayarları topluca uygulamak isterse (ör. erişilebilirlik laboratuvarı)
+      document.addEventListener('kged:uygula', (e) => {
+        const d = (e as CustomEvent<Record<string, number | boolean>>).detail || {};
+        if (typeof d.yazi === 'number') {
+          const n = Math.max(0, Math.min(4, Math.round(d.yazi)));
+          if (n) html.dataset.yazi = String(n); else delete html.dataset.yazi;
+          kaydet('yazi', String(n));
+        }
+        for (const k of ['kontrast', 'baglanti-vurgula', 'genis-aralik', 'hareketsiz', 'buyuk-imlec', 'okuma-cizgisi-acik']) {
+          if (typeof d[k] === 'boolean') ayarla(k, d[k] as boolean);
+        }
+        yaziGoster(); dugmeleriGuncelle(); yay('kged:ayar');
       });
 
       /* ---------------- Okuma çizgisi ---------------- */
@@ -279,7 +317,17 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
           !el.closest('[aria-hidden="true"],.sr-only,nav,[hidden],[data-okuma-yok]') &&
           (el as HTMLElement).offsetParent !== null &&
           !el.parentElement?.closest(secici));
-        return els.flatMap((el) => cumleler((el as HTMLElement).innerText).map((m) => ({ metin: m, el })));
+        return els.flatMap((el) => cumleler(okunacakMetin(el as HTMLElement)).map((m) => ({ metin: m, el })));
+      }
+      // Ekran okuyuculardan gizlenmiş süs öğeleri (çerçeve adları, ölçüler, imleçler) sesli okumaya da girmesin
+      function okunacakMetin(el: HTMLElement) {
+        const gizli = [...el.querySelectorAll<HTMLElement>('[aria-hidden="true"]')];
+        if (!gizli.length) return el.innerText;
+        const eski = gizli.map((g) => g.style.display);
+        gizli.forEach((g) => { g.style.display = 'none'; });
+        const metin = el.innerText;
+        gizli.forEach((g, i) => { g.style.display = eski[i]; });
+        return metin;
       }
       function cumleler(t: string) {
         const temiz = t.replace(/\s+/g, ' ').trim();
@@ -369,20 +417,30 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
         if (gozlemci) gozlemci.observe(el); else el.classList.add('gorundu');
       });
 
-      /* ---------------- Üst bar gölgesi ---------------- */
+      /* ---------------- Üst bar: gölge ve sayfa ilerleme çizgisi ---------------- */
       const ust = document.querySelector('.site-header');
-      const kaydir = () => ust?.classList.toggle('kaydi', scrollY > 8);
-      addEventListener('scroll', kaydir, { passive: true }); kaydir();
+      const ilerleme = document.querySelector<HTMLElement>('.ilerleme i');
+      let bekleyen = false;
+      const kaydir = () => {
+        if (bekleyen) return;
+        bekleyen = true;
+        requestAnimationFrame(() => {
+          bekleyen = false;
+          ust?.classList.toggle('kaydi', scrollY > 8);
+          const boy = document.documentElement.scrollHeight - innerHeight;
+          ilerleme?.style.setProperty('--ilerleme', boy > 0 ? Math.min(1, scrollY / boy).toFixed(4) : '0');
+        });
+      };
+      addEventListener('scroll', kaydir, { passive: true }); addEventListener('resize', kaydir); kaydir();
 
-      /* ---------------- Kolaj parallax (yalnız fare) ---------------- */
-      const kolaj = document.querySelector<HTMLElement>('.kolaj');
-      if (kolaj && matchMedia('(pointer: fine)').matches) {
-        addEventListener('pointermove', (e) => {
-          if (html.classList.contains('hareketsiz')) return;
-          kolaj.style.setProperty('--px', ((e.clientX / innerWidth) - 0.5).toFixed(3));
-          kolaj.style.setProperty('--py', ((e.clientY / innerHeight) - 0.5).toFixed(3));
-        }, { passive: true });
-      }
+      /* ---------------- Sayfa geçişi: tıklanan noktayı hatırla ---------------- */
+      addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[href]');
+        if (!a) return;
+        let x = e.clientX, y = e.clientY;
+        if (!e.detail) { const r = a.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+        try { sessionStorage.setItem('vt-nokta', `${Math.round(x)},${Math.round(y)}`); } catch {}
+      }, { capture: true });
 
       /* ---------------- Galeri ışık kutusu ---------------- */
       const dlg = document.querySelector<HTMLDialogElement>('.isik-kutusu')!;

@@ -1,0 +1,6 @@
+---
+// Tasarım aracındaki çerçeve (frame) başlığı. Süs amaçlıdır.
+interface Props { ad: string; olcu?: string; class?: string }
+const { ad, olcu, class: cls } = Astro.props;
+---
+<p class:list={['cerceve-ad', cls]} aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3.5 .8v10.4M8.5 .8v10.4M.8 3.5h10.4M.8 8.5h10.4" /></svg><span>{ad}</span>{olcu !== undefined && <span class="olcu-yazi" data-olcu>{olcu}</span>}</p>

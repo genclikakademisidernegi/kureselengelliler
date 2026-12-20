@@ -38,7 +38,7 @@ const kirinti = haberMi && d.blog
   : projeMi ? [{ title: 'Projeler', href: '/projeler/' }] : [];
 ---
 <Base title={d.title} description={ozet(d.excerpt || entry.body, 160)} image={d.cover} type={haberMi ? 'article' : 'website'}>
-  <SayfaBasi title={d.title} kirinti={kirinti}>
+  <SayfaBasi title={d.title} kirinti={kirinti} ikon={haberMi ? (d.blog ? 'pen' : 'news') : projeMi ? 'rocket' : undefined} renk={haberMi ? (d.blog ? 'pembe' : 'mavi') : projeMi ? 'yesil' : undefined}>
     {haberMi && (
       <div class="meta" style="margin-top:.75rem">
         <time datetime={isoTarih(d.date)}>{tarih(d.date)}</time>
