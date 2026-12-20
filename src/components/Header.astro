@@ -1,0 +1,144 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { url } from '../lib/util';
+
+const yol = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const aktif = (href: string) => (yol === href ? 'page' : undefined);
+
+type Link = { title: string; href: string; ara?: string; girinti?: boolean };
+type Oge = { title: string; href?: string; alt?: Link[] };
+const menu: Oge[] = [
+  { title: 'Ana Sayfa', href: '/' },
+  {
+    title: 'Derneğimiz',
+    alt: [
+      { title: 'Hakkında', href: '/hakkinda/' },
+      { title: 'Başkanın Mesajı', href: '/baskanin-mesaji/' },
+      { title: 'Yönetim Kurulu', href: '/yonetim-kurulu/' },
+      { title: 'Ekibimiz', href: '/ekibimiz/' },
+      { title: 'Başvuru Bilgileri', href: '/basvuru-bilgileri/' },
+      { title: 'Tüzüğümüz', href: '/tuzugumuz/' },
+      { title: 'KVKK Metni', href: '/kvkk-metni/' },
+      { title: 'Kurumsal Ortaklarımız', href: '/kurumsal-ortaklarimiz/' },
+    ],
+  },
+  {
+    title: 'Projeler',
+    alt: [{ title: 'Tüm Projeler', href: '/projeler/' }, ...site.projeler.map((p) => ({ title: p.title, href: p.href, girinti: true }))],
+  },
+  {
+    title: 'Haberler',
+    alt: [
+      { title: 'Tüm Haberler', href: '/haberler/' },
+      ...site.categories.map((c) => ({ title: c.name, href: `/kategori/${c.slug}/`, girinti: true })),
+    ],
+  },
+  { title: 'İletişim', href: '/iletisim/' },
+];
+---
+<div class="erisim">
+  <div class="kap">
+    <div class="erisim-iletisim">
+      <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}><span class="sr-only">Telefon: </span>{site.contact.phone}</a>
+      <a href={`mailto:${site.contact.email}`}><span class="sr-only">E-posta: </span>{site.contact.email}</a>
+    </div>
+    <div class="erisim-araclar" role="group" aria-label="Erişilebilirlik ayarları">
+      <button type="button" data-yazi="-1" aria-label="Yazıyı küçült">A−</button>
+      <button type="button" data-yazi="0" aria-label="Yazı boyutunu sıfırla">A</button>
+      <button type="button" data-yazi="+1" aria-label="Yazıyı büyüt">A+</button>
+      <button type="button" id="kontrast" aria-pressed="false">Yüksek kontrast</button>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="kap ust">
+    <a class="marka" href={url('/')}>
+      <img src={url('/logo.png')} alt="" width="58" height="58" />
+      <span><strong>{site.name}</strong><small>{site.englishName}</small></span>
+    </a>
+    <button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu">
+      <Icon name="menu" /> Menü
+    </button>
+    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+      <ul>
+        {menu.map((o, i) => (
+          <li>
+            {o.href ? (
+              <a href={url(o.href)} aria-current={aktif(o.href)}>{o.title}</a>
+            ) : (
+              <>
+                <button class="alt-ac" type="button" aria-expanded="false" aria-controls={`alt-${i}`}>
+                  {o.title} <Icon name="chevron" size={16} />
+                </button>
+                <ul class="alt-menu" id={`alt-${i}`}>
+                  {o.alt!.map((l) => (
+                    <li class={l.girinti ? 'girinti' : undefined}>
+                      <a href={url(l.href)} aria-current={aktif(l.href)}>{l.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </li>
+        ))}
+        <li><a class="menu-cta" href={url('/uye-ol/')} aria-current={aktif('/uye-ol/')}>Üye Ol</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Açılır menüler: tıklama + klavye (Escape ile kapanır)
+  const kapat = (haric?: Element) =>
+    document.querySelectorAll('.alt-ac[aria-expanded="true"]').forEach((b) => b !== haric && b.setAttribute('aria-expanded', 'false'));
+  document.querySelectorAll<HTMLButtonElement>('.alt-ac').forEach((b) => {
+    b.addEventListener('click', () => {
+      const acik = b.getAttribute('aria-expanded') === 'true';
+      kapat(b);
+      b.setAttribute('aria-expanded', String(!acik));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.ana-menu li')) kapat();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const acik = document.querySelector<HTMLButtonElement>('.alt-ac[aria-expanded="true"]');
+    if (acik) { kapat(); acik.focus(); }
+  });
+  document.querySelectorAll('.alt-menu').forEach((m) =>
+    m.addEventListener('focusout', (e) => {
+      const li = m.parentElement!;
+      if (!li.contains((e as FocusEvent).relatedTarget as Node)) kapat();
+    })
+  );
+  // Mobil menü
+  const ac = document.querySelector<HTMLButtonElement>('.menu-ac')!;
+  const nav = document.getElementById('ana-menu')!;
+  ac.addEventListener('click', () => {
+    const acik = ac.getAttribute('aria-expanded') === 'true';
+    ac.setAttribute('aria-expanded', String(!acik));
+    nav.classList.toggle('acik', !acik);
+  });
+
+  // Erişilebilirlik ayarları (tarayıcıda saklanır)
+  const html = document.documentElement;
+  document.querySelectorAll<HTMLButtonElement>('[data-yazi]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = b.dataset.yazi!;
+      const simdi = Number(localStorage.getItem('yazi') || 0);
+      const yeni = d === '0' ? 0 : Math.max(0, Math.min(3, simdi + Number(d)));
+      localStorage.setItem('yazi', String(yeni));
+      html.dataset.yazi = String(yeni);
+    })
+  );
+  const k = document.getElementById('kontrast')!;
+  k.setAttribute('aria-pressed', String(html.dataset.kontrast === 'yuksek'));
+  k.addEventListener('click', () => {
+    const acik = html.dataset.kontrast !== 'yuksek';
+    if (acik) html.dataset.kontrast = 'yuksek'; else delete html.dataset.kontrast;
+    localStorage.setItem('kontrast', acik ? 'yuksek' : '');
+    k.setAttribute('aria-pressed', String(acik));
+  });
+</script>

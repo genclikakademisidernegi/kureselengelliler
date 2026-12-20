@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Orijinal (optimize edilmemiş) medya: 228 MB, depoya alınmaz. Optimize kopyalar public/uploads içinde.
+scrape/uploads/
+__pycache__/
+.venv/

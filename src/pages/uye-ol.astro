@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import { url } from '../lib/util';
+const form = site.forms.uyelik;
+---
+<Base title="Dernek Üyelik Formu" description="Küresel Girişimci Engelliler Derneği'ne üye olmak için aşağıdaki formu doldurun.">
+  <SayfaBasi title="Dernek Üyelik Formu" aciklama="Küresel Girişimci Engelliler Derneği'ne üye olmak için aşağıdaki formu doldurun." kirinti={[{ title: 'Başvurular' }]} />
+  <div class="dar bolum">
+    <div class="bilgi">
+      <p>Form Google Formlar üzerinden çalışır. Sayfa içindeki formu kullanmakta zorlanırsanız formu ayrı bir sekmede açabilirsiniz.</p>
+      <p style="margin:0"><a class="btn" href={form} target="_blank" rel="noopener noreferrer">Formu yeni sekmede aç <Icon name="external" size={18} /></a></p>
+    </div>
+    <p>Üyelik koşulları için <a href={url('/basvuru-bilgileri/')}>Başvuru Bilgileri</a> sayfasına, kişisel verilerin işlenmesi için <a href={url('/kvkk-metni/')}>KVKK Metni</a>'ne bakabilirsiniz.</p>
+    <iframe class="form-cerceve" src={form + '?embedded=true'} title="Dernek Üyelik Formu" loading="lazy">Yükleniyor…</iframe>
+  </div>
+</Base>

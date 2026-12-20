@@ -1,0 +1,228 @@
+{
+  "yonetimKurulu": [
+    {
+      "name": "Özgür Fehmi HAVADOS",
+      "slug": "ozgur-fehmi-havados",
+      "role": "Dernek Başkanı",
+      "photo": "/uploads/2023/11/image1.jpeg",
+      "email": "ozgurfehmihavados@gmail.com",
+      "phone": "0532 56 66 804",
+      "socials": [
+        "https://www.instagram.com/ozgurfehmihavados"
+      ],
+      "bio": "Küresel Girişimci Engelliler Derneğinin kurucu yönetim kurulu üyesi ve 2018 yılından beri başkanlığı yürütmekle birlikte, idari ve finansal aktivitelerinden sorumluyum. Bir kamu kurumunda idari işler departmanında görev almaktayım. 2006 yılından beri Sivil Toplum Kuruluşlarıyla tanışmış çeşitli alanlarda gönüllü faaliyetlerde bulundum. 4 dönemdir Bursa Kent Konseyi’nde Engelliler Meclisinde yürütme kurulunda görev almaktayım. 2 yaşında geçirdiğim ateşli hastalık sebebiyle bedensel engelim bulunmakta. Model Arabalar, Sinema, motor sporları gibi hobilerim bulunmaktadır."
+    },
+    {
+      "name": "Samet ŞAHİN",
+      "slug": "samet-sahin",
+      "role": "Kamu Çalışanı / İş Sağlığı ve Güvenliği Teknikeri / Dernek Başkan Yardımcısı",
+      "photo": null,
+      "email": "sametsahin16@gmail.com",
+      "phone": "0536 827 5646",
+      "socials": [
+        "https://www.instagram.com/sahinsamet16/",
+        "https://www.linkedin.com/in/sametsahin16/"
+      ],
+      "bio": "Küresel Girişimci Engelliler Derneği kurucu yönetim kurulu üyesi, Başkan Yardımcısı ve Projeler Koordinatörüyüm. Iş Sağlığı ve Güvenliği mezunuyum. Geçirdiğim trafik kazasıyla birlikte engelli olarak 19 yaşından sonra hayatına devam ettim. Eski tekerlekli sandalye Eskirim Milli Sporcusuyum. Kamuda çeşitli alanlarda koordinatörlük yaptım. Halen Bursa Kent Konseyi Eurodesk irtibat kişisi olarak görev yapmaktayım. 2011 yılından beri bir takım projeler yazıp yönettim. Bir kısmında da eğitmen yada katılımcı olarak görev aldım."
+    },
+    {
+      "name": "Hakan DEMİRCİ",
+      "slug": "hakan-demirci",
+      "role": "Sosyal Girişimci / Dernek Yönetim Kurulu Üyesi",
+      "photo": "/uploads/2023/11/5.jpg",
+      "email": "hakan.demirci@bursa.bel.tr",
+      "phone": "0506 152 9663",
+      "socials": [],
+      "bio": ""
+    },
+    {
+      "name": "Mustafa ÇOBAN",
+      "slug": "mustafa-tikiz",
+      "role": "Dernek Yönetim Kurulu Üyesi",
+      "photo": "/uploads/2023/11/3.jpg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/mustafatikiz/"
+      ],
+      "bio": ""
+    },
+    {
+      "name": "İsmail TAŞ",
+      "slug": "ismail-tas",
+      "role": "İş Adamı / Dernek Yönetim Kurulu Üyesi",
+      "photo": "/uploads/2023/11/2.jpg",
+      "email": "tas4991@gmail.com",
+      "phone": "0533 415 8914",
+      "socials": [],
+      "bio": ""
+    }
+  ],
+  "ekip": [
+    {
+      "name": "Ecem Saygı",
+      "slug": "ecem-saygi",
+      "role": "",
+      "photo": "/uploads/2025/08/ce1c77a7-0155-435b-ab7c-41b65027cc99.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/ecem_saygi/",
+        "https://www.linkedin.com/in/secemsaygi/"
+      ],
+      "bio": "İzmir Demokrasi Üniversitesi Endüstri Mühendisliği bölümünden 2024 yılında mezun oldum. Lisans eğitimim boyunca üniversite kulüplerinde aktif olarak görev aldım. Gönüllülük faaliyetlerinde çeşitli projelerde yer almaya özen gösterdim.\n\n2025 Ocak ayında İspanya’da kısa dönem Avrupa Dayanışma Programı (ESC) kapsamında gönüllülük faaliyeti gerçekleştirdim.\n\nŞu anda Küresel Girişimci Engelliler Derneği ve ProAktif Gençlik Derneği bünyesine gönüllü olarak katkı sağlıyorum. Keşfetmek, araştırmak, farklı konular üzerine okumak ve yeni yerler görmek hayatımda önemli bir yere sahip.\nYeni insanlarla tanışmanın, farklı bakış açılarıyla düşünce dünyamızı beslemenin, üretmenin ve öğrenmenin; kendimizi gerçekleştirme yolculuğumuzun vazgeçilmez parçaları olduğunu düşünüyorum."
+    },
+    {
+      "name": "İrem nur YURTTAŞ",
+      "slug": "irem-nur-yurttas",
+      "role": "Pazarlama Danışmanı/ Proje Ekibi",
+      "photo": "/uploads/2025/08/PHOTO-2025-08-03-16-54-22.jpg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.linkedin.com/in/iremnur-yurttaş/",
+        "https://www.instagram.com/iremnuryrtts/"
+      ],
+      "bio": "Eskişehir Osmangazi Üniversitesi Karşılaştırmalı Edebiyat (Fransızca-İngilizce) bölümünden başarıyla mezun oldum. Ardından Pazarlama alanında yüksek lisans yaparak iletişim, tüketici davranışı ve kültürlerarası etkileşim konularında derinleşme fırsatı buldum. Aynı zamanda çocuk ve gençlik edebiyatı alanında yan dal yaptım.\n\nFransızca ve İngilizceden kitap çevirmenliği yapıyor, dijital pazarlama ve içerik üretimi alanlarında freelance olarak çalışıyorum. Avrupa’da ve Türkiye’de gerçekleştirdiğim Erasmus+ ve gönüllülük projeleri sayesinde sosyal sorumluluk, kültür-sanat ve gençlik politikaları alanlarında aktif olarak rol alıyorum.\n\nKüresel Girişimci Engelliler Derneği ve Bursa Kent Konseyi Engelliler Meclisi’nde gönüllü olarak yer alıyor; kültürel erişilebilirlik, gençlik katılımı ve toplumsal kapsayıcılık üzerine çalışmalar yürütüyorum.\n\nKeşfetmeyi, üretmeyi, sahnede olmayı ve farklı dünyaları kelimelerle buluşturmayı seviyorum. Benim için öğrenmek ve paylaşmak, hem mesleki hem kişisel hayatımın en güçlü motivasyon kaynağı."
+    },
+    {
+      "name": "Saliha ÇENGEL",
+      "slug": "saliha-cengel",
+      "role": "İngilizce Öğretmeni / Dernek Proje Ekibi",
+      "photo": "/uploads/2025/08/PHOTO-2025-08-01-23-49-42.jpg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.linkedin.com/in/saliha-ç-5b2988197/",
+        "https://www.instagram.com/slhcenn/"
+      ],
+      "bio": "2022 yılında Kocaeli Üniversitesi İngilizce Öğretmenliği bölümünden mezun oldum. O günden bu yana farklı kurumlarda İngilizce öğretmenliği yapıyor ve şu anda da aktif olarak bu alanda çalışmaya devam ediyorum. Bununla birlikte, İngilizcemi geliştirmeye özen gösteriyor; vakit buldukça yeni yerler görmeye, farklı kültürleri tanımaya ve çeşitli alanlarda kendimi geliştirmeye çalışıyorum. 2024 yılında aldığım Erasmus+ proje yazma eğitiminin ardından Küresel Girişimci Engelliler Derneği'nde proje ekibinin bir parçası oldum. Bu süreçte yer aldığım projelerden gerçekten keyif aldığımı belirtmek isterim. Nisan 2025’te ise Arnavutluk’ta kısa dönem Avrupa Dayanışma Programı (ESC) gönüllülüğümü tamamladım. Hem eğitim hem gönüllülük alanındaki bu deneyimler, bana farklı bakış açıları kazandırırken, uluslararası projelerde yer alma isteğimi de güçlendirdi."
+    },
+    {
+      "name": "Ayşe ÖZDEMİR",
+      "slug": "ayse-ozdemir",
+      "role": "Öğretmen / Dernek Proje Ekibi / Eğitim Danışmanı",
+      "photo": "/uploads/2023/11/ayse-ozdemir.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [],
+      "bio": "İstanbul Üniversitesi Sınıf Öğretmenliği mezunuyum.Yine aynı üniversitenin Türkçe Öğretmenliği bölümünden yandal yaptım.Üniversite hayatım boyunca Hayat Vakfı gönüllü eğitmeliği ile sokak çocuklarına eğitim vererek ailelerin istihdamına katkıda bulunmaya çalıştık.Tegv’de yaşam şartları zorlu olan bir bölgede çocuklarla drama atölyeleri gerçekleştirdik.İstanbul Üniversitesi Çocuk Üniversitesi’nde akademisyen yardımclığı yaptım.3 yılEğitim Fakültesi Kültür Kulübü başkan yardımclığı yaptım ve bu süreçte kısa film çekimleri,tiyatro gösterisi,gezi ve çevre etkinliklerinde aktif olarak görev aldım.İstanbul Aydın Üniversitesi ve İstanbul Büyükşehir Belediyesinin ortak düzenlemiş olduğu,alanının güçlü CEO’larının verdiği eğitimlere katıldım.2016 yılında Sınıf Öğretmeni olarak göreve başladım.Görev sürecim boyunca ;Tübitak 4004 projesinde yer aldım.NLP,P4C,STEAM+,,akran zorbalığı ,ihmal ve istismar,madde bağımlılığı ,Okul aile işbirliği geliştirme ,Proje danışmanlığı gibi mesleki gelişimim adına kurslar aldımGörevimin 8.yılında Bursa’da sınıf öğretmenliği yapmaktayım.Okulumda Erasmus Projeleri sorumlusu ve Teknofest Proje Danışmanlığı olarak görev aldım.Bursa Kent Konseyi ve Bursa Büyükşehir\nBelediyesinin ortak düzenlemiş olduğu ERASMUS+ KA1+KA2 Projeleri eğitimine ve uygulama çalışmalarına katıldım.Hala Bursa Kent Konseyi Proje Ekibinde yer almaktayım.İngilizcem A2-B1 seviyesindedir.Sahne sanatlarında aktif olarak yer almaktan ,dans etmekten ve resim çizmekten keyif alırım.Aynı zamanda yeni insanlar ve kültürlerle tanışıp kaynaşmayı çok severim.İnsani ilişkilerimde çözüm odaklı ,analitik ve pozitif olmaktan yanayım."
+    },
+    {
+      "name": "Tahir KOYUNCU",
+      "slug": "tahir-koyuncu",
+      "role": "Psikolojik Danışman / Dernek Proje Ekibi / Tercüman",
+      "photo": "/uploads/2023/11/tahir-koyuncu.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/thrkync/",
+        "https://www.linkedin.com/in/tapply/"
+      ],
+      "bio": "Psikolojik Danışmanlık ve Rehberlik bölümü mezunuyum. 24 yaşındayım ve hayatımın bunca yılına birçok tecrübe sığdırdığıma inanırım. Kitap okur, yazar ve fotoğraf çekmeyi severim. Okuduklarım üzerine konuşmak ve onları tartışmaksa en büyük zevklerimden biridir. Çektiğim fotoğrafları ise, üstünde oynayabileceğim birer oyun sahası olarak görürüm ve onların bendeki hissiyatını ölümsüz kılmak isterim. Üniversitemin Psikolojik Danışmanlık bölümünü bitirme maceramda kendime birçok tecrübe ekledim. Ardından bir 10 aylık Fransa maceram oldu ki o da kendi içinde çok şey barındırıyor. Türkiye’ye dönüşümdeyse çeşitli projelerde aktif rol alarak Küresel Girişimci Engelliler Derneği’nin bana sunduğu imkânı en güzel şekilde değerlendirdim. Hâlihazırda Küresel Girişimci Engelliler Derneğinde ekibin bir parçası olarak proje yazım sürecinde katkı sağlıyorum."
+    },
+    {
+      "name": "Senanur SARIOĞLU",
+      "slug": "senanur-sarioglu",
+      "role": "Endüstri Mühendisi / Dernek Proje Ekibi",
+      "photo": "/uploads/2023/11/WhatsApp-Image-2023-12-13-at-19.39.21.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/senanursarioglu/",
+        "https://www.linkedin.com/in/senanursarioglu/"
+      ],
+      "bio": "Kurumsal bir tekstil firmasında İş Analisti olarak çalışıyorum. Balıkesir Üniversitesi Endüstri Mühendisliği bölümünden 2019 yılında mezun oldum. Mesleki kariyer gelişimi harici seyahat etmek, kalimba çalmak, yabancı dil öğrenmek ve bunun yanısıra Erasmus Projeleri yazamakta ve çeşitli projelerde gönüllük yapmaktayım. 2021 Eylül ayında Bursa Kent Konseyi bünyesinde verilen AB proje yönetimi eğitimini tamamladım. 2021 Eylül ayından bu yana Küresel Girişimci Engelliler Derneğinde, Bursa Kent Konseyinde Erasmus+ proje yazma faaliyetlerinde gönüllülük yapmaktayım."
+    },
+    {
+      "name": "Begüm ERTEKE",
+      "slug": "begum-erteke",
+      "role": "Fen Bilimleri Öğretmeni / Dernek Proje Ekibi",
+      "photo": "/uploads/2023/11/begum-erteke.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/begumerteke/",
+        "https://www.linkedin.com/in/begum-erteke-842003198/"
+      ],
+      "bio": "Kocaeli Üniversitesinde Eğitim Programları ve Öğretim bölümünde yüksek lisans yapmaktayım. 2021 Eylül ayında Bursa Kent Konseyi bünyesinde verilen AB proje yönetimi eğitimini tamamladım. 2021 Eylül ayından bu yana Küresel Girişimci Engelliler Derneğinde, Bursa Kent Konseyinde Erasmus+ proje yazma faaliyetlerinde gönüllülük yapmaktayım. Aynı zamanda Bambu eğitim ve öğrenme tasarımları gönüllüsü. Halk dansları, amatör fotoğrafçılık, doğa gezisi ve kayak hobilerim arasında yer almaktadır."
+    },
+    {
+      "name": "İsmail HASIRYAPAN",
+      "slug": "ismail-hasiryapan",
+      "role": "Yüksek Mimar / Proje Ekibi / Fon Araştırma Sorumlusu",
+      "photo": "/uploads/2023/11/WhatsApp-Image-2023-11-15-at-12.34.59.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/ismail.hasiryapan/",
+        "https://www.linkedin.com/in/ismail-hasiryapan/"
+      ],
+      "bio": "Uludağ Üniversitesi Mimarlık Fakültesi Mimarlık Bölümünden mezun oldu. Lisans eğitimi sürecinde katıldığı Rönesans Holding, Işıklar Holding, Blum ve Özyeğin Üniversitesi’nin düzenlediği mimari fikir yarışmalarından mansiyon ödülü aldı. İdema & Here iş birliğinde düzenlenen girişimcilik yarışmasından ise 1.lik ödülü kazanmıştır. Katıldığı yarışmaların yanı sıra workshop, etkinlik ve kulüplerde de aktif rol oynamıştır. Uludağ Mimarlık Topluluğu (ÜMİT) ve “Kot Farkı” toplulukları bünyesinde aktif faaliyet göstermiştir. Yıldız Teknik Üniversitesi Konut Üretimi ve Yapım Yönetimi bölümünde yüksek lisans eğitimini tamamlamıştır. Araştırma projelerine merak sarması ile beraber Bilimsel Araştırma Projesinde (BAP) araştırmacı olarak görev aldı. Bursa Kent Konseyinde AB Hibe Fonlarına Yönelik Proje Yazma Eğitimi aldı. Derneğimiz ve Bursa Kent Konseyi bünyesinde gönüllü olarak Erasmus+ fonu için proje yazdı. TUBİTAK, KOSGEB, TKDK, KKYDP, Ticaret Bakanlığı ve Avrupa Birliğinin hibe desteklerine proje yazdı. 2022 Nisan ayından beri bir kamu kurumunda “Proje Geliştirme Uzmanı” olarak çalışmaktadır. Erasmus+ projeleri, Horizon Europe, BEBKA vb. kuruluşların çağrılarına aktif olarak proje yazmaktadır. Ağırlıklı olarak mimarlık, kamu politikaları ve küresel eylem çağrıları konusunda çalışmalar yapmaktadır."
+    },
+    {
+      "name": "Sultan ER",
+      "slug": "sultan-er",
+      "role": "Yüksek Gıda Mühendisi / Dernek Proje Ekibi / Ortaklıklar Sorumlusu",
+      "photo": "/uploads/2023/11/sultan-er.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/_sulltaner/",
+        "https://www.linkedin.com/in/sultan-er-69a1031b5/"
+      ],
+      "bio": "Bursa Uludağ Üniversitesi 2020 Gıda Mühendisliği mezunuyum. Tarım Ekonomisi bölümünden yüksek lisans yapmaya başladım ve 'Bursa ilinde Üzümsü Meyveler Ekonomisi' isminde tez yazarak yüksek lisansını tamamladım. Çift ana dal olarak başladığım Ziraat Mühendisliği Bahçe Bitkileri bölümünde öğrenciliğim sürdürmektedir. Lisans eğitimim sırasında çeşitli topluluklarda gönüllülük faaliyetlerinde yer aldım. Üniversite 3. sınıftayken Erasmus programıyla yurtdışına gidip, çeşitli ülkelerin kültürler tanıma fırsatını yakaladım. Bu doğrultuda daha çok kültürden bireylerle bir araya gelme ve yeni yerler görme istediği, 2021 yılında Kent konseyinin düzenlediği AB Hibe Fonlarına Yönelik Proje Döngüsü Yönetimi eğitimi almasına ve Erasmus+ projelerinde gönüllü olarak görev alıp proje yazmama sebebiyet verdi. Stratejik Marka Yönetimi, Sopu Academy: Young Negotiators gibi eğitimler alarak alanında kendini geliştirdim. Amatör olarak masa tenisi oynuyorum. Basketbol ve yüzme sporlarıyla da ilgileniyorum. Şuan derneğimiz tarafından yürütülen 2 projede de proje asistanı olarak görev almaktayım."
+    },
+    {
+      "name": "Zeynep Ceyda HAYTA",
+      "slug": "zeynep-ceyda-hayta",
+      "role": "Endüstri Mühendisi / Dernek Proje Ekibi / Kaynak Geliştirme Sorumlusu",
+      "photo": "/uploads/2023/11/7894eb25-99f4-42fb-b736-67f9597adacb.jpg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/ceydahaytaa/",
+        "https://www.linkedin.com/in/zeynep-ceyda-hayta-293904168/"
+      ],
+      "bio": "Balıkesir Üniversitesi Endüstri Mühendisliği mezunu ve Anadolu Üniversitesi İşletme öğrencisiyim. Lisans hayatında BAUN'ün Endüstri Bilimleri ve Teknoloji Topluluğunda gönüllü üyelik, Ahlaki ve Kültürel Değerler Topluluğunda Yürütme kurulu üyeliği, Karesi Kent Konseyi Gençlik Meclisinde aktif üyelikte bulunarak sosyal, kültürel, akademik, toplumsal çeşitli faaliyetler, seminerler ve eğitimlere katılım gösterdim.\nBalıkesir Belediyesi BALMEK'te İşaret Dili Eğitimi alarak işitme engelli bireyler ile nasıl iletişim kurabileceği yetkisine sahibim. 2021 Eylül ayında Bursa Kent Konseyi bünyesinde verilen AB proje yönetimi eğitimini tamamladım. 2021 Eylül ayından bu yana Küresel Girişimci Engelliler Derneğinde, Bursa Kent Konseyinde Erasmus+ proje yazma faaliyetlerinde gönüllülük yapmaktayım."
+    },
+    {
+      "name": "Ayrin ERCİYAS",
+      "slug": "ayrin-erciyas",
+      "role": "Halkla İlişkiler ve Reklamcılık / Dernek Medya Sorumlusu",
+      "photo": "/uploads/2023/11/ayrin-erciyas.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/ayrinerciyas/",
+        "https://www.linkedin.com/in/ayrin-erciyas/"
+      ],
+      "bio": "Anadolu Üniversitesi Halkla İlişkiler ve Reklamcılık mezunuyum. Aynı zamanda Marka Yönetimi öğrencisiyim. 24 Haziran 1996 Bursa doğumluyum. Özel bir şirkette Grafik tasarımcı olarak proje bazlı çalışmaktayım. Küresel Girişimci Engelliler Derneği ile 2017 yılında Farkı Ben Tasarlarım projesi ile tanıştım. O projeden aldığımız eğitimler ve deneyim ile derneğin grafik tasarımları ve sosyal medya işlerini yürütüyorum. Dijital çizim yapmayı, fotoğraf çekmeyi ve bu alanda araştırıp yazmayı seviyorum. Bu ailede olmaktan çok mutluyum."
+    },
+    {
+      "name": "Gamze Nur SARĞIN",
+      "slug": "gamze-nur-sargin",
+      "role": "Avukat / Dernek Hukuk Danışmanı",
+      "photo": "/uploads/2023/11/gamze-nur-sargin.jpeg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/av.gamzenursargin/"
+      ],
+      "bio": "2015 Yılında Bursa Anadolu Erkek Lisesinden mezun oldum. Aynı yıl Sakarya Üniversitesi Hukuk Fakültesine başlayıp, 2021 yılında hukuk eğitimimi tamamladım. Bursa Barosunda 1 yıl süren stajımı tamamladıktan sonra 2022 yılında avukatlık ruhsatını alıp hukuk büromu açtım ve Halen Bursa Gemlik ilçesinde serbest avukatlık yapmaktayım. Bursa Barosu Engelli Hakları Komisyonu, Bursa Kent Konseyi Engelliler Meclisi ve Küresel Girişimci Engelliler Derneği faaliyetlerinde gönüllü olarak yer almaktayım. 2016 Yılında geçirdiğim bir trafik kazası sonucu omurilik felci oldum ve engellilik ile tanıştım. Bu alanda daha faal olmak amacıyla Küresel Girişimci Engelliler Derneği tarafından düzenlenmiş olan projelerde aktif görev almaktayım.\nTenis oynamayı ve puzzle yapmayı seviyorum."
+    },
+    {
+      "name": "Samet ŞAHİN",
+      "slug": "ekip-samet-sahin",
+      "role": "",
+      "photo": "/uploads/2024/03/samet-e1737741617741.jpg",
+      "email": null,
+      "phone": null,
+      "socials": [
+        "https://www.instagram.com/sahinsamet16/",
+        "https://www.linkedin.com/in/sametsahin16/"
+      ],
+      "bio": "2020 yılında Atatürk Üniversitesi Iş Sağlığı ve Güvenliği mezunuyum. Geçirdiğim trafik kazasıyla birlikte engelli olarak 19 yaşından sonra hayatına devam etmiş olan bir bireyim. Engelli hak savunuculuğunda aktivistlik yapmaktayım. Engelli olarak yaşama devam ederken, farklı alanlarında bulundum. Tekerlekli sandalye eskrim eski milli sporcusuyum. Kendimi motive etmeye çalışırken, diğer dezavantajlı kişilerin sosyal hayata katılması için, mesleki ve kişisel eğitimler, sosyal etkinlikler ve kültürel aktiviteler düzenledim ve hala düzenlemekteyim.\nÇeşitli projelerde koordinatör, eğitmen, moderatör ve katılımcı olarak görev aldım."
+    }
+  ]
+}

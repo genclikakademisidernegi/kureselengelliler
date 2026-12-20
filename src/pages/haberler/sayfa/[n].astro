@@ -1,0 +1,11 @@
+---
+import Liste from '../../../components/HaberListesi.astro';
+import { haberler, HABER_SAYFA } from '../../../lib/icerik';
+export async function getStaticPaths() {
+  const tum = await haberler();
+  const toplam = Math.ceil(tum.length / HABER_SAYFA);
+  return Array.from({ length: toplam - 1 }, (_, i) => ({ params: { n: String(i + 2) }, props: { n: i + 2, tum, toplam } }));
+}
+const { n, tum, toplam } = Astro.props;
+---
+<Liste haberler={tum.slice((n - 1) * HABER_SAYFA, n * HABER_SAYFA)} simdiki={n} toplam={toplam} sayi={tum.length} />

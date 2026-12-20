@@ -1,0 +1,24 @@
+---
+import type { Haber } from '../lib/icerik';
+import { kategoriSlug } from '../lib/icerik';
+import { url, tarih, isoTarih, ozet } from '../lib/util';
+interface Props { haber: Haber; baslikSeviyesi?: 'h2' | 'h3' }
+const { haber, baslikSeviyesi = 'h3' } = Astro.props;
+const d = haber.data;
+const H = baslikSeviyesi;
+const kapak = d.cover || (haber.body?.match(/(?:\]\(|src=")(\/uploads\/[^)"\s]+\.(?:jpe?g|png|webp))/i)?.[1]);
+const kat = d.categories[0];
+---
+<article class="kart">
+  <div class={`kart-gorsel${kapak ? '' : ' bos'}`}>
+    <img src={url(kapak || '/logo.png')} alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="kart-ic">
+    <div class="meta">
+      <time datetime={isoTarih(d.date)}>{tarih(d.date)}</time>
+      {kat && kategoriSlug(kat) && <a class="etiket" href={url(`/kategori/${kategoriSlug(kat)}/`)}>{kat}</a>}
+    </div>
+    <H><a href={url(`/${haber.id}/`)}>{d.title}</a></H>
+    <p>{ozet(d.excerpt || haber.body, 150)}</p>
+  </div>
+</article>

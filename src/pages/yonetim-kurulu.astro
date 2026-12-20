@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Kisi from '../components/Kisi.astro';
+import ekip from '../data/ekip.json';
+import { url } from '../lib/util';
+---
+<Base title="Yönetim Kurulu" description="Küresel Girişimci Engelliler Derneği – Yönetim Kurulu">
+  <SayfaBasi title="Yönetim Kurulu" aciklama="Derneğimizin yönetim kurulu üyeleri." kirinti={[{ title: 'Derneğimiz', href: '/hakkinda/' }]} />
+  <div class="kap bolum">
+    <div class="ekip-izgara">{ekip.yonetimKurulu.map((k) => <Kisi k={k} />)}</div>
+    <p style="margin-top:2.5rem">Proje ekibimizi <a href={url('/ekibimiz/')}>Ekibimiz</a> sayfasında tanıyabilirsiniz.</p>
+  </div>
+</Base>

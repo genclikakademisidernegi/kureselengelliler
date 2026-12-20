@@ -1,0 +1,144 @@
+---
+title: Farkı Ben Tasarlarım Projesi
+date: '2017-01-05T13:26:07'
+updated: '2024-02-25T10:40:56'
+categories:
+- Projeler
+excerpt: 'PROJE ADI: Farkı Ben Tasarlarım Grafik ve Web Tasarım Atölyesi PROJE YÜRÜTÜCÜSÜ: Küresel Girişimci Engelliler Derneği PROJE SÜRESİ: 8 AY 18 GÜN PROJE AMACI: 1. Engellilerin istihdam edinebilmeleri için, eğitim…'
+wpId: 970
+oldUrl: https://girisimciengelli.org.tr/farki-ben-tasarlarim-projesi/
+---
+
+PROJE ADI: Farkı Ben Tasarlarım Grafik ve Web Tasarım Atölyesi
+
+PROJE YÜRÜTÜCÜSÜ: Küresel Girişimci Engelliler Derneği
+
+PROJE SÜRESİ: 8 AY 18 GÜN
+
+PROJE AMACI:
+
+1. Engellilerin istihdam edinebilmeleri için, eğitim ve üretim kapasitelerini geliştirmek
+
+2. Toplumsal yaşam içerisinde daha fazla yer almalarının sağlanmak
+
+3. Kişisel gelişimlerine destek olmak ve mesleki becerileri geliştirilerek özgüven kazanmalarını sağlamak
+
+4. İşverenler için kalifiye eleman yetiştirilmesine olanak sağlamak
+
+5. Engelli bireylere daha verimli olabilecekleri meslekler kazandırmak
+
+6. Engelli bireylerin hayal dünyalarını genişletmek
+
+7. Kişisel gelişimlerinin sağlamak,
+
+8. Toplumsal farkındalık yaratmak.
+
+FAALİYET ADI BAŞLANGIÇ TARİHİ BİTİŞ TARİHİ AÇIKLAMA
+
+PROJE YÜRÜTME
+
+KURULU
+
+OLUŞTURULMASI 15 AĞUSTOS 2017 20 AĞUSTOS 2017 PROJE YÜRÜTÜCÜSÜ VE PAYDAŞLARININ YER ALACAĞI 6 KİŞİLİK PROJE YÜRÜTME KURULU OLUŞTURULACAK, PROJE SÜRESİNCE PERİYODİK OLARAK TOPLANTI YAPACAKLARDIR.
+
+PROJE İÇİN
+
+GEREKLİ
+
+MALZEME VE
+
+MATERYALLERİN
+
+ALIMI
+
+15 AĞUSTOS 2017 31 AĞUSTOS 2017 PROJE İÇİN 11ADET LAPTOP, 1 ADET FOTOĞRAF MAKİNASI 1 ADET YAZICI – TARAYICI – FOTOKOPİ MAKİNASI, 20 ADET 32 GBLIK USB BELLEK,1 HAFIZA KARTI, 20 ADET EĞİTİM SETİ, 1 ADET YAZI TAHTASI ALINACAKTIR.
+
+WEB
+
+SAYFALARININ
+
+ALIMI 15 AĞUSTOS 2017 31 AĞUSTOS 2017 WEB TASARIM DERSLERİNDE KULLANILMAK ÜZERE KURSİYERLERE WEB SAYFALARI ALINARAK, PROJE BOYUNCA KENDİ WEB SAYFALARINI OLUŞTURUP YÖNETEREK 2 YIL BOYUNCA KULLANMALARI SAĞLANACAKTIR.
+
+PROJE
+
+HAZIRLIKLARI
+
+15 AĞUSTOS 2017 25 EYLÜL 2017 AFİŞ, KALEM, PROJE TANITIM BROŞÜRÜ, DEFTER, DAVETİYE TASARIMLARI VE BASKILARI YAPILACAK, DERS KİTAPLARININ ALIMI GERÇEKLEŞTİRİLECEKTİR.
+
+STK ZİYARETLERİ 5 EYLÜL 2017 15 EYLÜL 2017 PROJEDE UYGUN ENGELLİ BİREYLERE ULAŞILABİLMESİ İÇİN ENGELLİLER ALANINDA ÇALIŞAN EN AZ 3 STK’YA ZİYARET YAPILMASI VE PROJEYE KATILIMLARININ SAĞLANMASI
+
+BASIN TOPLANTISI 10 EYLÜL 2017 20 EYLÜL 2017 PROJENİN GÖRSEL, YAZILI VE SOSYAL MEDYADA TANTILARAK GÖRÜNÜRLÜĞÜNÜN ARTTIRILMASI İÇİN PROJE ORTAKLARININ, ENGELLİ STKLARIN VE KAMU KURUMU TEMSİLCİLERİNİN DAVET EDİLECEĞİ BİR TOPLANTI DÜZENLENMESİ
+
+KATILIMCILARIN
+
+BELİRLENMESİ 10 EYLÜL 2017 20 EYLÜL 2017 BURSA KENT KONSEYİ ENGELLİLER MECLİSİ ARACILIĞIYLA PROJE KATILIMCILARI BELİRLENECEK,
+
+EĞİTİMLERİN
+
+VERİLMESİ 1 EKİM 2017 1 MAYIS 2018 GRAFİK DESEN ÇİZİMİ (288 SAAT) VE WEB TASARIMI (192 SAAT) KURSLARI HAFTA İÇİ 4 GÜN GÜNDÜZ VE AKŞAM GRUPLARI OLMAK ÜZERE 2 GRUP HALİNDE GÜNDE 5’ER SAAT OLACAK ŞEKİLDE VERİLECEKTİR. EĞİTİM TAKİP FORMLARI İLE DEVAMLILIK TAKİP EDİLECEK, EĞİTİM SAATLERİ ÜZERİNDEN %80 DEVAMLILIK ZORUNLU OLACAKTIR.
+
+![](/uploads/2017/01/Adsiz-tasarim-7.png) ![](/uploads/2017/01/Adsiz-tasarim-8.png) ![](/uploads/2017/01/Adsiz-tasarim-6.png)
+
+SÖYLEŞİLERİ 1 EKİM 2017 1 NİSAN 2018 ALANINDA UZMANLAŞMIŞ KİŞİLER TARAFINDAN KURSİYERLERLE SÖYLEŞİLER VE WORKSHOPLAR YAPILACAKTIR. 3 DEFA WEB TASARIM, 3 DEFA GRAFİK DESEN TASARIM KONULARINDA BURSA KENT KONSEYİ TARAFINDAN BELİRLENECEK KONUŞMACILAR DAVET EDİLECEKTİR.
+
+FİRMA GEZİLERİ
+
+DÜZENLENMESİ 1 OCAK 2018 1 MAYIS 2018 İŞKUR ARACILIĞIYLA WEB VE GRAFİK TASARIM KONULARINDA BURSANIN ÖNDE GELEN FİRMALARINA 4 ZİYARET GERÇEKLEŞTİRİLECEKTİR.
+
+FİRMA
+
+GÖRÜŞMELERİ 1 MART 2017 15 MAYIS 2017 İŞKUR ARACILIĞIYLA WEB TASARIMCI, GRAFİKER İHTİYACI OLAN YADA ENGELLİ PERSONEL AÇIĞI OLAN FİRMALARLA İŞ GÖRÜŞMELERİNİN SAĞLANMASI
+
+FAALİYET
+
+RAPORU BASIMI 1 MAYIS 2018 1 HAZİRAN 2018 PROJE KAPSAMINDA YAPILMIŞ EĞİTİM, FAALİYET, ETKİNLİK VE DÖKÜMANLARIN BULUNDUĞU PROJE FAALİYET RAPORUNUN HAZIRLANMASI VE BASIMI
+
+PROJE FİNAL
+
+TOPLANTISI 1 MAYIS 2018 30 MAYIS 2018 PROJE YARARLANICILARI, STKLAR, KAMU KURUMLARI, GRAFİK VE WEB TASARIM FİRMALARININ YETKİLERİYLE BİRLİKTE 250 KİŞİLİK
+
+YEMEKLİ FİNAL TOPLANTISI DÜZENLEMEK.
+
+YAYGINLAŞTIRMA/SÜRDÜRÜLEBİLİRLİK
+
+FAALİYETLERİ 1 EKİM 2017 1 NİSAN 2018 DERNEĞİN WEB SİTESİNİN KURULMASI VE BU SİTE ÜZERİNDEN PROJEYE AİT UZANTININ AÇILACAK BU UZANTI ÜZERİNDEN PROJE SÜRESİNCE VE SONRASINDA PROJE FAALİYETLERİNİN VE KURSİYERLERİN ÇALIŞMALARININ BURADAN KAMUOYUYLA PAYLAŞILACAK. AYRICA PROJE ORTAKLARININ VAR OLAN TÜM SOSYAL HESAPLARI ÜZERİNDEN PAYLAŞILMASI YOLUYLA PROJE FAALİYETLERİNİN TÜM HALKA DUYURULMASI KONUSUNDA DESTEK OLUNACAKTIR. PROJE FAALİYET RAPORUNUN BASILIP PROJE ORTAKLARINA, İŞ ADAMLARI VE ENGELLİ DERNEKLERİNE GÖNDERİLECEKTİR
+
+ORTAKLAR VE GÖREVLERİ
+
+1. KÜRESEL GİRİŞİMCİ ENGELLİLER DERNEĞİ (Proje Yürütücüsü)
+
+– Projeye Koordinatör ataması
+
+– Proje Yürütme kurulunda görev alacak 3 kişi belirlemesi
+
+– Ortaklar arasında koordinasyonun sağlanması
+
+– Proje tanıtımlarının internet sitesinde ve sosyal medya hesaplarında yer alması
+
+– Halk Eğitim tarafından verilecek eğitimlere görevlendirmelerin yapılması
+
+– Proje sonrası raporlamaların yapılması
+
+2. BURSA KENT KONSEYİ (Proje Ortağı)
+
+– Proje Yürütme kurulunda görev alacak 2 kişi belirlemesi
+
+– Proje tanıtımlarının Bursa Kent Konseyi internet sitesinde ve sosyal medya hesaplarında yer alması
+
+– Eğitim Salonu Tahsisi
+
+– Firma ve STK ziyaretlerinde araç tahsisi
+
+– Proje Materyalleri Tasarım Desteği
+
+3. İŞKUR (Proje Ortağı)
+
+– Proje Yürütme kurulunda görev alacak 1 kişi belirlemesi
+
+– Proje tanıtımlarının İŞKUR internet sitesinde ve Sosyal medya hesaplarında yer alması
+
+– Kursiyerlere cep harçlığı verilmesi
+
+– Engelli bireylerin işverenlerle buluşturulması
+
+– Firma gezileri için planlama ve koordinasyon

@@ -1,0 +1,93 @@
+{
+  "name": "Küresel Girişimci Engelliler Derneği",
+  "shortName": "KGED",
+  "englishName": "The Association of Global Disabled Entrepreneurs",
+  "description": "Küresel Girişimci Engelliler Derneği Web Sitesi",
+  "founded": 2013,
+  "intro": {
+    "title": "Herkese eşit yaşam olanakları sunmak için…",
+    "text": "Küresel Girişimci Engelliler Derneği 2013 yılında, toplum içerisindeki sorunlara çözüm üretebilen, kendine güvenen, girişimci ve duyarlı bir toplum oluşumuna katkıda bulunmak amacıyla kurulmuştur. Bu amacımız doğrultusunda toplum içerisindeki tüm dezavantajlı bireylerin; toplumsal yaşama dahil olması için kültür sanat, spor, istihdam, hak savunuculuğu, insan haklarının korunması ve sosyal girişimcilik alanlarında faaliyetler göstermek üzere ulusal ve uluslararası projeler hayata geçirmekteyiz"
+  },
+  "contact": {
+    "address": "Karaman Mh. Tuna Cd. Fulya Sk. No:1/95 Nilüfer/Bursa",
+    "email": "info@girisimciengelli.org.tr",
+    "phone": "+90 536 827 5646",
+    "mapEmbed": "https://maps.google.com/maps?t=m&output=embed&iwloc=near&z=15&q=Tuna+Caddesi+Fulya+Sokak+16130+Nil%C3%BCfer+Bursa"
+  },
+  "socials": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/girisimciengelli"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/girisimciengelli/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@KureselGirisimci"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/girisimciengelli/"
+    }
+  ],
+  "forms": {
+    "uyelik": "https://docs.google.com/forms/d/e/1FAIpQLSdXQ0FurV3RRza1jTHYNACVuUydtWmX5oF0WmS3W3S4Pp5wfQ/viewform",
+    "projeBasvuru": "https://docs.google.com/forms/d/e/1FAIpQLSdAbusOuM7leW0dqfg0Tnf3KjTRBWNacnq3gkAmznC2QLDzjQ/viewform"
+  },
+  "projeler": [
+    {
+      "title": "Farkı Ben Tasarlarım Projesi",
+      "href": "/farki-ben-tasarlarim-projesi/",
+      "cover": "/uploads/2023/12/final-7-scaled.jpg"
+    },
+    {
+      "title": "Sivil Düşün",
+      "href": "/sivil-dusun/",
+      "cover": "/uploads/2024/03/Adsiz-tasarim-8.png"
+    },
+    {
+      "title": "Özel Gereksinimli Bireylerin Hakları Ağı",
+      "href": "/1526-2/",
+      "cover": "/uploads/2025/07/IMG_7846.jpg"
+    },
+    {
+      "title": "KEN-YAP Projesi",
+      "href": "/ken-yap-projesi/",
+      "cover": "/uploads/2024/02/Adsiz-tasarim-2.png"
+    },
+    {
+      "title": "Gençler İçin Engelli Farkındalığı Arttırılması",
+      "href": "/gencler-icin-engelli-farkindaligi-arttirilmasi/",
+      "cover": "/uploads/2023/07/WhatsApp-Image-2023-07-07-at-21.22.13.jpeg"
+    },
+    {
+      "title": "Yeşeren Gençlik / Flourishing Youth – Erasmus+ KA152 Gençlik Değişimi Projesi",
+      "href": "/yeseren-genclik-flourishing-youth-erasmus-ka152-genclik-degisimi-projesi/",
+      "cover": "/uploads/2025/08/IMG_7927.jpeg"
+    },
+    {
+      "title": "Engelliler için Kapsayıcı Toplumsal Katılım Projesi",
+      "href": "/1638-2/",
+      "cover": "/uploads/2025/07/WhatsApp-Image-2025-07-30-at-14.48.06.jpeg"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Basında Biz",
+      "slug": "basinda-biz",
+      "count": 9
+    },
+    {
+      "name": "Duyuru & Haberler",
+      "slug": "duyuru-haberler",
+      "count": 36
+    },
+    {
+      "name": "Projeler",
+      "slug": "projeler",
+      "count": 9
+    }
+  ]
+}

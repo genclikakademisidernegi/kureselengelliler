@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Bursa Kent Konseyi",
+    "slug": "bursa-kent-konseyi",
+    "logo": "/uploads/2025/08/BKK-min.png",
+    "description": "Kent Konseyi , kentte yaşayan tüm bireylerin, sivil toplum kuruluşlarının, kamu kurumlarının ve yerel yönetimlerin bir araya gelerek kentin geleceğine dair ortak akıl üretmesini sağlayan demokratik bir platformdur. Amacı; kent yaşamının kalitesini artırmak, sürdürülebilir kalkınmayı desteklemek, çevreye ve kültürel mirasa sahip çıkmak ve vatandaşların yerel yönetim süreçlerine aktif katılımını teşvik etmektir.",
+    "links": []
+  },
+  {
+    "name": "Bursa Kent Konseyi Engelliler Meclisi",
+    "slug": "bursa-kent-konseyi-engelliler-meclisi",
+    "logo": "/uploads/2023/11/eng-logo.png",
+    "description": "Engelliler Meclisi; katılımcılık, sürdürülebilirlik, yaşanabilirlik, kentsel hakların geliştirilmesi; hoşgörü ve uzlaşma ilkeleri ışığında; düşüncelerini açıkça söyleyebilme, çözüm üretebilme, karar alabilme ve uygulayabilme mekanizmaları geliştirmeyi sağlayan ve kendi sorunlarına sahip çıkmalarını özendiren demokratik bir platformdur.",
+    "links": [
+      "/uploads/2025/08/engelli-1.pdf"
+    ]
+  },
+  {
+    "name": "Erasmus Plus Türkiye",
+    "slug": "erasmus-plus-turkiye",
+    "logo": "/uploads/2023/11/erasmus-plus-turkiye.png",
+    "description": "ErasmusPlus Türkiye olarak hem Türk hem de yabancı kişiler için yurt dışı fırsatları konusunda içerikler üretiyor, proje yaygınlaştırması/paylaşımı yapıyor, çeşitli konularda ve birçok alanda etkinlikler düzenliyoruz. Aynı zamanda çeşitli konularda danışmanlıklar da veren bir platformuz.",
+    "links": []
+  },
+  {
+    "name": "Paşader – Mustafakemalpaşalılar Derneği",
+    "slug": "pasader",
+    "logo": "/uploads/2025/08/logo.png",
+    "description": "",
+    "links": []
+  },
+  {
+    "name": "Sivil Yaşam Derneği",
+    "slug": "sivil-yasam-dernegi",
+    "logo": "/uploads/2025/08/Goruntu.jpeg",
+    "description": "Sivil Yaşam Derneği sivil toplum faaliyetlerinin etkinleştirilmesi ve geliştirilmesini sağlamak ve bu konuda çalışmalar yapan kişi ve kuruluşlara destek vermek amacı ile kurulmuştur. Derneğin çalışma alanı içerisinde kadın, çocuk, engelli ve yaşlılar gibi dezavantajlı gruplar ile gençlik, aile, çevre, eğitim, sanat ve kültür konuları, yurtdışından gelen yabancı öğrencilere rehberlik hizmetinin sağlanması, bu alanlarda kapasite ve etkililiği arttırmak, amaçlarına ulaşmak için yurtiçi ve yurtdışı proje destekleri alarak belirtilen gruplara yönelik kolaylaştırıcı ve kapsayıcı çalışmalar yapmak yer almaktadır. Dernek ayrıca gençlik ve toplum sağlığını etkileyen tütün, alkol vb. bağımlılık yapıcı maddelerin kullanımının azaltılması, sportif aktivitelerin teşvik edilmesi ve toplum sağlığını etkileyen konularda politika geliştirilmesi için çalışmalar yürütür.",
+    "links": []
+  },
+  {
+    "name": "Hitabet ve Gelişim Derneği",
+    "slug": "hitabet-ve-gelisim-dernegi",
+    "logo": "/uploads/2025/08/PHOTO-2025-08-06-17-00-12.jpg",
+    "description": "Hitabet ve Gelişim Derneği, bireylerin kendini ifade etme becerilerini güçlendirmeyi, özgüvenlerini artırmayı ve sosyal iletişim alanında gelişimlerini desteklemeyi amaçlayan gönüllü bir topluluktur. Ücretsiz düzenlenen etkinlikler, atölyeler ve doğaçlama oturumlarla katılımcılarına hem kişisel hem sosyal gelişim alanında katkı sağlar. Samimi ortamı, öğrenmeye açık yapısı ve birlikte büyüme motivasyonuyla her yaştan bireye ilham verir.",
+    "links": []
+  },
+  {
+    "name": "Engelli Çocuk Hakları Ağı",
+    "slug": "engelli-cocuk-haklari-agi",
+    "logo": "/uploads/2023/11/engelli-cocuk-haklari-agi.png",
+    "description": "Sivil toplum kuruluşları tarafından engelli çocukların haklarını görünür kılmak, bu hakları korumada, engelli çocuğa her türlü şiddeti, ihmali, ayrımcılığı ve engelli çocuğun istismarını, mevzuattan kaynaklı yoksunlukları ve hak ihlallerini tespit etmede ve önlemede gösterge temelli ve kanıta dayalı izleme ve savunu rolünü güçlendirmek yani savunu, lobicilik, takip ve farkındalık çalışmaları yapmak, iyi uygulama örneklerini paylaşmak ve çözüm önerileri geliştirmek amacıyla kurulan işbirliği “Engelli Çocuk Hakları Ağı” olarak isimlendirilmiştir.\n\nEÇHA çocukları birey olarak kabul eder.",
+    "links": []
+  },
+  {
+    "name": "Uludağ Üniversitesi",
+    "slug": "uludag-universitesi",
+    "logo": "/uploads/2025/08/images.png",
+    "description": "",
+    "links": []
+  }
+]

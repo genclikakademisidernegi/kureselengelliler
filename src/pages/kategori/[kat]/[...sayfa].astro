@@ -1,0 +1,18 @@
+---
+import Liste from '../../../components/HaberListesi.astro';
+import { haberler, HABER_SAYFA } from '../../../lib/icerik';
+import site from '../../../data/site.json';
+export async function getStaticPaths() {
+  const tum = await haberler();
+  return site.categories.flatMap((c) => {
+    const liste = tum.filter((h) => h.data.categories.includes(c.name));
+    const toplam = Math.max(1, Math.ceil(liste.length / HABER_SAYFA));
+    return Array.from({ length: toplam }, (_, i) => ({
+      params: { kat: c.slug, sayfa: i === 0 ? undefined : `sayfa/${i + 1}` },
+      props: { kategori: c, liste: liste.slice(i * HABER_SAYFA, (i + 1) * HABER_SAYFA), simdiki: i + 1, toplam, sayi: liste.length },
+    }));
+  });
+}
+const { kategori, liste, simdiki, toplam, sayi } = Astro.props;
+---
+<Liste haberler={liste} simdiki={simdiki} toplam={toplam} sayi={sayi} kategori={kategori} />

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const c = site.contact;
+---
+<Base title="İletişim" description={`${site.name} iletişim bilgileri: ${c.address}`}>
+  <SayfaBasi title="İletişim" aciklama="Sorularınız, iş birliği önerileriniz ve gönüllülük için bize ulaşın." />
+  <div class="kap bolum">
+    <div class="iki-sutun">
+      <div class="kutu">
+        <h2>İletişim bilgileri</h2>
+        <ul class="iletisim-liste">
+          <li><span class="ikon"><Icon name="pin" /></span><div><b>Adres</b><address style="font-style:normal">{c.address}</address></div></li>
+          <li><span class="ikon"><Icon name="mail" /></span><div><b>E-posta</b><a href={`mailto:${c.email}`}>{c.email}</a></div></li>
+          <li><span class="ikon"><Icon name="phone" /></span><div><b>Telefon</b><a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a></div></li>
+        </ul>
+        <h2 style="margin-top:2rem">Bizi takip edin</h2>
+        <ul class="sosyal" style="justify-content:flex-start">
+          {site.socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} (yeni sekmede açılır)`}><Icon name={s.name.toLowerCase()} /></a></li>)}
+        </ul>
+        <div class="btn-grup" style="margin-top:2rem">
+          <a class="btn" href={`mailto:${c.email}?subject=${encodeURIComponent('Web sitesi üzerinden mesaj')}`}><Icon name="mail" /> E-posta gönderin</a>
+          <a class="btn btn-ikincil" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`} target="_blank" rel="noopener noreferrer">Yol tarifi al <span class="sr-only">(yeni sekmede açılır)</span></a>
+        </div>
+      </div>
+      <iframe class="harita" src={c.mapEmbed} title={`Harita: ${c.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</Base>

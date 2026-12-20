@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from './SayfaBasi.astro';
+import HaberKarti from './HaberKarti.astro';
+import Sayfalama from './Sayfalama.astro';
+import site from '../data/site.json';
+import { url } from '../lib/util';
+import type { Haber } from '../lib/icerik';
+interface Props { haberler: Haber[]; simdiki: number; toplam: number; sayi: number; kategori?: { name: string; slug: string } }
+const { haberler, simdiki, toplam, sayi, kategori } = Astro.props;
+const kok = kategori ? `/kategori/${kategori.slug}/` : '/haberler/';
+const baslik = kategori ? kategori.name : 'Duyurular & Haberler';
+---
+<Base title={simdiki > 1 ? `${baslik} – Sayfa ${simdiki}` : baslik} description={`${site.name}: ${baslik}`}>
+  <SayfaBasi title={baslik} aciklama={`${sayi} yazı${simdiki > 1 ? ` · Sayfa ${simdiki}/${toplam}` : ''}`} kirinti={kategori ? [{ title: 'Haberler', href: '/haberler/' }] : []} />
+  <div class="kap bolum">
+    <nav aria-label="Kategoriler">
+      <ul class="cipler">
+        <li><a href={url('/haberler/')} aria-current={!kategori ? 'page' : undefined}>Tümü</a></li>
+        {site.categories.map((c) => <li><a href={url(`/kategori/${c.slug}/`)} aria-current={kategori?.slug === c.slug ? 'page' : undefined}>{c.name}</a></li>)}
+      </ul>
+    </nav>
+    <div class="izgara">{haberler.map((h) => <HaberKarti haber={h} baslikSeviyesi="h2" />)}</div>
+    <Sayfalama simdiki={simdiki} toplam={toplam} kok={kok} />
+  </div>
+</Base>

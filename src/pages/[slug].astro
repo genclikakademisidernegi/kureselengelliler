@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import HaberKarti from '../components/HaberKarti.astro';
+import { haberler, kategoriSlug } from '../lib/icerik';
+import { url, tarih, isoTarih, ozet } from '../lib/util';
+import site from '../data/site.json';
+
+export async function getStaticPaths() {
+  const tum = await haberler();
+  const sayfalar = await getCollection('sayfalar');
+  return [
+    ...sayfalar.map((e) => ({ params: { slug: e.id }, props: { tur: 'sayfa', entry: e, onceki: null, sonraki: null, ilgili: [] } })),
+    ...tum.map((e, i) => ({
+      params: { slug: e.id },
+      props: {
+        tur: 'haber', entry: e,
+        sonraki: tum[i - 1] ?? null, onceki: tum[i + 1] ?? null,
+        ilgili: tum.filter((h) => h.id !== e.id && h.data.categories.some((c) => e.data.categories.includes(c))).slice(0, 3),
+      },
+    })),
+  ];
+}
+
+const { tur, entry, onceki, sonraki, ilgili } = Astro.props as any;
+const { Content } = await render(entry);
+const d = entry.data;
+const haberMi = tur === 'haber';
+const projeMi = site.projeler.some((p) => p.href === `/${entry.id}/`);
+const kapakGoster = d.cover && !entry.body?.includes(d.cover);
+const kat = haberMi ? d.categories[0] : undefined;
+const kirinti = haberMi
+  ? [{ title: 'Haberler', href: '/haberler/' }, ...(kat && kategoriSlug(kat) ? [{ title: kat, href: `/kategori/${kategoriSlug(kat)}/` }] : [])]
+  : projeMi ? [{ title: 'Projeler', href: '/projeler/' }] : [];
+---
+<Base title={d.title} description={ozet(d.excerpt || entry.body, 160)} image={d.cover} type={haberMi ? 'article' : 'website'}>
+  <SayfaBasi title={d.title} kirinti={kirinti}>
+    {haberMi && (
+      <div class="meta" style="margin-top:.75rem">
+        <time datetime={isoTarih(d.date)}>{tarih(d.date)}</time>
+        {d.categories.map((c: string) => kategoriSlug(c) && <a class="etiket" href={url(`/kategori/${kategoriSlug(c)}/`)}>{c}</a>)}
+      </div>
+    )}
+  </SayfaBasi>
+  <div class="dar bolum" style="padding-top:2.5rem">
+    {kapakGoster && <figure class="kapak"><img src={url(d.cover)} alt="" /></figure>}
+    <article class="icerik">
+      <Content />
+    </article>
+    {haberMi && d.tags.length > 0 && (
+      <div class="yazi-alt">
+        <h2 class="sr-only">Etiketler</h2>
+        <ul class="etiketler">{d.tags.map((t: string) => <li>#{t}</li>)}</ul>
+      </div>
+    )}
+    {haberMi && (onceki || sonraki) && (
+      <nav class="onceki-sonraki" aria-label="Diğer haberler">
+        {onceki && <a href={url(`/${onceki.id}/`)}><small>‹ Önceki haber</small>{onceki.data.title}</a>}
+        {sonraki && <a class="sonraki" href={url(`/${sonraki.id}/`)}><small>Sonraki haber ›</small>{sonraki.data.title}</a>}
+      </nav>
+    )}
+  </div>
+  {haberMi && ilgili.length > 0 && (
+    <section class="bolum bolum-alt" aria-labelledby="ilgili">
+      <div class="kap">
+        <h2 id="ilgili" style="margin-top:0">İlgili haberler</h2>
+        <div class="izgara">{ilgili.map((h: any) => <HaberKarti haber={h} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

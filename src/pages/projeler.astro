@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import HaberKarti from '../components/HaberKarti.astro';
+import site from '../data/site.json';
+import { haberler } from '../lib/icerik';
+import { url } from '../lib/util';
+const projeHaberleri = (await haberler()).filter((h) => h.data.categories.includes('Projeler'));
+---
+<Base title="Projelerimiz" description="Küresel Girişimci Engelliler Derneği'nin yürüttüğü ulusal ve uluslararası projeler.">
+  <SayfaBasi title="Projelerimiz" aciklama="Engelli bireylerin toplumsal yaşama tam katılımı için yürüttüğümüz ulusal ve uluslararası projeler." />
+  <div class="kap bolum">
+    <div class="izgara">
+      {site.projeler.map((p) => (
+        <article class="kart">
+          <div class={`kart-gorsel${p.cover ? '' : ' bos'}`}><img src={url(p.cover || '/logo.png')} alt="" loading="lazy" /></div>
+          <div class="kart-ic"><h2 style="font-size:1.1rem;margin:0"><a href={url(p.href)} style="text-decoration:none">{p.title}</a></h2></div>
+        </article>
+      ))}
+    </div>
+  </div>
+  {projeHaberleri.length > 0 && (
+    <section class="bolum bolum-alt" aria-labelledby="proje-haber">
+      <div class="kap">
+        <h2 id="proje-haber" style="margin-top:0">Projelerden haberler</h2>
+        <div class="izgara">{projeHaberleri.map((h) => <HaberKarti haber={h} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

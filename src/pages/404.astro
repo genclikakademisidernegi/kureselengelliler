@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util';
+---
+<Base title="Sayfa bulunamadı">
+  <div class="dar bolum" style="text-align:center">
+    <p class="ust-baslik">Hata 404</p>
+    <h1>Aradığınız sayfa bulunamadı</h1>
+    <p>Sayfa taşınmış ya da kaldırılmış olabilir.</p>
+    <div class="btn-grup" style="justify-content:center">
+      <a class="btn" href={url('/')}>Ana sayfaya dön</a>
+      <a class="btn btn-ikincil" href={url('/haberler/')}>Haberlere göz at</a>
+    </div>
+  </div>
+</Base>

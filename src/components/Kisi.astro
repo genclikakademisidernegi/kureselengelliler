@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/util';
+import { marked } from '../lib/md';
+interface Props { k: { name: string; slug: string; role: string; photo: string | null; email: string | null; phone: string | null; socials: string[]; bio: string } }
+const { k } = Astro.props;
+const ag = (u: string) => ['instagram', 'linkedin', 'facebook', 'youtube'].find((n) => u.includes(n)) ?? 'external';
+const bas = k.name.split(/\s+/).map((s) => s[0]).slice(0, 2).join('');
+---
+<article class="kisi" id={k.slug}>
+  {k.photo ? <img src={url(k.photo)} alt="" loading="lazy" /> : <span class="avatar" aria-hidden="true">{bas}</span>}
+  <h3>{k.name}</h3>
+  {k.role && <p class="rol">{k.role}</p>}
+  {k.email && <p class="kisi-iletisim"><a href={`mailto:${k.email}`}>{k.email}</a></p>}
+  {k.socials.length > 0 && (
+    <ul class="sosyal" aria-label={`${k.name} sosyal medya`}>
+      {k.socials.map((s) => <li><a href={s} target="_blank" rel="noopener noreferrer" aria-label={`${k.name} – ${ag(s)} (yeni sekmede açılır)`}><Icon name={ag(s)} /></a></li>)}
+    </ul>
+  )}
+  {k.bio && (
+    <details>
+      <summary>Hakkında<span class="sr-only">: {k.name}</span></summary>
+      <div class="bio" set:html={marked(k.bio)} />
+    </details>
+  )}
+</article>

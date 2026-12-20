@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import ortaklar from '../data/ortaklar.json';
+import { url } from '../lib/util';
+import { marked } from '../lib/md';
+---
+<Base title="Kurumsal Ortaklarımız" description="Küresel Girişimci Engelliler Derneği'nin birlikte çalıştığı kurum ve kuruluşlar.">
+  <SayfaBasi title="Kurumsal Ortaklarımız" aciklama="Birlikte çalıştığımız ve projelerimizi destekleyen kurum ve kuruluşlar." kirinti={[{ title: 'Derneğimiz', href: '/hakkinda/' }]} />
+  <div class="kap bolum" style="padding-top:1rem">
+    {ortaklar.map((o) => (
+      <section class="ortak" id={o.slug} aria-labelledby={`b-${o.slug}`}>
+        <div class="ortak-logo">{o.logo ? <img src={url(o.logo)} alt="" loading="lazy" /> : <span aria-hidden="true">{o.name}</span>}</div>
+        <div>
+          <h2 id={`b-${o.slug}`}>{o.name}</h2>
+          {o.description ? <div class="icerik" set:html={marked(o.description)} /> : <p>Kurumsal ortağımız.</p>}
+          {o.links.map((l) => l.startsWith('/')
+            ? <p><a href={url(l)}>Belgeyi görüntüle</a></p>
+            : <p><a href={l} target="_blank" rel="noopener noreferrer">{new URL(l).hostname.replace('www.', '')} <span class="sr-only">(yeni sekmede açılır)</span></a></p>)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

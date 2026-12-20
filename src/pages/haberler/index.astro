@@ -1,0 +1,6 @@
+---
+import Liste from '../../components/HaberListesi.astro';
+import { haberler, HABER_SAYFA } from '../../lib/icerik';
+const tum = await haberler();
+---
+<Liste haberler={tum.slice(0, HABER_SAYFA)} simdiki={1} toplam={Math.ceil(tum.length / HABER_SAYFA)} sayi={tum.length} />

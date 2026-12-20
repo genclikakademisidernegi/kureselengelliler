@@ -1,0 +1,128 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HaberKarti from '../components/HaberKarti.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import ekip from '../data/ekip.json';
+import ortaklar from '../data/ortaklar.json';
+import { haberler } from '../lib/icerik';
+import { url, ozet } from '../lib/util';
+
+const tum = await haberler();
+const son = tum.slice(0, 6);
+const heroGorsel = tum.find((h) => h.data.cover)?.data.cover;
+const baskan = ekip.yonetimKurulu[0];
+const mesaj = await getEntry('sayfalar', 'baskanin-mesaji');
+const mesajParagraf = (mesaj?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
+  .filter((p) => p && !/^(merhaba|saygılarımla|teşekkür|özgür|küresel girişimci engelliler derneği başkanı)/i.test(p.replace(/[*#]/g, '').trim()));
+const yil = new Date().getFullYear() - site.founded;
+const ekipSayisi = ekip.yonetimKurulu.length + ekip.ekip.length;
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-baslik">
+    <div class="kap hero-izgara">
+      <div>
+        <span class="rozet">{site.founded}'ten beri Bursa'da</span>
+        <h1 id="hero-baslik">{site.intro.title}</h1>
+        <p>{site.intro.text}</p>
+        <div class="btn-grup" style="margin-top:1.75rem">
+          <a class="btn" href={url('/uye-ol/')}>Derneğe Üye Ol <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ikincil" href={url('/projeler/')}>Projelerimiz</a>
+        </div>
+      </div>
+      {heroGorsel && (
+        <div class="hero-gorsel">
+          <img src={url(heroGorsel)} alt="Derneğimizin bir proje etkinliğinden kare" />
+          <img class="logo-rozet" src={url('/logo.png')} alt="" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <div class="kap">
+    <ul class="sayilar" role="list" aria-label="Rakamlarla derneğimiz">
+      <li class="sayi"><b>{yil}+ yıl</b><span>sivil toplum deneyimi</span></li>
+      <li class="sayi"><b>{site.projeler.length}</b><span>proje</span></li>
+      <li class="sayi"><b>{tum.length}</b><span>haber ve duyuru</span></li>
+      <li class="sayi"><b>{ortaklar.length}</b><span>kurumsal ortak</span></li>
+    </ul>
+  </div>
+
+  <section class="bolum" aria-labelledby="son-haberler">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div><p class="ust-baslik">Güncel</p><h2 id="son-haberler">Duyurular &amp; Haberler</h2></div>
+        <a class="btn btn-ikincil" href={url('/haberler/')}>Tüm haberler</a>
+      </div>
+      <div class="izgara">{son.map((h) => <HaberKarti haber={h} />)}</div>
+    </div>
+  </section>
+
+  <section class="bolum bolum-alt" aria-labelledby="projeler">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div><p class="ust-baslik">Çalışmalarımız</p><h2 id="projeler">Projelerimiz</h2>
+        <p>Kültür sanat, spor, istihdam, hak savunuculuğu ve sosyal girişimcilik alanlarında ulusal ve uluslararası projeler.</p></div>
+        <a class="btn btn-ikincil" href={url('/projeler/')}>Tüm projeler</a>
+      </div>
+      <div class="izgara">
+        {site.projeler.slice(0, 6).map((p) => (
+          <article class="kart">
+            <div class={`kart-gorsel${p.cover ? '' : ' bos'}`}><img src={url(p.cover || '/logo.png')} alt="" loading="lazy" /></div>
+            <div class="kart-ic"><h3><a href={url(p.href)}>{p.title}</a></h3></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {mesajParagraf.length > 0 && (
+    <section class="bolum" aria-labelledby="baskan">
+      <div class="kap">
+        <h2 id="baskan" class="sr-only">Başkanın Mesajı</h2>
+        <div class="alinti">
+          {baskan.photo && <img src={url(baskan.photo)} alt={baskan.name} loading="lazy" />}
+          <div>
+            <blockquote>
+              {mesajParagraf.slice(0, 2).map((p) => <p>{ozet(p, 400)}</p>)}
+            </blockquote>
+            <cite>{baskan.name}<span>{baskan.role}</span></cite>
+            <p style="margin-top:1rem"><a href={url('/baskanin-mesaji/')}>Mesajın tamamını okuyun</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="bolum bolum-alt" aria-labelledby="ortaklar">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div><p class="ust-baslik">Birlikte daha güçlüyüz</p><h2 id="ortaklar">Kurumsal Ortaklarımız</h2></div>
+        <a class="btn btn-ikincil" href={url('/kurumsal-ortaklarimiz/')}>Tümünü gör</a>
+      </div>
+      <ul class="ortak-seridi" role="list" style="list-style:none;padding:0;margin:0">
+        {ortaklar.map((o) => (
+          <li><a href={url(`/kurumsal-ortaklarimiz/#${o.slug}`)}>
+            {o.logo ? <img src={url(o.logo)} alt={o.name} loading="lazy" /> : o.name}
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="katil">
+    <div class="kap">
+      <div class="cagri">
+        <div>
+          <h2 id="katil">Siz de aramıza katılın</h2>
+          <p>{ekipSayisi} kişilik gönüllü ekibimizle daha kapsayıcı bir toplum için çalışıyoruz. Üye olun ya da proje fikrinizle başvurun.</p>
+        </div>
+        <div class="btn-grup">
+          <a class="btn" href={url('/uye-ol/')}>Üye Ol</a>
+          <a class="btn btn-ikincil" href={url('/proje-basvuru/')}>Proje Başvurusu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

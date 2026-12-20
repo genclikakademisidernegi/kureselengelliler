@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/util';
+interface Props { simdiki: number; toplam: number; kok: string }
+const { simdiki, toplam, kok } = Astro.props;
+const href = (n: number) => url(n === 1 ? kok : `${kok}sayfa/${n}/`);
+---
+{toplam > 1 && (
+  <nav class="sayfalama" aria-label="Sayfalar">
+    {simdiki > 1 && <a href={href(simdiki - 1)} rel="prev">‹ Önceki</a>}
+    {Array.from({ length: toplam }, (_, i) => i + 1).map((n) =>
+      n === simdiki ? <span aria-current="page"><span class="sr-only">Sayfa </span>{n}</span>
+                    : <a href={href(n)}><span class="sr-only">Sayfa </span>{n}</a>)}
+    {simdiki < toplam && <a href={href(simdiki + 1)} rel="next">Sonraki ›</a>}
+  </nav>
+)}

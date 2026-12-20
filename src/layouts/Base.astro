@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import { url } from '../lib/util';
+
+interface Props { title?: string; description?: string; image?: string; type?: string }
+const { title, description = site.intro.text.slice(0, 160), image, type = 'website' } = Astro.props;
+const tamBaslik = title ? `${title} | ${site.name}` : `${site.name} – ${site.intro.title.replace(/…$/, '')}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const gorsel = new URL(url(image || '/logo.png'), Astro.site);
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={kanonik} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#121a4d" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title || site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={gorsel} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Kayıtlı erişilebilirlik tercihlerini sayfa çizilmeden uygula
+      try {
+        const h = document.documentElement;
+        const y = localStorage.getItem('yazi'); if (y) h.dataset.yazi = y;
+        if (localStorage.getItem('kontrast') === 'yuksek') h.dataset.kontrast = 'yuksek';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <Header />
+    <main id="icerik" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <dialog class="isik-kutusu" aria-label="Fotoğraf görüntüleyici">
+      <img alt="" />
+      <div class="kontroller">
+        <button type="button" data-yon="-1">‹ Önceki</button>
+        <button type="button" data-kapat>Kapat</button>
+        <button type="button" data-yon="1">Sonraki ›</button>
+      </div>
+    </dialog>
+    <script>
+      // Galeri fotoğraflarını büyütme (klavye ile de çalışır)
+      const dlg = document.querySelector<HTMLDialogElement>('.isik-kutusu')!;
+      const big = dlg.querySelector('img')!;
+      let liste: HTMLImageElement[] = [], i = 0;
+      const goster = () => { big.src = liste[i].src; big.alt = liste[i].alt; };
+      document.querySelectorAll('.galeri').forEach((g) => {
+        const imgs = [...g.querySelectorAll('img')];
+        imgs.forEach((img, n) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', `Fotoğrafı büyüt (${n + 1}/${imgs.length})`);
+          img.replaceWith(b); b.append(img);
+          b.addEventListener('click', () => { liste = imgs; i = n; goster(); dlg.showModal(); });
+        });
+      });
+      dlg.querySelectorAll<HTMLButtonElement>('[data-yon]').forEach((b) =>
+        b.addEventListener('click', () => { i = (i + Number(b.dataset.yon) + liste.length) % liste.length; goster(); }));
+      dlg.querySelector('[data-kapat]')!.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { i = (i + 1) % liste.length; goster(); }
+        if (e.key === 'ArrowLeft') { i = (i - 1 + liste.length) % liste.length; goster(); }
+      });
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    </script>
+  </body>
+</html>

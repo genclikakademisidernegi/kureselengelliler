@@ -1,0 +1,19 @@
+---
+import { url } from '../lib/util';
+interface Props { title: string; aciklama?: string; kirinti?: { title: string; href?: string }[] }
+const { title, aciklama, kirinti = [] } = Astro.props;
+---
+<div class="sayfa-bas">
+  <div class="kap">
+    <nav class="kirinti" aria-label="Sayfa konumu">
+      <ol>
+        <li><a href={url('/')}>Ana Sayfa</a></li>
+        {kirinti.map((k) => <li>{k.href ? <a href={url(k.href)}>{k.title}</a> : k.title}</li>)}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    {aciklama && <p>{aciklama}</p>}
+    <slot />
+  </div>
+</div>
