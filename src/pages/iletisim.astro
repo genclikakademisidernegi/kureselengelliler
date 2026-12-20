@@ -22,7 +22,7 @@ const c = site.contact;
         </ul>
         <div class="btn-grup" style="margin-top:2rem">
           <a class="btn" href={`mailto:${c.email}?subject=${encodeURIComponent('Web sitesi üzerinden mesaj')}`}><Icon name="mail" /> E-posta gönderin</a>
-          <a class="btn btn-ikincil" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`} target="_blank" rel="noopener noreferrer">Yol tarifi al <span class="sr-only">(yeni sekmede açılır)</span></a>
+          <a class="btn btn-acik" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`} target="_blank" rel="noopener noreferrer">Yol tarifi al <span class="sr-only">(yeni sekmede açılır)</span></a>
         </div>
       </div>
       <iframe class="harita" src={c.mapEmbed} title={`Harita: ${c.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

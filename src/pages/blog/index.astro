@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Icon from '../../components/Icon.astro';
+import { haberler } from '../../lib/icerik';
+import { url, tarih, isoTarih, ozet, kucuk } from '../../lib/util';
+
+const yazilar = (await haberler()).filter((h) => h.data.blog);
+const kapakBul = (h: (typeof yazilar)[number]) =>
+  h.data.cover || h.body?.match(/(?:\]\(|src=")(\/uploads\/[^)"\s]+\.(?:jpe?g|png|webp))/i)?.[1];
+const govdeOzeti = (b?: string) => (b ?? '').replace(/^(\s*(\*{1,3})[^\n]+?\2\s*\n)+/, '').replace(/^\s*Yeşeren Gençlik\s*-?\s*Gün\s*\d+\s*\n/i, '');
+---
+<Base title="Blog" description="Gençlerin kaleminden proje günlükleri, deneyimler ve görüşler.">
+  <SayfaBasi title="Blog" aciklama="Gençlerin kaleminden proje günlükleri, Erasmus+ deneyimleri ve görüş yazıları." />
+  <div class="kap bolum" style="padding-top:2.5rem">
+    <ul class="izgara" style="list-style:none;padding:0;margin:0">
+      {yazilar.map((h, i) => {
+        const k = kapakBul(h);
+        return (
+          <li data-anim style={`--sira:${i % 3}`}>
+            <article class="kart" style="height:100%">
+              <div class={`kart-gorsel${k ? '' : ' bos'}`}><img src={k ? kucuk(k, 480) : url('/logo.png')} alt="" loading="lazy" /></div>
+              <div class="kart-ic">
+                <div class="meta"><Icon name="pen" size={14} /><span>{h.data.yazar ?? 'KGED Blog'}</span><span aria-hidden="true">·</span><time datetime={isoTarih(h.data.date)}>{tarih(h.data.date)}</time></div>
+                <h2><a href={url(`/${h.id}/`)}>{h.data.title}</a></h2>
+                <p>{ozet(govdeOzeti(h.body), 140)}</p>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

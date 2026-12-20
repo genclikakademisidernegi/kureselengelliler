@@ -18,6 +18,9 @@ const haberler = defineCollection({
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     excerpt: z.string().optional(),
+    // Blog yazısı mı? (deneyim, günlük, görüş yazıları). Blog sayfasında listelenir.
+    blog: z.boolean().default(false),
+    yazar: z.string().optional(),
   }),
 });
 

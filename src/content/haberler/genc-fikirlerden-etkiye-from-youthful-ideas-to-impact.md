@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_8374.jpeg
 excerpt: Genç Fikirlerden Etkiye Yeşeren Gençlik-Gün5 Erasmus+ Yeşeren Gençlik projemizin beşinci gününde, doğadan aldığımız ilhamı toplumsal farkındalığa dönüştürdük. Proaktif Gençlik Derneği olarak, gençlerin yalnızca doğayla değil, toplumla da bağ kurmasını önemsiyoruz.…
 wpId: 1591
 oldUrl: https://girisimciengelli.org.tr/genc-fikirlerden-etkiye-from-youthful-ideas-to-impact/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Genç Fikirlerden Etkiye***

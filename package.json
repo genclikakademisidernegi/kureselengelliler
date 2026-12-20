@@ -5,15 +5,19 @@
   "private": true,
   "description": "Küresel Girişimci Engelliler Derneği web sitesi",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/kucuk-gorseller.mjs && astro dev",
+    "build": "node scripts/kucuk-gorseller.mjs && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "gorseller": "node scripts/kucuk-gorseller.mjs",
+    "salto": "node scripts/salto.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@lucide/astro": "^1.94.0",
     "astro": "^7.5.2"
   }
 }

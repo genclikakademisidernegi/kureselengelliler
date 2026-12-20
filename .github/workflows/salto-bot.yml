@@ -1,0 +1,44 @@
+name: SALTO fırsat botu
+
+# Her gün SALTO-YOUTH Avrupa Eğitim Takvimi'ndeki, Türkiye'den katılıma açık
+# etkinlikleri çeker; liste değiştiyse kaydeder ve siteyi yeniden yayımlar.
+# Not: GitHub zamanlanmış görevleri yalnızca varsayılan daldaki (main) dosyadan çalıştırır.
+on:
+  schedule:
+    - cron: '17 4 * * *' # her gün 07:17 (Türkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: salto-bot
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: SALTO-YOUTH duyurularını çek
+        run: node scripts/salto.mjs
+      - name: Değiştiyse kaydet ve siteyi yeniden yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/salto.json; then
+            echo "Fırsat listesi değişmedi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/salto.json
+          git commit -m "SALTO fırsatları güncellendi ($(date -u +%Y-%m-%d))"
+          git push
+          # Bot commit'leri yayımlama iş akışını kendiliğinden tetiklemez; elle başlat
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"

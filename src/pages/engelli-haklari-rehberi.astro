@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import { rehberKonulari } from '../data/menu';
+
+const adresler = [
+  { ad: 'Aile ve Sosyal Hizmetler Bakanlığı', href: 'https://www.aile.gov.tr/', aciklama: 'Engelli ve yaşlı hizmetleri, sosyal destekler.' },
+  { ad: 'e-Devlet Kapısı', href: 'https://www.turkiye.gov.tr/', aciklama: 'Başvurular ve belge sorgulamaları.' },
+  { ad: 'Türkiye İş Kurumu (İŞKUR)', href: 'https://www.iskur.gov.tr/', aciklama: 'İş arama ve mesleki eğitim programları.' },
+  { ad: 'Özel Eğitim ve Rehberlik Hizmetleri', href: 'https://orgm.meb.gov.tr/', aciklama: 'Millî Eğitim Bakanlığı özel eğitim hizmetleri.' },
+];
+---
+<Base title="Engelli Hakları Rehberi" description="Eğitimden istihdama, sağlıktan ulaşıma engelli bireylerin hakları hakkında sade dilde rehber.">
+  <SayfaBasi title="Engelli Hakları Rehberi" aciklama="Eğitimden istihdama, sağlıktan ulaşıma; engelli bireylerin ve ailelerinin bilmesi gereken hakları sade bir dille, adım adım anlatıyoruz." />
+
+  <div class="kap bolum" style="padding-top:2.5rem">
+    <div class="uyari" style="margin:0 0 2rem"><Icon name="info" /><p style="margin:0"><b>Rehber hazırlanıyor.</b> Başlıkların ayrıntılı içerikleri yayımlandıkça bu sayfaya eklenecek. Buradaki bilgiler genel bilgilendirme amaçlıdır; kişisel durumunuz için ilgili kuruma ya da derneğimize danışın.</p></div>
+
+    <nav aria-label="Rehber başlıkları">
+      <ul class="cipler">
+        {rehberKonulari.map((k) => <li><a href={`#${k.id}`}>{k.baslik}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="rehber-izgara" style="grid-template-columns:1fr">
+      {rehberKonulari.map((k, i) => (
+        <section class="rehber-kart" id={k.id} aria-labelledby={`${k.id}-b`} data-anim style={`--sira:${i % 2};scroll-margin-top:110px`}>
+          <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap">
+            <span class={`ikon-kutu renk-${k.renk}`} aria-hidden="true"><Icon name={k.ikon} size={24} /></span>
+            <div style="flex:1;min-width:240px">
+              <h2 id={`${k.id}-b`} style="margin:.2rem 0 .4rem;font-size:1.4rem">{k.baslik}</h2>
+              <p>{k.ozet}</p>
+              <p style="margin-top:.75rem"><span class="etiket" style="background:var(--zemin-3);color:var(--metin-2)">İçerik hazırlanıyor</span></p>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="iki-sutun" style="margin-top:3rem">
+      <div class="kutu">
+        <h2 style="font-size:1.3rem">Faydalı resmî adresler</h2>
+        <ul class="iletisim-liste">
+          {adresler.map((a) => (
+            <li>
+              <span class="ikon" aria-hidden="true"><Icon name="landmark" /></span>
+              <span><a href={a.href} target="_blank" rel="noopener noreferrer">{a.ad}<span class="sr-only"> (yeni sekmede açılır)</span></a><br /><small style="color:var(--metin-2)">{a.aciklama}</small></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="kutu">
+        <h2 style="font-size:1.3rem">Sorunuz mu var?</h2>
+        <p>Hak arama sürecinizde nereye başvuracağınızı bilmiyorsanız bize yazın; sizi doğru kuruma yönlendirmeye çalışalım.</p>
+        <div class="btn-grup">
+          <a class="btn" href={`mailto:${site.contact.email}?subject=Hak%20rehberi%20sorusu`}>Bize yazın <Icon name="mail" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

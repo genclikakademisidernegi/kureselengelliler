@@ -8,6 +8,7 @@ cover: /uploads/2024/01/IMG_4394-min.jpg
 excerpt: 'Sporun birleştirici ve güçlendirici etkisi, Türkiye’nin Bursa kentinde gerçekleşen unutulmaz bir gençlik hareketliliği projesinde hayat buldu. “Engelliler için Sporun Durdurulamaz Gücü: Erasmus+ Deneyimim” başlıklı bu yazıda, Romanya, İspanya, İtalya ve…'
 wpId: 1011
 oldUrl: https://girisimciengelli.org.tr/engelliler-icin-sporun-durdurulamaz-gucu-erasmus-deneyimim/
+blog: true
 ---
 
 Sporun birleştirici ve güçlendirici etkisi, Türkiye’nin Bursa kentinde gerçekleşen unutulmaz bir gençlik hareketliliği projesinde hayat buldu. “Engelliler için Sporun Durdurulamaz Gücü: Erasmus+ Deneyimim” başlıklı bu yazıda, Romanya, İspanya, İtalya ve Makedonya’dan gelen katılımcılara Türkiye Bursa’da ev sahipliği yaptı. Engellilerin sporla güçlendirilmesine odaklanan ve birbirinden farklı beş spor dalını engelli ve engelsiz bireylerin birlikte deneyimlemesini sağlayan bu proje beş ayrı ülkede de çeşitli kazanımlar elde edilmesini sağladı. Kültürler arası etkileşim, unutulmaz lezzetler ve engelli bireylerle kurulan güçlü bağlar, bu projenin bize kazandırdığı değerli anlardan sadece birkaçı. Sporun insanları bir araya getirme gücünü keşfetmek adına bu verimli projede katılım sağlayan arkadaşlarımız projemizden böyle bahsetmiş. “Engelliler için Sporun Durdurulamaz Gücü: Erasmus+ Deneyimim”

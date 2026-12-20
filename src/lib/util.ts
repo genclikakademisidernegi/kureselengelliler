@@ -24,3 +24,14 @@ export function ozet(text: string | undefined, n = 180) {
     .replace(/[#*_>`|-]+/g, ' ').replace(/\s+/g, ' ').trim();
   return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
 }
+
+/** /uploads/... görselinin küçük WebP kopyası (scripts/kucuk-gorseller.mjs üretir). */
+export function kucuk(path?: string | null, w: 480 | 960 = 480): string {
+  if (!path) return '';
+  if (!/^\/uploads\/.+\.(jpe?g|png|webp)$/i.test(path)) return url(path);
+  return url(path.replace(/^\/uploads\//, '/_k/').replace(/\.[^.]+$/, `-${w}.webp`));
+}
+export function srcset(path?: string | null): string | undefined {
+  if (!path || !/^\/uploads\/.+\.(jpe?g|png|webp)$/i.test(path)) return undefined;
+  return `${kucuk(path, 480)} 480w, ${kucuk(path, 960)} 960w`;
+}

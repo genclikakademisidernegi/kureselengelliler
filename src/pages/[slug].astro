@@ -6,6 +6,7 @@ import HaberKarti from '../components/HaberKarti.astro';
 import { haberler, kategoriSlug } from '../lib/icerik';
 import { url, tarih, isoTarih, ozet } from '../lib/util';
 import site from '../data/site.json';
+import { blogUrl } from '../data/menu';
 
 export async function getStaticPaths() {
   const tum = await haberler();
@@ -30,7 +31,9 @@ const haberMi = tur === 'haber';
 const projeMi = site.projeler.some((p) => p.href === `/${entry.id}/`);
 const kapakGoster = d.cover && !entry.body?.includes(d.cover);
 const kat = haberMi ? d.categories[0] : undefined;
-const kirinti = haberMi
+const kirinti = haberMi && d.blog
+  ? [{ title: 'Blog', href: blogUrl }]
+  : haberMi
   ? [{ title: 'Haberler', href: '/haberler/' }, ...(kat && kategoriSlug(kat) ? [{ title: kat, href: `/kategori/${kategoriSlug(kat)}/` }] : [])]
   : projeMi ? [{ title: 'Projeler', href: '/projeler/' }] : [];
 ---
@@ -39,6 +42,7 @@ const kirinti = haberMi
     {haberMi && (
       <div class="meta" style="margin-top:.75rem">
         <time datetime={isoTarih(d.date)}>{tarih(d.date)}</time>
+        {d.yazar && <span>Yazan: {d.yazar}</span>}
         {d.categories.map((c: string) => kategoriSlug(c) && <a class="etiket" href={url(`/kategori/${kategoriSlug(c)}/`)}>{c}</a>)}
       </div>
     )}

@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_7927.jpeg
 excerpt: Doğadan Kültüre Yeşeren Gençlik-Gün3 Yeşeren Gençlik projemizin üçüncü gününde, doğayla başlayan yolculuğumuz bizi kültürel mirasla buluşturdu. Proaktif Gençlik Derneği olarak gençlerle birlikte hem sürdürülebilir tarım pratiklerini yerinde gözlemledik hem de…
 wpId: 1572
 oldUrl: https://girisimciengelli.org.tr/dogadan-kulture-from-nature-to-culture/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Doğadan Kültüre***

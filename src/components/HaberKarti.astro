@@ -1,7 +1,7 @@
 ---
 import type { Haber } from '../lib/icerik';
 import { kategoriSlug } from '../lib/icerik';
-import { url, tarih, isoTarih, ozet } from '../lib/util';
+import { url, tarih, isoTarih, ozet, kucuk, srcset } from '../lib/util';
 interface Props { haber: Haber; baslikSeviyesi?: 'h2' | 'h3' }
 const { haber, baslikSeviyesi = 'h3' } = Astro.props;
 const d = haber.data;
@@ -11,7 +11,9 @@ const kat = d.categories[0];
 ---
 <article class="kart">
   <div class={`kart-gorsel${kapak ? '' : ' bos'}`}>
-    <img src={url(kapak || '/logo.png')} alt="" loading="lazy" decoding="async" />
+    {kapak
+      ? <img src={kucuk(kapak, 480)} srcset={srcset(kapak)} sizes="(max-width: 640px) 92vw, 400px" alt="" loading="lazy" decoding="async" />
+      : <img src={url('/logo.png')} alt="" loading="lazy" decoding="async" />}
   </div>
   <div class="kart-ic">
     <div class="meta">

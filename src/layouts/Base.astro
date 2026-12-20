@@ -2,12 +2,13 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 import { url } from '../lib/util';
 
 interface Props { title?: string; description?: string; image?: string; type?: string }
 const { title, description = site.intro.text.slice(0, 160), image, type = 'website' } = Astro.props;
-const tamBaslik = title ? `${title} | ${site.name}` : `${site.name} – ${site.intro.title.replace(/…$/, '')}`;
+const tamBaslik = title ? `${title} | ${site.name}` : `${site.name} – Herkese eşit yaşam olanakları`;
 const kanonik = new URL(Astro.url.pathname, Astro.site);
 const gorsel = new URL(url(image || '/logo.png'), Astro.site);
 ---
@@ -22,7 +23,7 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
     <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
-    <meta name="theme-color" content="#121a4d" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:type" content={type} />
@@ -32,12 +33,21 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
     <meta property="og:image" content={gorsel} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // Kayıtlı erişilebilirlik tercihlerini sayfa çizilmeden uygula
-      try {
-        const h = document.documentElement;
-        const y = localStorage.getItem('yazi'); if (y) h.dataset.yazi = y;
-        if (localStorage.getItem('kontrast') === 'yuksek') h.dataset.kontrast = 'yuksek';
-      } catch (e) {}
+      // Kayıtlı erişilebilirlik tercihlerini sayfa çizilmeden uygula (titreme olmasın)
+      (function () {
+        var h = document.documentElement;
+        h.classList.add('js');
+        try {
+          var y = localStorage.getItem('yazi'); if (y && y !== '0') h.dataset.yazi = y;
+          if (localStorage.getItem('kontrast') === 'yuksek') h.dataset.kontrast = 'yuksek';
+          ['baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik'].forEach(function (k) {
+            if (localStorage.getItem(k) === '1') h.classList.add(k);
+          });
+          var m = localStorage.getItem('hareket');
+          if (m === 'kapali' || (!m && matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('hareketsiz');
+          else if (m === 'acik') h.classList.add('hareket-acik');
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>
@@ -47,6 +57,85 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
       <slot />
     </main>
     <Footer />
+
+    <!-- Erişilebilirlik paneli -->
+    <dialog class="erisim-panel" id="erisim-panel" aria-labelledby="erisim-baslik">
+      <div class="panel-ust">
+        <h2 id="erisim-baslik"><Icon name="access" size={26} /> Erişilebilirlik</h2>
+        <button class="kapat" type="button" data-panel-kapat aria-label="Paneli kapat"><Icon name="x" /></button>
+      </div>
+      <div class="panel-govde">
+        <section class="panel-bolum" aria-labelledby="pb-gorme">
+          <h3 id="pb-gorme"><Icon name="eye" size={16} /> Görme</h3>
+          <div class="yazi-ayar" role="group" aria-label="Yazı boyutu">
+            <button type="button" data-yazi="-1" aria-label="Yazıyı küçült">A−</button>
+            <div>
+              <div class="yazi-olcer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="panel-not" style="text-align:center;margin:.35rem 0 0" aria-live="polite" data-yazi-durum>Yazı boyutu: normal</p>
+            </div>
+            <button type="button" data-yazi="1" aria-label="Yazıyı büyüt">A+</button>
+          </div>
+          <div class="ayar-izgara" style="margin-top:.6rem">
+            <button class="ayar" type="button" data-ayar="kontrast" aria-pressed="false"><Icon name="contrast" />Yüksek kontrast<small>Siyah zemin, sarı bağlantılar</small></button>
+            <button class="ayar" type="button" data-ayar="baglanti-vurgula" aria-pressed="false"><Icon name="underline" />Bağlantıları vurgula<small>Tüm bağlantılar belirgin</small></button>
+            <button class="ayar" type="button" data-ayar="buyuk-imlec" aria-pressed="false"><Icon name="cursor" />Büyük imleç<small>Fare oku büyür</small></button>
+            <button class="ayar" type="button" data-oku aria-describedby="oku-not"><Icon name="volume" />Sesli oku<small>Sayfayı Türkçe seslendirir</small></button>
+          </div>
+          <p class="panel-not" id="oku-not">Bir bölümü seçip “Sesli oku”ya basarsanız yalnızca seçtiğiniz metin okunur. Ekran okuyucu kullanıyorsanız sayfa başlıkları ve yer imleriyle (landmark) gezinebilirsiniz.</p>
+        </section>
+
+        <section class="panel-bolum" aria-labelledby="pb-okuma">
+          <h3 id="pb-okuma"><Icon name="book" size={16} /> Okuma ve odak</h3>
+          <div class="ayar-izgara">
+            <button class="ayar" type="button" data-ayar="genis-aralik" aria-pressed="false"><Icon name="spacing" />Geniş aralık<small>Satır ve harf aralığı</small></button>
+            <button class="ayar" type="button" data-ayar="okuma-cizgisi-acik" aria-pressed="false"><Icon name="ruler" />Okuma çizgisi<small>Satırı takip etmeyi kolaylaştırır</small></button>
+            <button class="ayar genis" type="button" data-ayar="hareketsiz" aria-pressed="false"><Icon name="motion" />Animasyonları durdur<small style="margin-left:auto">Kayan ve hareketli öğeler durur</small></button>
+          </div>
+        </section>
+
+        <section class="panel-bolum" aria-labelledby="pb-isitme">
+          <h3 id="pb-isitme"><Icon name="ear" size={16} /> İşitme</h3>
+          <div class="ayar-izgara">
+            <button class="ayar" type="button" data-ayar="tid" aria-pressed="false"><Icon name="hand" />İşaret dili (TİD)<small>Sayfanın TİD anlatımı</small></button>
+            <button class="ayar" type="button" data-ayar="altyazi" aria-pressed="false"><Icon name="cc" />Altyazılar<small>Videolarda hep açık</small></button>
+          </div>
+          <p class="panel-not">Sitedeki hiçbir bilgi yalnızca sesle verilmez. Bize her konuda e-postayla yazılı olarak ulaşabilirsiniz: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+        </section>
+
+        <button class="ayar genis" type="button" data-sifirla style="width:100%"><Icon name="reset" />Tüm ayarları sıfırla</button>
+        <p class="panel-not">Ayarlarınız yalnızca bu tarayıcıda saklanır.</p>
+      </div>
+    </dialog>
+
+    <!-- Sesli okuma çubuğu -->
+    <div class="okuma-cubugu" role="region" aria-label="Sesli okuma denetimleri">
+      <span aria-live="polite" data-oku-durum>Okunuyor</span>
+      <button type="button" data-oku-duraklat aria-label="Duraklat"><Icon name="pause" /></button>
+      <label class="sr-only" for="oku-hiz">Okuma hızı</label>
+      <select id="oku-hiz" data-oku-hiz>
+        <option value="0.8">0,8×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1,25×</option>
+        <option value="1.5">1,5×</option>
+      </select>
+      <button type="button" data-oku-durdur aria-label="Okumayı bitir"><Icon name="stop" /></button>
+    </div>
+
+    <!-- Türk İşaret Dili penceresi -->
+    <aside class="tid-pencere" aria-labelledby="tid-baslik">
+      <header>
+        <span id="tid-baslik" style="display:inline-flex;align-items:center;gap:.45rem"><Icon name="hand" /> Türk İşaret Dili</span>
+        <button class="kapat" type="button" data-tid-kapat aria-label="TİD penceresini kapat"><Icon name="x" /></button>
+      </header>
+      <div data-tid-icerik></div>
+    </aside>
+
+    <div class="okuma-cizgisi" aria-hidden="true"></div>
+
+    <button class="erisim-yuzen" type="button" data-panel-ac aria-haspopup="dialog" aria-controls="erisim-panel" aria-label="Erişilebilirlik ayarları">
+      <Icon name="access" size={30} />
+    </button>
+
     <dialog class="isik-kutusu" aria-label="Fotoğraf görüntüleyici">
       <img alt="" />
       <div class="kontroller">
@@ -55,12 +144,251 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
         <button type="button" data-yon="1">Sonraki ›</button>
       </div>
     </dialog>
+
     <script>
-      // Galeri fotoğraflarını büyütme (klavye ile de çalışır)
+      import tid from '../data/tid.json';
+      const html = document.documentElement;
+      const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+      const kaydet = (k: string, v: string | null) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+      const oku = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+      /* ---------------- Erişilebilirlik paneli ---------------- */
+      const panel = document.getElementById('erisim-panel') as HTMLDialogElement;
+      let panelAcan: HTMLElement | null = null;
+      document.querySelectorAll<HTMLElement>('[data-panel-ac]').forEach((b) =>
+        b.addEventListener('click', () => { panelAcan = b; panel.showModal(); }));
+      panel.querySelector('[data-panel-kapat]')!.addEventListener('click', () => panel.close());
+      panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
+      panel.addEventListener('close', () => panelAcan?.focus());
+
+      // Yazı boyutu (0–4)
+      const yaziAdlari = ['normal', 'biraz büyük', 'büyük', 'çok büyük', 'en büyük'];
+      const yaziGoster = () => {
+        const n = Number(html.dataset.yazi || 0);
+        panel.querySelectorAll('.yazi-olcer i').forEach((i, k) => i.classList.toggle('dolu', k <= n));
+        panel.querySelector('[data-yazi-durum]')!.textContent = `Yazı boyutu: ${yaziAdlari[n]}`;
+      };
+      panel.querySelectorAll<HTMLButtonElement>('[data-yazi]').forEach((b) => b.addEventListener('click', () => {
+        const n = Math.max(0, Math.min(4, Number(html.dataset.yazi || 0) + Number(b.dataset.yazi)));
+        if (n) html.dataset.yazi = String(n); else delete html.dataset.yazi;
+        kaydet('yazi', String(n)); yaziGoster();
+      }));
+
+      // Aç/kapa ayarları
+      const durum: Record<string, () => boolean> = {
+        kontrast: () => html.dataset.kontrast === 'yuksek',
+        hareketsiz: () => html.classList.contains('hareketsiz'),
+        tid: () => oku('tid') === '1',
+        altyazi: () => oku('altyazi') === '1',
+      };
+      const uygula: Record<string, (acik: boolean) => void> = {
+        kontrast: (a) => { if (a) html.dataset.kontrast = 'yuksek'; else delete html.dataset.kontrast; kaydet('kontrast', a ? 'yuksek' : null); },
+        hareketsiz: (a) => { html.classList.toggle('hareketsiz', a); html.classList.toggle('hareket-acik', !a); kaydet('hareket', a ? 'kapali' : 'acik'); },
+        tid: (a) => { kaydet('tid', a ? '1' : null); tidGoster(); },
+        altyazi: (a) => { kaydet('altyazi', a ? '1' : null); altyazilar(); },
+      };
+      const ayarDugmeleri = [...panel.querySelectorAll<HTMLButtonElement>('[data-ayar]')];
+      const dugmeleriGuncelle = () => ayarDugmeleri.forEach((b) => {
+        const k = b.dataset.ayar!;
+        b.setAttribute('aria-pressed', String(durum[k] ? durum[k]() : html.classList.contains(k)));
+      });
+      ayarDugmeleri.forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.ayar!;
+        const acik = b.getAttribute('aria-pressed') !== 'true';
+        if (uygula[k]) uygula[k](acik);
+        else { html.classList.toggle(k, acik); kaydet(k, acik ? '1' : null); }
+        dugmeleriGuncelle();
+      }));
+      panel.querySelector('[data-sifirla]')!.addEventListener('click', () => {
+        ['yazi', 'kontrast', 'hareket', 'tid', 'altyazi', 'baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik'].forEach((k) => kaydet(k, null));
+        delete html.dataset.yazi; delete html.dataset.kontrast;
+        html.classList.remove('baglanti-vurgula', 'genis-aralik', 'buyuk-imlec', 'okuma-cizgisi-acik', 'hareket-acik');
+        html.classList.toggle('hareketsiz', matchMedia('(prefers-reduced-motion: reduce)').matches);
+        tidGoster(); altyazilar(); yaziGoster(); dugmeleriGuncelle();
+      });
+
+      /* ---------------- Okuma çizgisi ---------------- */
+      const cizgi = document.querySelector<HTMLElement>('.okuma-cizgisi')!;
+      addEventListener('pointermove', (e) => {
+        if (html.classList.contains('okuma-cizgisi-acik')) cizgi.style.top = `${e.clientY}px`;
+      }, { passive: true });
+      document.addEventListener('focusin', (e) => {
+        if (!html.classList.contains('okuma-cizgisi-acik')) return;
+        const r = (e.target as HTMLElement).getBoundingClientRect?.();
+        if (r) cizgi.style.top = `${r.top + r.height / 2}px`;
+      });
+
+      /* ---------------- Altyazılar ---------------- */
+      function altyazilar() {
+        const acik = oku('altyazi') === '1';
+        document.querySelectorAll('video').forEach((v) => [...v.textTracks].forEach((t) => {
+          if (t.kind === 'captions' || t.kind === 'subtitles') t.mode = acik ? 'showing' : 'disabled';
+        }));
+        document.querySelectorAll<HTMLIFrameElement>('iframe[src*="youtube"]').forEach((f) => {
+          const u = new URL(f.src);
+          if (acik) { u.searchParams.set('cc_load_policy', '1'); u.searchParams.set('cc_lang_pref', 'tr'); }
+          else { u.searchParams.delete('cc_load_policy'); u.searchParams.delete('cc_lang_pref'); }
+          if (u.toString() !== f.src) f.src = u.toString();
+        });
+      }
+
+      /* ---------------- Türk İşaret Dili penceresi ---------------- */
+      const tidPencere = document.querySelector<HTMLElement>('.tid-pencere')!;
+      const tidIcerik = tidPencere.querySelector<HTMLElement>('[data-tid-icerik]')!;
+      function tidGoster() {
+        const acik = oku('tid') === '1';
+        tidPencere.classList.toggle('acik', acik);
+        if (!acik) { tidIcerik.replaceChildren(); return; }
+        const yol = location.pathname.slice(BASE.length) || '/';
+        const v = (tid.videolar as Record<string, { src: string; baslik?: string; altyazi?: string }>)[yol];
+        if (v) {
+          const video = document.createElement('video');
+          video.controls = true; video.playsInline = true; video.preload = 'metadata';
+          video.src = BASE + v.src;
+          video.setAttribute('aria-label', v.baslik || 'Sayfanın Türk İşaret Dili anlatımı');
+          if (v.altyazi) {
+            const t = document.createElement('track');
+            t.kind = 'captions'; t.srclang = 'tr'; t.label = 'Türkçe'; t.src = BASE + v.altyazi; t.default = true;
+            video.append(t);
+          }
+          tidIcerik.replaceChildren(video);
+        } else {
+          const d = document.createElement('div');
+          d.className = 'tid-bos';
+          d.innerHTML = '<b>Bu sayfanın TİD anlatımı hazırlanıyor.</b>Hazır olan sayfalarda işaret dili videosu bu pencerede kendiliğinden açılır.';
+          tidIcerik.replaceChildren(d);
+        }
+      }
+      tidPencere.querySelector('[data-tid-kapat]')!.addEventListener('click', () => { uygula.tid(false); dugmeleriGuncelle(); });
+
+      /* ---------------- Sesli okuma (Web Speech API) ---------------- */
+      const cubuk = document.querySelector<HTMLElement>('.okuma-cubugu')!;
+      const okuDurum = cubuk.querySelector<HTMLElement>('[data-oku-durum]')!;
+      const duraklatBtn = cubuk.querySelector<HTMLButtonElement>('[data-oku-duraklat]')!;
+      const hizSec = cubuk.querySelector<HTMLSelectElement>('[data-oku-hiz]')!;
+      const sentez = 'speechSynthesis' in window ? window.speechSynthesis : null;
+      let parcalar: { metin: string; el: Element | null }[] = [];
+      let sira = 0, aktifEl: Element | null = null, oturum = 0;
+      const sesSec = () => sentez?.getVoices().find((v) => v.lang.toLowerCase().startsWith('tr')) || null;
+
+      function bloklar(): { metin: string; el: Element | null }[] {
+        const secim = getSelection()?.toString().trim();
+        if (secim) return cumleler(secim).map((m) => ({ metin: m, el: null }));
+        const secici = 'h1,h2,h3,h4,p,li,blockquote,figcaption,dt,dd,td,th';
+        const els = [...document.querySelectorAll('main ' + secici)].filter((el) =>
+          !el.closest('[aria-hidden="true"],.sr-only,nav,[hidden],[data-okuma-yok]') &&
+          (el as HTMLElement).offsetParent !== null &&
+          !el.parentElement?.closest(secici));
+        return els.flatMap((el) => cumleler((el as HTMLElement).innerText).map((m) => ({ metin: m, el })));
+      }
+      function cumleler(t: string) {
+        const temiz = t.replace(/\s+/g, ' ').trim();
+        if (!temiz) return [];
+        const p = temiz.match(/[^.!?…]+[.!?…]*\s*/g) || [temiz];
+        const sonuc: string[] = []; let tampon = '';
+        for (const c of p) { if ((tampon + c).length > 220 && tampon) { sonuc.push(tampon.trim()); tampon = ''; } tampon += c; }
+        if (tampon.trim()) sonuc.push(tampon.trim());
+        return sonuc;
+      }
+      function vurgula(el: Element | null) {
+        if (aktifEl === el) return;
+        aktifEl?.classList.remove('okunuyor');
+        aktifEl = el;
+        if (el) {
+          el.classList.add('okunuyor');
+          el.scrollIntoView({ block: 'center', behavior: html.classList.contains('hareketsiz') ? 'auto' : 'smooth' });
+        }
+      }
+      function sonraki(o: number) {
+        if (o !== oturum || !sentez) return;
+        if (sira >= parcalar.length) { bitir(); return; }
+        const p = parcalar[sira];
+        vurgula(p.el);
+        const u = new SpeechSynthesisUtterance(p.metin);
+        u.lang = 'tr-TR'; u.rate = Number(hizSec.value);
+        const ses = sesSec(); if (ses) u.voice = ses;
+        u.onend = () => { sira++; sonraki(o); };
+        u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') { sira++; sonraki(o); } };
+        sentez.speak(u);
+      }
+      function baslat() {
+        if (!sentez) { alert('Tarayıcınız sesli okumayı desteklemiyor. Ekran okuyucu ya da güncel bir tarayıcı kullanabilirsiniz.'); return; }
+        sentez.cancel();
+        parcalar = bloklar(); sira = 0; oturum++;
+        if (!parcalar.length) return;
+        cubuk.classList.add('acik'); okuDurum.textContent = 'Okunuyor';
+        duraklatBtn.setAttribute('aria-label', 'Duraklat'); duraklatBtn.dataset.durum = 'oynuyor';
+        panel.open && panel.close();
+        sonraki(oturum);
+      }
+      function bitir() {
+        oturum++; sentez?.cancel(); vurgula(null);
+        cubuk.classList.remove('acik');
+      }
+      document.querySelectorAll('[data-oku]').forEach((b) => b.addEventListener('click', baslat));
+      cubuk.querySelector('[data-oku-durdur]')!.addEventListener('click', bitir);
+      duraklatBtn.addEventListener('click', () => {
+        if (!sentez) return;
+        if (duraklatBtn.dataset.durum === 'oynuyor') {
+          sentez.pause(); duraklatBtn.dataset.durum = 'durdu';
+          duraklatBtn.setAttribute('aria-label', 'Devam et'); okuDurum.textContent = 'Duraklatıldı';
+        } else {
+          sentez.resume(); duraklatBtn.dataset.durum = 'oynuyor';
+          duraklatBtn.setAttribute('aria-label', 'Duraklat'); okuDurum.textContent = 'Okunuyor';
+        }
+      });
+      hizSec.addEventListener('change', () => {
+        // Hız değişince o anki parçadan yeniden başla
+        if (!sentez || !cubuk.classList.contains('acik')) return;
+        oturum++; sentez.cancel(); const o = oturum; setTimeout(() => sonraki(o), 60);
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cubuk.classList.contains('acik') && !panel.open) bitir(); });
+      addEventListener('pagehide', () => sentez?.cancel());
+
+      /* ---------------- Görününce beliren öğeler ve sayaçlar ---------------- */
+      const say = (el: HTMLElement) => {
+        const hedef = Number(el.dataset.say), sure = 1400, t0 = performance.now();
+        if (html.classList.contains('hareketsiz') || !hedef) { el.textContent = el.dataset.say! + (el.dataset.ek || ''); return; }
+        const adim = (t: number) => {
+          const k = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(hedef * e).toLocaleString('tr-TR') + (el.dataset.ek || '');
+          if (k < 1) requestAnimationFrame(adim);
+        };
+        requestAnimationFrame(adim);
+      };
+      const gozlemci = 'IntersectionObserver' in window ? new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
+        if (!g.isIntersecting) return;
+        const el = g.target as HTMLElement;
+        el.classList.add('gorundu');
+        el.querySelectorAll<HTMLElement>('[data-say]').forEach(say);
+        if (el.dataset.say) say(el);
+        gozlemci!.unobserve(el);
+      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+      if (gozlemci && !html.classList.contains('hareketsiz')) document.querySelectorAll<HTMLElement>('[data-say]').forEach((el) => { el.textContent = '0'; });
+      document.querySelectorAll<HTMLElement>('[data-anim], [data-say-grup]').forEach((el) => {
+        if (gozlemci) gozlemci.observe(el); else el.classList.add('gorundu');
+      });
+
+      /* ---------------- Üst bar gölgesi ---------------- */
+      const ust = document.querySelector('.site-header');
+      const kaydir = () => ust?.classList.toggle('kaydi', scrollY > 8);
+      addEventListener('scroll', kaydir, { passive: true }); kaydir();
+
+      /* ---------------- Kolaj parallax (yalnız fare) ---------------- */
+      const kolaj = document.querySelector<HTMLElement>('.kolaj');
+      if (kolaj && matchMedia('(pointer: fine)').matches) {
+        addEventListener('pointermove', (e) => {
+          if (html.classList.contains('hareketsiz')) return;
+          kolaj.style.setProperty('--px', ((e.clientX / innerWidth) - 0.5).toFixed(3));
+          kolaj.style.setProperty('--py', ((e.clientY / innerHeight) - 0.5).toFixed(3));
+        }, { passive: true });
+      }
+
+      /* ---------------- Galeri ışık kutusu ---------------- */
       const dlg = document.querySelector<HTMLDialogElement>('.isik-kutusu')!;
       const big = dlg.querySelector('img')!;
       let liste: HTMLImageElement[] = [], i = 0;
-      const goster = () => { big.src = liste[i].src; big.alt = liste[i].alt; };
+      const goster = () => { big.src = liste[i].dataset.buyuk || liste[i].src; big.alt = liste[i].alt; };
       document.querySelectorAll('.galeri').forEach((g) => {
         const imgs = [...g.querySelectorAll('img')];
         imgs.forEach((img, n) => {
@@ -79,6 +407,9 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
         if (e.key === 'ArrowLeft') { i = (i - 1 + liste.length) % liste.length; goster(); }
       });
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+      // Başlangıç durumu
+      yaziGoster(); dugmeleriGuncelle(); tidGoster(); altyazilar();
     </script>
   </body>
 </html>

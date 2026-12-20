@@ -6,3 +6,4 @@ dist/
 scrape/uploads/
 __pycache__/
 .venv/
+public/_k/

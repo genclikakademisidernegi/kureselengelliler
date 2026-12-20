@@ -1,0 +1,7 @@
+{
+  "aciklama": "Türk İşaret Dili (TİD) anlatım videoları. Anahtar sayfanın adresi (örn. \"/\" veya \"/hakkinda/\"), değer videonun bilgileri. Video dosyasını public/tid/ klasörüne koyup buraya ekleyin; erişilebilirlik panelinde TİD açıkken o sayfada otomatik gösterilir.",
+  "ornek": {
+    "/hakkinda/": { "src": "/tid/hakkinda.mp4", "baslik": "Hakkımızda – TİD anlatımı", "altyazi": "/tid/hakkinda.vtt" }
+  },
+  "videolar": {}
+}

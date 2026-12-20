@@ -10,6 +10,8 @@ tags:
 excerpt: Topraktan İpeğe Yeşeren Gençlik-Gün6 Yeşeren Gençlik projemizin altıncı gününde doğayla olan bağımızı farklı bir açıdan deneyimledik. KGED olarak, gençlerin sadece üretime değil, üretimin kültürel ve tarihsel boyutuna da tanıklık etmesini…
 wpId: 1596
 oldUrl: https://girisimciengelli.org.tr/topraktan-ipege-from-soil-to-silk/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Topraktan İpeğe***

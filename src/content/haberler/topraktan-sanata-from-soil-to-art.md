@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_8044.jpeg
 excerpt: Topraktan Sanata Yeşeren Gençlik- Gün4 Yeşeren Gençlik projemizin dördüncü gününde doğayla olan bağımız daha da derinleşti. Proaktif Gençlik Derneği olarak bu kez kadın emeğinin üretime yansıdığı bir alanda, çevreye duyarlı…
 wpId: 1582
 oldUrl: https://girisimciengelli.org.tr/topraktan-sanata-from-soil-to-art/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Topraktan Sanata***

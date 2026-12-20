@@ -1,144 +1,120 @@
 ---
 import Icon from './Icon.astro';
 import site from '../data/site.json';
-import { url } from '../lib/util';
+import { anaMenu, kurumsal, hakkimizda } from '../data/menu';
+import { url, kucuk } from '../lib/util';
 
-const yol = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const aktif = (href: string) => (yol === href ? 'page' : undefined);
-
-type Link = { title: string; href: string; ara?: string; girinti?: boolean };
-type Oge = { title: string; href?: string; alt?: Link[] };
-const menu: Oge[] = [
-  { title: 'Ana Sayfa', href: '/' },
-  {
-    title: 'Derneğimiz',
-    alt: [
-      { title: 'Hakkında', href: '/hakkinda/' },
-      { title: 'Başkanın Mesajı', href: '/baskanin-mesaji/' },
-      { title: 'Yönetim Kurulu', href: '/yonetim-kurulu/' },
-      { title: 'Ekibimiz', href: '/ekibimiz/' },
-      { title: 'Başvuru Bilgileri', href: '/basvuru-bilgileri/' },
-      { title: 'Tüzüğümüz', href: '/tuzugumuz/' },
-      { title: 'KVKK Metni', href: '/kvkk-metni/' },
-      { title: 'Kurumsal Ortaklarımız', href: '/kurumsal-ortaklarimiz/' },
-    ],
-  },
-  {
-    title: 'Projeler',
-    alt: [{ title: 'Tüm Projeler', href: '/projeler/' }, ...site.projeler.map((p) => ({ title: p.title, href: p.href, girinti: true }))],
-  },
-  {
-    title: 'Haberler',
-    alt: [
-      { title: 'Tüm Haberler', href: '/haberler/' },
-      ...site.categories.map((c) => ({ title: c.name, href: `/kategori/${c.slug}/`, girinti: true })),
-    ],
-  },
-  { title: 'İletişim', href: '/iletisim/' },
-];
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const yol = Astro.url.pathname.slice(BASE.length) || '/';
+const aktif = (href?: string) => (href && yol === href ? 'page' : undefined);
+const kurumsalAktif = yol.startsWith('/kurumsal/') || kurumsal.some((g) => g.ogeler.some((o) => o.href === yol)) || yol === hakkimizda.href;
+const oneCikanGorsel = '/uploads/2026/03/WhatsApp-Image-2026-03-28-at-14.52.52.jpeg';
 ---
-<div class="erisim">
-  <div class="kap">
-    <div class="erisim-iletisim">
-      <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}><span class="sr-only">Telefon: </span>{site.contact.phone}</a>
-      <a href={`mailto:${site.contact.email}`}><span class="sr-only">E-posta: </span>{site.contact.email}</a>
-    </div>
-    <div class="erisim-araclar" role="group" aria-label="Erişilebilirlik ayarları">
-      <button type="button" data-yazi="-1" aria-label="Yazıyı küçült">A−</button>
-      <button type="button" data-yazi="0" aria-label="Yazı boyutunu sıfırla">A</button>
-      <button type="button" data-yazi="+1" aria-label="Yazıyı büyüt">A+</button>
-      <button type="button" id="kontrast" aria-pressed="false">Yüksek kontrast</button>
-    </div>
-  </div>
-</div>
 <header class="site-header">
-  <div class="kap ust">
-    <a class="marka" href={url('/')}>
-      <img src={url('/logo.png')} alt="" width="58" height="58" />
-      <span><strong>{site.name}</strong><small>{site.englishName}</small></span>
+  <div class="ust">
+    <a class="marka" href={url('/')} aria-label={`${site.name} – Ana sayfa`}>
+      <img src={url('/logo.png')} alt="" width="50" height="50" />
+      <span>Küresel Girişimci<br />Engelliler Derneği<small>Global Disabled Entrepreneurs</small></span>
     </a>
-    <button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu">
-      <Icon name="menu" /> Menü
-    </button>
+
     <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
       <ul>
-        {menu.map((o, i) => (
-          <li>
-            {o.href ? (
-              <a href={url(o.href)} aria-current={aktif(o.href)}>{o.title}</a>
-            ) : (
-              <>
-                <button class="alt-ac" type="button" aria-expanded="false" aria-controls={`alt-${i}`}>
-                  {o.title} <Icon name="chevron" size={16} />
-                </button>
-                <ul class="alt-menu" id={`alt-${i}`}>
-                  {o.alt!.map((l) => (
-                    <li class={l.girinti ? 'girinti' : undefined}>
-                      <a href={url(l.href)} aria-current={aktif(l.href)}>{l.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </li>
+        {anaMenu.map((o) => (
+          'mega' in o ? (
+            <li class="mega-li">
+              <button class="mega-ac" type="button" aria-expanded="false" aria-controls="mega-kurumsal" data-aktif={kurumsalAktif ? '' : undefined}>
+                {o.baslik} <Icon name="chevron" size={16} />
+              </button>
+              <div class="mega" id="mega-kurumsal">
+                <div class="mega-ic">
+                  <a class="mega-one" href={url(hakkimizda.href)}>
+                    <img src={kucuk(oneCikanGorsel, 960)} alt="" loading="lazy" />
+                    <div>
+                      <b>{hakkimizda.baslik} <Icon name="arrow" /></b>
+                      <p>{hakkimizda.aciklama}</p>
+                    </div>
+                  </a>
+                  <div class="mega-gruplar">
+                    {kurumsal.map((g) => (
+                      <div class="mega-grup">
+                        <h3>
+                          <span class={`ikon-kutu renk-${g.renk}`}><Icon name={g.ikon} size={18} /></span>
+                          <span>{g.baslik}<small>{g.ozet}</small></span>
+                        </h3>
+                        <ul>
+                          {g.ogeler.map((l) => <li><a href={url(l.href)} aria-current={aktif(l.href)}>{l.baslik}</a></li>)}
+                        </ul>
+                      </div>
+                    ))}
+                    <a class="mega-hepsi" href={url('/kurumsal/')}>Kurumsal sayfaların tümü <Icon name="arrow" size={18} /></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li><a href={url(o.href)} aria-current={aktif(o.href)}>{o.baslik}</a></li>
+          )
         ))}
-        <li><a class="menu-cta" href={url('/uye-ol/')} aria-current={aktif('/uye-ol/')}>Üye Ol</a></li>
+        <li class="mobil-uye"><a href={url('/uye-ol/')}>Derneğe üye ol</a></li>
       </ul>
     </nav>
+
+    <div class="ust-araclar">
+      <button class="erisim-ac" type="button" data-panel-ac aria-haspopup="dialog" aria-controls="erisim-panel" aria-label="Erişilebilirlik ayarları">
+        <Icon name="access" size={24} />
+      </button>
+      <a class="btn btn-kucuk" href={url('/uye-ol/')}>Üye Ol</a>
+      <button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu">
+        <Icon name="menu" class="i-menu" /><Icon name="x" class="i-kapat" /> <span>Menü</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <script>
-  // Açılır menüler: tıklama + klavye (Escape ile kapanır)
-  const kapat = (haric?: Element) =>
-    document.querySelectorAll('.alt-ac[aria-expanded="true"]').forEach((b) => b !== haric && b.setAttribute('aria-expanded', 'false'));
-  document.querySelectorAll<HTMLButtonElement>('.alt-ac').forEach((b) => {
-    b.addEventListener('click', () => {
-      const acik = b.getAttribute('aria-expanded') === 'true';
-      kapat(b);
-      b.setAttribute('aria-expanded', String(!acik));
-    });
+  const mega = document.getElementById('mega-kurumsal')!;
+  const megaAc = document.querySelector<HTMLButtonElement>('.mega-ac')!;
+  const megaLi = megaAc.parentElement!;
+  const masaustu = matchMedia('(min-width: 1300px)');
+  const fareli = matchMedia('(hover: hover) and (pointer: fine)');
+  let zaman: number | undefined;
+
+  const megaAyarla = (acik: boolean) => {
+    megaAc.setAttribute('aria-expanded', String(acik));
+    mega.classList.toggle('acik', acik);
+  };
+  megaAc.addEventListener('click', () => megaAyarla(megaAc.getAttribute('aria-expanded') !== 'true'));
+  // Fareyle üzerine gelince aç (yalnız masaüstü)
+  megaLi.addEventListener('mouseenter', () => {
+    if (!masaustu.matches || !fareli.matches) return;
+    clearTimeout(zaman); zaman = window.setTimeout(() => megaAyarla(true), 120);
+  });
+  megaLi.addEventListener('mouseleave', () => {
+    if (!masaustu.matches || !fareli.matches) return;
+    clearTimeout(zaman); zaman = window.setTimeout(() => megaAyarla(false), 220);
+  });
+  megaLi.addEventListener('focusout', (e) => {
+    if (masaustu.matches && !megaLi.contains((e as FocusEvent).relatedTarget as Node)) megaAyarla(false);
   });
   document.addEventListener('click', (e) => {
-    if (!(e.target as Element).closest('.ana-menu li')) kapat();
+    if (masaustu.matches && !megaLi.contains(e.target as Node)) megaAyarla(false);
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const acik = document.querySelector<HTMLButtonElement>('.alt-ac[aria-expanded="true"]');
-    if (acik) { kapat(); acik.focus(); }
-  });
-  document.querySelectorAll('.alt-menu').forEach((m) =>
-    m.addEventListener('focusout', (e) => {
-      const li = m.parentElement!;
-      if (!li.contains((e as FocusEvent).relatedTarget as Node)) kapat();
-    })
-  );
+
   // Mobil menü
   const ac = document.querySelector<HTMLButtonElement>('.menu-ac')!;
   const nav = document.getElementById('ana-menu')!;
-  ac.addEventListener('click', () => {
-    const acik = ac.getAttribute('aria-expanded') === 'true';
-    ac.setAttribute('aria-expanded', String(!acik));
-    nav.classList.toggle('acik', !acik);
-  });
+  const mobilAyarla = (acik: boolean) => {
+    ac.setAttribute('aria-expanded', String(acik));
+    ac.querySelector('span')!.textContent = acik ? 'Kapat' : 'Menü';
+    nav.classList.toggle('acik', acik);
+    document.body.style.overflow = acik ? 'hidden' : '';
+  };
+  ac.addEventListener('click', () => mobilAyarla(ac.getAttribute('aria-expanded') !== 'true'));
+  masaustu.addEventListener('change', () => { mobilAyarla(false); megaAyarla(false); });
 
-  // Erişilebilirlik ayarları (tarayıcıda saklanır)
-  const html = document.documentElement;
-  document.querySelectorAll<HTMLButtonElement>('[data-yazi]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const d = b.dataset.yazi!;
-      const simdi = Number(localStorage.getItem('yazi') || 0);
-      const yeni = d === '0' ? 0 : Math.max(0, Math.min(3, simdi + Number(d)));
-      localStorage.setItem('yazi', String(yeni));
-      html.dataset.yazi = String(yeni);
-    })
-  );
-  const k = document.getElementById('kontrast')!;
-  k.setAttribute('aria-pressed', String(html.dataset.kontrast === 'yuksek'));
-  k.addEventListener('click', () => {
-    const acik = html.dataset.kontrast !== 'yuksek';
-    if (acik) html.dataset.kontrast = 'yuksek'; else delete html.dataset.kontrast;
-    localStorage.setItem('kontrast', acik ? 'yuksek' : '');
-    k.setAttribute('aria-pressed', String(acik));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (mega.classList.contains('acik')) { megaAyarla(false); megaAc.focus(); return; }
+    if (nav.classList.contains('acik')) { mobilAyarla(false); ac.focus(); }
   });
 </script>

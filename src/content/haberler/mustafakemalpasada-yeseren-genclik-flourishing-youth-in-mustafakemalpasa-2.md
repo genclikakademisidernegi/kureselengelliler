@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_7111-scaled.jpeg
 excerpt: Mustafakemalpaşa’da Yeşeren Gençlik Yeşeren Gençlik-Gün 1 Proaktif Gençlik Derneği olarak ortağı olduğumuz Erasmus+ Yeşeren Gençlik Projesi, Bursa Mustafakemalpaşa’nın doğayla iç içe atmosferinde başladı. İlk günden toprağa temas ettik, göz göze…
 wpId: 1566
 oldUrl: https://girisimciengelli.org.tr/mustafakemalpasada-yeseren-genclik-flourishing-youth-in-mustafakemalpasa-2/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Mustafakemalpaşa’da Yeşeren Gençlik***

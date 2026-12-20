@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Icon from '../components/Icon.astro';
+import FirsatKarti from '../components/FirsatKarti.astro';
+import site from '../data/site.json';
+import { acikFirsatlar, tur, saltoGuncelleme, saltoKaynak } from '../lib/firsat';
+import { url } from '../lib/util';
+
+const firsatlar = acikFirsatlar();
+const erisilebilirSayi = firsatlar.filter((f) => f.erisilebilir).length;
+const turler = Object.entries(
+  firsatlar.reduce<Record<string, number>>((a, f) => ((a[f.tur] = (a[f.tur] || 0) + 1), a), {})
+).sort((a, b) => b[1] - a[1]);
+const guncel = saltoGuncelleme
+  ? new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date(saltoGuncelleme))
+  : null;
+---
+<Base title="Herkes İçin Avrupa Fırsatları" description="SALTO-YOUTH Avrupa Eğitim Takvimi’ndeki eğitim kursları, seminerler ve ortaklık etkinlikleri; her gün güncellenir.">
+  <SayfaBasi title="Herkes İçin Avrupa Fırsatları" aciklama="Türkiye’den katılımcılara açık eğitim kursları, seminerler ve ortaklık etkinlikleri. Liste her gün SALTO-YOUTH Avrupa Eğitim Takvimi’nden otomatik olarak güncellenir.">
+    {guncel && <p class="meta" style="margin-top:1rem"><span class="cip"><span class="cip-nokta" aria-hidden="true"></span>Son güncelleme: {guncel}</span></p>}
+  </SayfaBasi>
+
+  <div class="kap bolum" style="padding-top:2.5rem">
+    {firsatlar.length > 0 ? (
+      <div data-firsat-liste>
+        <form class="arama" role="search" onsubmit="return false">
+          <Icon name="search" />
+          <label class="sr-only" for="firsat-ara">Fırsatlarda ara</label>
+          <input id="firsat-ara" type="search" placeholder="Başlık, şehir ya da ülke ara…" autocomplete="off" />
+        </form>
+        <ul class="filtreler" aria-label="Fırsat türüne göre süz">
+          <li><button type="button" aria-pressed="true" data-filtre="">Tümü <span class="adet">{firsatlar.length}</span></button></li>
+          {turler.map(([k, n]) => <li><button type="button" aria-pressed="false" data-filtre={k}>{tur(k).ad} <span class="adet">{n}</span></button></li>)}
+          {erisilebilirSayi > 0 && <li><button class="erisim-filtre" type="button" aria-pressed="false" data-erisim-filtre><Icon name="wheelchair" size={16} />Erişilebilir <span class="adet">{erisilebilirSayi}</span></button></li>}
+        </ul>
+        <p class="meta" aria-live="polite" data-sonuc>{firsatlar.length} fırsat listeleniyor.</p>
+        <ul class="firsat-izgara" style="margin-top:1rem">
+          {firsatlar.map((f) => <FirsatKarti f={f} />)}
+        </ul>
+        <p class="bos-durum" data-bos hidden>Aramanıza uyan fırsat bulunamadı.</p>
+      </div>
+    ) : (
+      <div class="bos-durum">
+        <p><b>Fırsat listesi hazırlanıyor.</b> SALTO-YOUTH’taki yeni duyurular her gün otomatik olarak burada listelenecek.</p>
+        <a class="btn btn-kucuk" href={saltoKaynak} target="_blank" rel="noopener noreferrer">SALTO-YOUTH takvimine git<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      </div>
+    )}
+
+    <div class="iki-sutun" style="margin-top:3rem">
+      <div class="kutu">
+        <h2 style="font-size:1.3rem;display:flex;gap:.6rem;align-items:center"><span class="ikon-kutu renk-yesil" aria-hidden="true"><Icon name="wheelchair" size={18} /></span>Engelli katılımcılar için</h2>
+        <p>Erasmus+ ve Avrupa Dayanışma Programı’nda engelli katılımcıların ek ihtiyaçları (örneğin refakatçi ya da erişilebilir ulaşım) için kapsayıcılık desteği sağlanabilir. Başvururken ihtiyaçlarınızı düzenleyiciye yazmaktan çekinmeyin.</p>
+        <p style="margin:0">Başvuru sürecinde yardım için: <a href={`mailto:${site.contact.email}?subject=Avrupa%20f%C4%B1rsatlar%C4%B1`}>{site.contact.email}</a></p>
+      </div>
+      <div class="kutu">
+        <h2 style="font-size:1.3rem;display:flex;gap:.6rem;align-items:center"><span class="ikon-kutu renk-mavi" aria-hidden="true"><Icon name="info" size={18} /></span>Bu liste nasıl oluşuyor?</h2>
+        <p>Her sabah bir bot, <a href={saltoKaynak} target="_blank" rel="noopener noreferrer">SALTO-YOUTH Avrupa Eğitim Takvimi<span class="sr-only"> (yeni sekmede açılır)</span></a>’ndeki güncel duyuruları okur ve son başvuru tarihi geçmemiş olanları buraya ekler.</p>
+        <p style="margin:0">Başlıklar özgün dilinde (İngilizce) gösterilir. Başvuru koşulları için her zaman etkinliğin kendi sayfasını okuyun.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { firsatlariTazele } from '../lib/firsat-tarayici';
+  const kutu = document.querySelector<HTMLElement>('[data-firsat-liste]');
+  if (kutu) {
+    firsatlariTazele(kutu);
+    const ara = kutu.querySelector<HTMLInputElement>('#firsat-ara')!;
+    const sonuc = kutu.querySelector<HTMLElement>('[data-sonuc]')!;
+    const bos = kutu.querySelector<HTMLElement>('[data-bos]')!;
+    let tur = '';
+    const suz = () => {
+      const q = ara.value.trim().toLocaleLowerCase('tr-TR');
+      let n = 0;
+      kutu.querySelectorAll<HTMLElement>('.firsat').forEach((k) => {
+        const erisim = erisimBtn?.getAttribute('aria-pressed') === 'true';
+        const g = (!tur || k.dataset.tur === tur) && (!q || (k.dataset.ara || '').includes(q)) && (!erisim || k.hasAttribute('data-erisilebilir'));
+        k.hidden = !g; if (g) n++;
+      });
+      sonuc.textContent = `${n} fırsat listeleniyor.`;
+      bos.hidden = n > 0;
+    };
+    const erisimBtn = kutu.querySelector<HTMLButtonElement>('[data-erisim-filtre]');
+    erisimBtn?.addEventListener('click', () => {
+      erisimBtn.setAttribute('aria-pressed', String(erisimBtn.getAttribute('aria-pressed') !== 'true'));
+      suz();
+    });
+    ara.addEventListener('input', suz);
+    kutu.querySelectorAll<HTMLButtonElement>('[data-filtre]').forEach((b) => b.addEventListener('click', () => {
+      kutu.querySelectorAll('[data-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      tur = b.dataset.filtre!; suz();
+    }));
+  }
+</script>

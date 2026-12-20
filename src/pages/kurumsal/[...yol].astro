@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Icon from '../../components/Icon.astro';
+import { hazirlanan, ilgili, type Grup, type Baglanti } from '../../data/menu';
+import site from '../../data/site.json';
+import { url } from '../../lib/util';
+
+export function getStaticPaths() {
+  return hazirlanan().map((o) => ({
+    params: { yol: o.href.replace(/^\/kurumsal\//, '').replace(/\/$/, '') },
+    props: { oge: o },
+  }));
+}
+const { oge } = Astro.props as { oge: Baglanti & { grup: Grup } };
+const g = oge.grup;
+const ilgiliBag = ilgili[oge.href] ?? [];
+---
+<Base title={oge.baslik} description={`${oge.baslik} – ${g.baslik}. ${site.name}.`}>
+  <SayfaBasi title={oge.baslik} kirinti={[{ title: 'Kurumsal', href: '/kurumsal/' }, { title: g.baslik }]} />
+  <div class="kap bolum" style="padding-top:2.5rem">
+    <div class="hazir-duzen">
+      <nav class="yan-menu" aria-labelledby="yan-baslik">
+        <h2 id="yan-baslik">{g.baslik}</h2>
+        <ul>
+          {g.ogeler.map((o) => <li><a href={url(o.href)} aria-current={o.href === oge.href ? 'page' : undefined}>{o.baslik}</a></li>)}
+        </ul>
+      </nav>
+      <div class="hazirlaniyor" data-anim>
+        <span class={`ikon-kutu renk-${g.renk}`} aria-hidden="true"><Icon name={g.ikon} size={32} /></span>
+        <h2>Bu sayfanın içeriği hazırlanıyor</h2>
+        <p>“{oge.baslik}” bölümü yakında burada yayımlanacak. Bu konudaki sorularınız için bize <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> adresinden yazabilirsiniz.</p>
+        <ul class="ilgili-liste">
+          {ilgiliBag.map((l) => <li><a class="cip" href={url(l.href)}>{l.baslik} <Icon name="arrow" size={14} /></a></li>)}
+          <li><a class="cip" href={url('/kurumsal/')}>Tüm kurumsal sayfalar <Icon name="arrow" size={14} /></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>

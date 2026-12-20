@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import Icon from '../components/Icon.astro';
+import HaberKarti from '../components/HaberKarti.astro';
+import site from '../data/site.json';
+import { haberler } from '../lib/icerik';
+import { url } from '../lib/util';
+
+const tum = await haberler();
+const ilgili = tum.filter((h) => /eurodesk/i.test(h.data.tags.join(' ') + ' ' + (h.body ?? ''))).slice(0, 3);
+const kaynaklar = [
+  { ad: 'Eurodesk Fırsat Bulucu', href: 'https://programmes.eurodesk.eu/', aciklama: 'Gençlere yönelik Avrupa fırsatlarının aranabilir veri tabanı.', ikon: 'search', renk: 'mavi' },
+  { ad: 'Avrupa Gençlik Portalı', href: 'https://youth.europa.eu/', aciklama: 'Avrupa Birliği’nin gençlere yönelik resmî bilgi ve fırsat portalı.', ikon: 'globe', renk: 'mor' },
+  { ad: 'Time to Move', href: 'https://timetomove.info/', aciklama: 'Eurodesk’in her yıl düzenlediği yurt dışı fırsatları kampanyası.', ikon: 'plane', renk: 'turuncu' },
+  { ad: 'Eurodesk', href: 'https://eurodesk.eu/', aciklama: 'Avrupa genelindeki Eurodesk ağı hakkında bilgi.', ikon: 'compass', renk: 'yesil' },
+];
+const konular = [
+  { baslik: 'Erasmus+ gençlik projeleri', metin: 'Gençlik değişimleri, gençlik çalışanlarına yönelik eğitimler ve katılım projeleri.', ikon: 'users', renk: 'mor' },
+  { baslik: 'Avrupa Dayanışma Programı', metin: 'Yurt içinde ve yurt dışında kısa ve uzun dönem gönüllülük fırsatları.', ikon: 'handshake', renk: 'yesil' },
+  { baslik: 'DiscoverEU', metin: '18 yaşındaki gençlere Avrupa’yı trenle keşfetme imkânı.', ikon: 'bus', renk: 'turuncu' },
+  { baslik: 'Eğitim, staj ve burslar', metin: 'Yurt dışında öğrenim, staj ve burs olanakları hakkında yönlendirme.', ikon: 'education', renk: 'mavi' },
+];
+---
+<Base title="Eurodesk" description="KGED, Eurodesk Türkiye temas noktası olarak gençlerin Avrupa fırsatlarına eşit erişimini destekler.">
+  <SayfaBasi title="Eurodesk" aciklama="Eurodesk Türkiye temas noktası olarak engelli ve engelli olmayan gençlerin uluslararası fırsatlara eşit erişimini destekliyoruz." />
+
+  <div class="kap bolum" style="padding-top:2.5rem">
+    <div class="eurodesk" data-anim="olcek">
+      <div>
+        <p class="ust-baslik">Sorularınızı yanıtlıyoruz</p>
+        <h2>Yurt dışında öğrenmek, gönüllü olmak, deneyim kazanmak</h2>
+        <p>Eurodesk, gençlere Avrupa’daki öğrenme ve hareketlilik fırsatları hakkında bilgi veren bir ağdır. Derneğimiz bu ağın Türkiye’deki temas noktalarından biri olarak bilgilendirme toplantıları, atölyeler ve birebir yönlendirme yapar.</p>
+        <div class="btn-grup" style="margin-top:1.5rem">
+          <a class="btn" href={`mailto:${site.contact.email}?subject=Eurodesk%20sorusu`}>Soru sorun <Icon name="mail" size={18} /></a>
+          <a class="btn btn-acik" href={url('/avrupa-firsatlari/')}>Güncel fırsatlar</a>
+        </div>
+      </div>
+      <div class="yildiz-halka" aria-hidden="true">
+        <div class="don">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span style={`--i:${i}`}><svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.3 6.9.6-5.2 4.6 1.6 6.8L12 17.2l-6.1 3.6 1.6-6.8-5.2-4.6 6.9-.6z" /></svg></span>
+          ))}
+        </div>
+        <div class="merkez"><span>Eurodesk<small>Türkiye<br />temas noktası</small></span></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3.5rem">Hangi konularda yardımcı oluyoruz?</h2>
+    <ul class="vitrin-izgara">
+      {konular.map((k, i) => (
+        <li data-anim style={`--sira:${i}`}>
+          <span class={`ikon-kutu renk-${k.renk}`} aria-hidden="true"><Icon name={k.ikon} size={20} /></span>
+          <h3>{k.baslik}</h3>
+          <p>{k.metin}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 style="margin-top:3.5rem">Faydalı kaynaklar</h2>
+    <ul class="rehber-izgara" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+      {kaynaklar.map((k) => (
+        <li>
+          <div class="rehber-kart">
+            <span class={`ikon-kutu renk-${k.renk}`} aria-hidden="true"><Icon name={k.ikon} size={22} /></span>
+            <h3><a href={k.href} target="_blank" rel="noopener noreferrer">{k.ad}<span class="sr-only"> (yeni sekmede açılır)</span></a></h3>
+            <p>{k.aciklama}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    {ilgili.length > 0 && (
+      <>
+        <h2 style="margin-top:3.5rem">Eurodesk etkinliklerimizden</h2>
+        <div class="izgara">{ilgili.map((h) => <HaberKarti haber={h} />)}</div>
+      </>
+    )}
+  </div>
+</Base>

@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_7157-scaled.jpeg
 excerpt: Üretimden Toprağa Yeşeren Gençlik- Gün 2 Proaktif Gençlik Derneği olarak proje ortağı Paşader ile birlikte yürüttüğümüz Erasmus+ Yeşeren Gençlik projesinin ikinci gününde, gençler sadece öğrenmekle kalmadı; öğrendiklerini toprağa döktü, doğaya…
 wpId: 1568
 oldUrl: https://girisimciengelli.org.tr/uretimden-topraga-from-production-to-soil/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Üretimden Toprağa***

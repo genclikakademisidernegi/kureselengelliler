@@ -11,6 +11,8 @@ cover: /uploads/2025/08/IMG_7176-scaled.jpeg
 excerpt: Bir Şelale Gibi Akan Hatıralar Yeşeren Gençlik- Gün7 Yeşeren Gençlik projesinde son günümüze geldik. Proaktif Gençlik Derneği olarak Paşader ile birlikte yürüttüğümüz bu Erasmus+ gençlik projesinde bir haftalık yolculuğun ardından,…
 wpId: 1599
 oldUrl: https://girisimciengelli.org.tr/bir-selale-gibi-akan-hatiralar-memories-flowing-like-a-waterfall/
+blog: true
+yazar: Ecem Saygı
 ---
 
 ***Bir Şelale Gibi Akan Hatıralar***

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { tur, kalanGun, kalanMetni, tarihAraligi, trTarih, type Firsat } from '../lib/firsat';
+interface Props { f: Firsat; gizli?: boolean; h?: 'h2' | 'h3' }
+const { f, gizli = false, h = 'h3' } = Astro.props;
+const T = tur(f.tur);
+const kalan = kalanGun(f.sonBasvuru);
+const H = h;
+const ara = [f.baslik, f.yer, f.ulke, T.ad, f.ozet].filter(Boolean).join(' ').toLocaleLowerCase('tr-TR');
+---
+<li class="firsat" data-tur={f.tur} data-son={f.sonBasvuru} data-ara={ara} data-erisilebilir={f.erisilebilir ? '' : undefined} hidden={gizli}>
+  <div class="firsat-ust">
+    <span class={`tur-etiket renk-${T.renk}`}><Icon name={T.ikon} size={14} /> {T.ad}</span>
+    {kalan !== null && (
+      <span class={`kalan${kalan <= 7 ? ' acil' : ''}`}><Icon name="hourglass" size={14} /> <span data-kalan>{kalanMetni(kalan)}</span></span>
+    )}
+  </div>
+  <H><a href={f.url} target="_blank" rel="noopener noreferrer"><span lang="en">{f.baslik}</span><span class="sr-only"> (SALTO-YOUTH sayfası, yeni sekmede açılır)</span></a></H>
+  <dl>
+    {f.baslangic && <div><dt><Icon name="calendar" size={16} /><span class="sr-only">Tarih</span></dt><dd>{tarihAraligi(f.baslangic, f.bitis)}</dd></div>}
+    {(f.yer || f.ulke) && <div><dt><Icon name="pin" size={16} /><span class="sr-only">Yer</span></dt><dd>{[f.yer, f.ulke].filter(Boolean).join(', ')}</dd></div>}
+    {f.sonBasvuru && <div><dt><Icon name="clock" size={16} /><span class="sr-only">Son başvuru</span></dt><dd>Son başvuru: {trTarih(f.sonBasvuru)}</dd></div>}
+  </dl>
+  {f.erisilebilir && <p class="erisim-rozet"><Icon name="wheelchair" size={16} /> Engelli bireylere erişilebilir etkinlik ve mekân</p>}
+</li>

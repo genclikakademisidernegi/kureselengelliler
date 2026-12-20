@@ -1,60 +1,68 @@
 ---
 import Icon from './Icon.astro';
 import site from '../data/site.json';
+import { blogUrl } from '../data/menu';
 import { url } from '../lib/util';
 const yil = new Date().getFullYear();
+const tel = site.contact.phone.replace(/\s/g, '');
 ---
 <footer class="site-footer">
   <div class="kap">
-    <div class="alt-izgara">
-      <div>
-        <div class="alt-marka">
-          <img src={url('/logo.png')} alt="" width="64" height="64" />
-          <strong>{site.name}</strong>
-        </div>
-        <p>Derneğimiz ile ilgili haber ve etkinliklerden haberdar olmak için sosyal medya hesaplarımızdan bizi takip edin.</p>
+    <div class="alt-ust">
+      <div class="alt-marka">
+        <a class="marka" href={url('/')}>
+          <img src={url('/logo.png')} alt="" width="50" height="50" />
+          <span>{site.name}<small>{site.englishName}</small></span>
+        </a>
+        <p>“Biz olmadan bizler için asla.” {site.founded}’ten beri Bursa’dan, engelli bireylerin ve gençlerin toplumsal yaşama eşit katılımı için çalışıyoruz.</p>
         <ul class="sosyal" aria-label="Sosyal medya hesaplarımız">
           {site.socials.map((s) => (
             <li><a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} (yeni sekmede açılır)`}><Icon name={s.name.toLowerCase()} /></a></li>
           ))}
         </ul>
       </div>
-      <nav aria-labelledby="alt-dernek">
-        <h2 id="alt-dernek">Derneğimiz</h2>
+      <nav aria-labelledby="alt-kurumsal">
+        <h2 id="alt-kurumsal">Kurumsal</h2>
         <ul>
-          <li><a href={url('/hakkinda/')}>Hakkında</a></li>
+          <li><a href={url('/hakkinda/')}>Hakkımızda</a></li>
           <li><a href={url('/yonetim-kurulu/')}>Yönetim Kurulu</a></li>
           <li><a href={url('/ekibimiz/')}>Ekibimiz</a></li>
-          <li><a href={url('/tuzugumuz/')}>Tüzüğümüz</a></li>
           <li><a href={url('/kurumsal-ortaklarimiz/')}>Kurumsal Ortaklarımız</a></li>
+          <li><a href={url('/tuzugumuz/')}>Tüzüğümüz</a></li>
+          <li><a href={url('/kurumsal/')}>Tüm kurumsal sayfalar</a></li>
         </ul>
       </nav>
-      <nav aria-labelledby="alt-katil">
-        <h2 id="alt-katil">Katılın</h2>
+      <nav aria-labelledby="alt-kesfet">
+        <h2 id="alt-kesfet">Keşfet</h2>
         <ul>
-          <li><a href={url('/uye-ol/')}>Dernek Üyelik Formu</a></li>
-          <li><a href={url('/proje-basvuru/')}>Proje Başvuru Formu</a></li>
-          <li><a href={url('/basvuru-bilgileri/')}>Başvuru Bilgileri</a></li>
+          <li><a href={url('/avrupa-firsatlari/')}>Herkes İçin Avrupa Fırsatları</a></li>
+          <li><a href={url('/eurodesk/')}>Eurodesk</a></li>
+          <li><a href={url('/engelli-haklari-rehberi/')}>Engelli Hakları Rehberi</a></li>
           <li><a href={url('/projeler/')}>Projelerimiz</a></li>
+          <li><a href={url(blogUrl)}>Blog</a></li>
           <li><a href={url('/haberler/')}>Duyurular &amp; Haberler</a></li>
         </ul>
       </nav>
       <div>
         <h2>İletişim</h2>
-        <address style="font-style:normal">
-          <p>{site.contact.address}</p>
-          <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-          <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}>{site.contact.phone}</a></p>
-        </address>
+        <ul>
+          <li><address style="font-style:normal;color:var(--metin-2)">{site.contact.address}</address></li>
+          <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+          <li><a href={`tel:${tel}`}>{site.contact.phone}</a></li>
+          <li><a href={url('/uye-ol/')}>Dernek üyelik formu</a></li>
+          <li><a href={url('/proje-basvuru/')}>Proje başvuru formu</a></li>
+        </ul>
       </div>
     </div>
+    <p class="dev-yazi" aria-hidden="true">KGED</p>
     <div class="telif">
-      <p style="margin:0">© {yil} {site.name}. Tüm hakları saklıdır.</p>
+      <p style="margin:0">© {yil} {site.name}</p>
       <ul>
         <li><a href={url('/kvkk-metni/')}>KVKK</a></li>
-        <li><a href={url('/gizlilik-politikasi/')}>Gizlilik Politikası</a></li>
-        <li><a href={url('/cerez-politikasi/')}>Çerez Politikası</a></li>
+        <li><a href={url('/gizlilik-politikasi/')}>Gizlilik</a></li>
+        <li><a href={url('/cerez-politikasi/')}>Çerezler</a></li>
         <li><a href={url('/kullanim-kosullari/')}>Kullanım Koşulları</a></li>
+        <li><a href={url('/kurumsal/stratejik-belgeler/erisilebilirlik-politikasi/')}>Erişilebilirlik</a></li>
       </ul>
     </div>
   </div>
