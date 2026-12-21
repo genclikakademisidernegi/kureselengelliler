@@ -60,8 +60,8 @@ const kirinti = haberMi && d.blog
     )}
     {haberMi && (onceki || sonraki) && (
       <nav class="onceki-sonraki" aria-label="Diğer haberler">
-        {onceki && <a href={url(`/${onceki.id}/`)}><small>‹ Önceki haber</small>{onceki.data.title}</a>}
-        {sonraki && <a class="sonraki" href={url(`/${sonraki.id}/`)}><small>Sonraki haber ›</small>{sonraki.data.title}</a>}
+        {onceki && <a href={url(`/${onceki.id}/`)} data-perde-ad={onceki.data.title}><small>‹ Önceki haber</small>{onceki.data.title}</a>}
+        {sonraki && <a class="sonraki" href={url(`/${sonraki.id}/`)} data-perde-ad={sonraki.data.title}><small>Sonraki haber ›</small>{sonraki.data.title}</a>}
       </nav>
     )}
   </div>

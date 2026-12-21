@@ -70,10 +70,18 @@ function sayfaAdresi(a: HTMLAnchorElement): URL | null {
   return u;
 }
 
+// Perdede gidilen sayfanın adı yazar: önce açıkça verilen ad, sonra kart başlığı, bağlantı metni, en son görselin adı.
+// innerText satır kırılımlarını boşluğa çevirir (textContent "GirişimciEngelliler" gibi sözcükleri yapıştırır);
+// ama gizli bir öğede boş döner, o zaman textContent'e düşülür.
 function baglantiAdi(a: HTMLAnchorElement) {
-  const ad = (a.dataset.perdeAd || a.querySelector('h2, h3, b')?.textContent || a.textContent || '')
-    .replace(/\s+/g, ' ').trim();
-  return ad.length > 42 ? `${ad.slice(0, 40).trim()}…` : ad;
+  const baslik = a.querySelector<HTMLElement>('h2, h3, b');
+  const adaylar = [a.dataset.perdeAd, baslik?.innerText, baslik?.textContent, a.innerText, a.textContent, a.querySelector('img')?.alt];
+  const ad = adaylar.map((s) => (s ?? '').replace(/\s+/g, ' ').trim()).find(Boolean) ?? '';
+  if (ad.length <= 42) return ad;
+  // Uzun başlıklar sözcük ortasından değil, son tam sözcükten kısalır
+  const kes = ad.slice(0, 41);
+  const bosluk = kes.lastIndexOf(' ');
+  return `${(bosluk > 20 ? kes.slice(0, bosluk) : kes).replace(/[\s\-–—:;,.·/]+$/, '')}…`;
 }
 
 document.addEventListener('click', (e) => {

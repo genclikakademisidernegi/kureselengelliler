@@ -93,7 +93,7 @@ const bantEn = ['accessibility', 'equality', 'inclusion', 'participation', 'soli
   <section class="hero" aria-labelledby="hero-baslik" data-hero data-sekiller={JSON.stringify(sekiller)}>
     <div class="kap hero-kap">
       <div class="hero-metin">
-        <a class="cip hero-cip" href={url('/avrupa-firsatlari/')} data-gir>
+        <a class="cip hero-cip" href={url('/avrupa-firsatlari/')} data-gir data-perde-ad="Avrupa Fırsatları">
           <span class="cip-nokta" aria-hidden="true"></span>
           {firsatlar.length > 0 ? `${firsatlar.length} açık Avrupa fırsatı · her gün güncel` : 'Herkes İçin Avrupa Fırsatları'}
           <Icon name="arrow" size={16} />
@@ -452,7 +452,7 @@ const bantEn = ['accessibility', 'equality', 'inclusion', 'participation', 'soli
         {[0, 1].map((tekrar) =>
           ortaklar.filter((o) => o.logo).map((o) => (
             <li aria-hidden={tekrar ? 'true' : undefined}>
-              <a href={url(`/kurumsal-ortaklarimiz/#${o.slug}`)} tabindex={tekrar ? -1 : undefined}>
+              <a href={url(`/kurumsal-ortaklarimiz/#${o.slug}`)} tabindex={tekrar ? -1 : undefined} data-perde-ad="Kurumsal Ortaklarımız">
                 <img src={kucuk(o.logo, 480)} alt={tekrar ? '' : o.name} loading="lazy" />
               </a>
             </li>
