@@ -1,6 +1,5 @@
 ---
 // İç sayfa başlığı: nokta ızgaralı tuval, sayfa simgesi ve başlığı seçen bir imleç.
-// Simgenin view-transition adı, ana sayfadaki aynı simgeyle sayfa geçişinde birleşmesini sağlar.
 import Icon from './Icon.astro';
 import Imlec from './Imlec.astro';
 import { url } from '../lib/util';
@@ -21,7 +20,7 @@ const si = sayfaIkonu(yol);
       </ol>
     </nav>
     <div class="sb-baslik">
-      <span class={`ikon-kutu sb-ikon renk-${renk ?? si.renk}`} style={si.vt && !ikon ? `view-transition-name: ${si.vt}` : undefined} aria-hidden="true"><Icon name={ikon ?? si.ikon} size={28} /></span>
+      <span class={`ikon-kutu sb-ikon renk-${renk ?? si.renk}`} aria-hidden="true"><Icon name={ikon ?? si.ikon} size={28} /></span>
       <h1><span class="sb-h1">{title}<span class="secim-kutu" data-ad="Başlık" aria-hidden="true"><i></i><i></i><i></i><i></i></span><Imlec ad="Sen" renk="mor" class="sb-imlec" /></span></h1>
     </div>
     {aciklama && <p>{aciklama}</p>}

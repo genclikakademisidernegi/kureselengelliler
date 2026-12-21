@@ -1,22 +1,36 @@
-// Ana sayfa: etkileşimler ve kurgulu animasyonlar.
-// Kural: sayfanın son görünümü CSS'tedir. Hareket kapalıysa (kullanıcı ya da işletim sistemi ayarı)
-// GSAP hiçbir şey yapmaz; açıksa yalnızca bu son görünüme doğru canlandırır ve kapatıldığı anda
-// her şeyi geri alır (gsap.context → revert).
+// Ana sayfa (v3): açılış, parçacıklı giriş ve kaydırmayla kurgulanan bölümler.
+// Kural: sayfanın son görünümü CSS'tedir. Hareket kapalıysa (kullanıcı ayarı ya da işletim sistemi
+// tercihi) GSAP hiçbir şey yapmaz; açıksa yalnızca bu son görünüme doğru canlandırır ve kapatıldığı
+// anda her şeyi geri alır (gsap.matchMedia / gsap.context → revert).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { Flip } from 'gsap/Flip';
+import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { firsatlariTazele } from '../lib/firsat-tarayici';
+import { parcacikKur, type Parcaciklar } from './parcacik';
+import { kaydirici, kaydiriciDinle } from './sahne';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip, ScrambleTextPlugin);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const html = document.documentElement;
 const hareketVar = () => !html.classList.contains('hareketsiz');
+const kontrastVar = () => html.dataset.kontrast === 'yuksek';
 const incePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const tek = <T extends Element = HTMLElement>(s: string, k: ParentNode = document) => k.querySelector<T>(s);
 const hepsi = <T extends Element = HTMLElement>(s: string, k: ParentNode = document) => [...k.querySelectorAll<T>(s)];
 const bekle = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const aninda = 'instant' as ScrollBehavior;
 type Temizlik = (() => void)[];
+
+// Yumuşak kaydırma açıkken ScrollTrigger her karede onunla eşitlenir
+let lenisBirak: (() => void) | null = null;
+kaydiriciDinle((l) => {
+  lenisBirak?.();
+  lenisBirak = l ? l.on('scroll', () => ScrollTrigger.update()) : null;
+});
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
 /* =====================================================================
    1) Hareketten bağımsız davranışlar (her zaman çalışır)
@@ -31,11 +45,14 @@ seritDugme?.addEventListener('click', () => {
   seritDugme.querySelector('span')!.textContent = durdu ? 'Kaydırmayı sürdür' : 'Kaydırmayı durdur';
 });
 
-/* ---------- Avrupa fırsatları: süzgeç (hareket açıksa kartlar yer değiştirerek kayar) ---------- */
+/* ---------- Kalkış panosu: süzgeç, saat ---------- */
+const PANO = 8;
+/** Hareket açıkken satırlardaki yazıları "pano gibi" karıştırıp yerine oturtur */
+let karistir: ((satirlar: HTMLElement[]) => void) | null = null;
 const firsatKutu = tek('[data-firsatlar]');
 if (firsatKutu) {
   firsatlariTazele(firsatKutu);
-  const izgara = tek('.firsat-izgara', firsatKutu)!;
+  const liste = tek('.pano-liste', firsatKutu)!;
   const bos = tek('[data-bos]', firsatKutu)!;
   const durumYazi = tek('[data-firsat-durum]', firsatKutu);
   const erisimBtn = tek<HTMLButtonElement>('[data-erisim-filtre]', firsatKutu);
@@ -45,32 +62,33 @@ if (firsatKutu) {
     secili = tur;
     flip?.progress(1).kill();
     const erisim = erisimBtn?.getAttribute('aria-pressed') === 'true';
-    const kartlar = hepsi('.firsat', izgara);
-    const once = duyur && hareketVar() ? Flip.getState(kartlar) : null;
+    const satirlar = hepsi('.pano-satir', liste);
+    const once = duyur && hareketVar() ? Flip.getState(satirlar) : null;
+    const oncedenGorunen = new Set(satirlar.filter((s) => !s.hidden));
     let n = 0;
-    kartlar.forEach((k) => {
-      const uygun = (!tur || k.dataset.tur === tur) && (!erisim || k.hasAttribute('data-erisilebilir'));
-      k.hidden = !(uygun && n < 6);
+    satirlar.forEach((s) => {
+      const uygun = (!tur || s.dataset.tur === tur) && (!erisim || s.hasAttribute('data-erisilebilir'));
+      s.hidden = !(uygun && n < PANO);
       if (uygun) n++;
     });
     bos.hidden = n > 0;
     if (duyur && durumYazi) {
-      durumYazi.textContent = n === 0 ? 'Bu seçimde açık fırsat yok.' : n > 6 ? `${n} fırsattan ilk 6’sı gösteriliyor.` : `${n} fırsat gösteriliyor.`;
+      durumYazi.textContent = n === 0 ? 'Bu seçimde açık fırsat yok.' : n > PANO ? `${n} fırsattan ilk ${PANO}’i gösteriliyor.` : `${n} fırsat gösteriliyor.`;
     }
     if (!once) return;
-    izgara.classList.add('flipte');
+    liste.classList.add('flipte');
     flip = Flip.from(once, {
-      duration: 0.6,
+      duration: 0.55,
       ease: 'power3.inOut',
       absoluteOnLeave: true,
-      stagger: 0.025,
-      onEnter: (el) => gsap.fromTo(el, { opacity: 0, scale: 0.9, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, delay: 0.12, stagger: 0.04, ease: 'power3.out' }),
-      onLeave: (el) => gsap.to(el, { opacity: 0, scale: 0.9, duration: 0.25, ease: 'power2.in' }),
+      onEnter: (el) => gsap.fromTo(el, { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.04, ease: 'power3.out' }),
+      onLeave: (el) => gsap.to(el, { opacity: 0, x: 28, duration: 0.25, ease: 'power2.in' }),
       onComplete: () => {
-        izgara.classList.remove('flipte');
-        gsap.set(hepsi('.firsat', izgara), { clearProps: 'transform,opacity' });
+        liste.classList.remove('flipte');
+        gsap.set(satirlar, { clearProps: 'transform,opacity' });
       },
     });
+    karistir?.(satirlar.filter((s) => !s.hidden && !oncedenGorunen.has(s)));
   };
   hepsi<HTMLButtonElement>('[data-filtre]', firsatKutu).forEach((b) => b.addEventListener('click', () => {
     hepsi('[data-filtre]', firsatKutu).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -82,6 +100,13 @@ if (firsatKutu) {
   });
   goster('', false);
 }
+const saat = tek('[data-saat]');
+if (saat) {
+  const bicim = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+  const yaz = () => { saat.textContent = bicim.format(new Date()); };
+  yaz();
+  setInterval(yaz, 10_000);
+}
 
 /* ---------- Erişilebilirlik laboratuvarı: önce önizlemede dene, sonra tüm siteye uygula ---------- */
 const denetci = tek<HTMLFormElement>('[data-denetci]');
@@ -92,7 +117,6 @@ if (denetci && onizleme) {
   const anahtarlar = hepsi<HTMLInputElement>('[data-lab]', denetci);
   const labDurum = tek('[data-lab-durum]', denetci)!;
   const dinleBtn = tek<HTMLButtonElement>('[data-lab-dinle]', denetci)!;
-  const labSecim = tek('.lab-secim', onizleme);
   const yuzde = [100, 112, 125, 140, 160];
   const adlar = ['normal', 'biraz büyük', 'büyük', 'çok büyük', 'en büyük'];
   const sinif: Record<string, string> = { kontrast: 'kontrast', 'baglanti-vurgula': 'vurgula', 'genis-aralik': 'aralik', hareketsiz: 'hareketsiz' };
@@ -112,12 +136,7 @@ if (denetci && onizleme) {
     });
     yansit();
   };
-  // Ayar değişince seçim kutusunun tutamaçları "yeniden ölçülür" gibi kısa bir sıçrama yapar
-  const tutamacSicrat = () => {
-    if (!labSecim || !hareketVar() || onizleme.classList.contains('hareketsiz')) return;
-    gsap.fromTo(labSecim.querySelectorAll('i'), { scale: 1.9 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', stagger: 0.03, overwrite: true, clearProps: 'transform' });
-  };
-  const degisti = () => { yansit(); labDurum.textContent = ''; tutamacSicrat(); };
+  const degisti = () => { yansit(); labDurum.textContent = ''; };
 
   sitedenAl();
   aralik.addEventListener('input', degisti);
@@ -149,241 +168,433 @@ if (denetci && onizleme) {
   });
 }
 
-/* ---------- Hak rehberi: kaydırdıkça etkin katman ---------- */
-const katmanBag = hepsi<HTMLAnchorElement>('[data-katman]');
-const katmanCerceve = hepsi('[data-cerceve]');
-if (katmanBag.length && 'IntersectionObserver' in window) {
-  const sec = (id: string) => {
-    katmanCerceve.forEach((c) => c.classList.toggle('aktif', c.dataset.cerceve === id));
-    katmanBag.forEach((a) => {
-      const aktif = a.dataset.katman === id;
-      a.classList.toggle('aktif', aktif);
-      if (aktif) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
+/* ---------- Haber kartları: düğmelerle ve fareyle sürükleyerek kaydırma ---------- */
+const kaydirak = tek('[data-kaydirak]');
+if (kaydirak) {
+  const dugmeler = hepsi<HTMLButtonElement>('[data-kaydir]');
+  const kartGenisligi = () => (tek('li', kaydirak)?.getBoundingClientRect().width ?? 300) + 20;
+  const durum = () => {
+    const bas = kaydirak.scrollLeft <= 4;
+    const son = kaydirak.scrollLeft + kaydirak.clientWidth >= kaydirak.scrollWidth - 4;
+    dugmeler.forEach((b) => b.setAttribute('aria-disabled', String(Number(b.dataset.kaydir) < 0 ? bas : son)));
   };
-  const io = new IntersectionObserver(
-    (g) => g.forEach((x) => { if (x.isIntersecting) sec((x.target as HTMLElement).dataset.cerceve!); }),
-    { rootMargin: '-42% 0px -48% 0px' },
-  );
-  katmanCerceve.forEach((c) => io.observe(c));
+  dugmeler.forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    const adet = Math.max(1, Math.floor(kaydirak.clientWidth / kartGenisligi()) - 1);
+    kaydirak.scrollBy({ left: Number(b.dataset.kaydir) * adet * kartGenisligi(), behavior: hareketVar() ? 'smooth' : aninda });
+  }));
+  kaydirak.addEventListener('scroll', durum, { passive: true });
+  addEventListener('resize', durum);
+  durum();
+
+  let surukle = false, tasindi = false, basX = 0, basSol = 0;
+  kaydirak.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    surukle = true; tasindi = false; basX = e.clientX; basSol = kaydirak.scrollLeft;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!surukle) return;
+    const dx = e.clientX - basX;
+    if (!tasindi && Math.abs(dx) > 6) { tasindi = true; kaydirak.classList.add('surukleniyor'); }
+    if (tasindi) kaydirak.scrollLeft = basSol - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!surukle) return;
+    surukle = false;
+    kaydirak.classList.remove('surukleniyor');
+  });
+  // Sürükleme bitince bırakılan karttaki bağlantı açılmasın
+  kaydirak.addEventListener('click', (e) => { if (tasindi) { e.preventDefault(); e.stopPropagation(); tasindi = false; } }, true);
 }
 
-/* ---------- Canlı ölçü rozetleri: tasarım aracındaki gibi genişlik × yükseklik ---------- */
-if ('ResizeObserver' in window) {
-  const hedefler = new Map<Element, HTMLElement>();
-  hepsi('[data-olcu]').forEach((y) => {
-    if (y.textContent?.trim()) return; // sabit yazılı olanlar ("canlı") kalsın
-    const h = y.closest('.cerceve-ad')?.nextElementSibling;
-    if (h) hedefler.set(h, y);
-  });
-  hepsi('[data-olcu-hedef]').forEach((y) => { if (y.parentElement) hedefler.set(y.parentElement, y); });
-  const ro = new ResizeObserver((g) => g.forEach((x) => {
-    const y = hedefler.get(x.target);
-    if (!y) return;
-    const b = x.borderBoxSize?.[0];
-    const w = b ? b.inlineSize : x.contentRect.width;
-    const h = b ? b.blockSize : x.contentRect.height;
-    y.textContent = `${Math.round(w)} × ${Math.round(h)}`;
-  }));
-  hedefler.forEach((_, h) => ro.observe(h));
+/* ---------- Giriş: noktalar biçimden biçime akar, başlıktaki kelime birlikte değişir ---------- */
+const hero = tek('[data-hero]');
+const tuval = tek<HTMLCanvasElement>('[data-parcacik]');
+type Sekil = { ad: string; kelime: string; aciklama: string };
+const sekiller: Sekil[] = (() => { try { return JSON.parse(hero?.dataset.sekiller || '[]'); } catch { return []; } })();
+const kelimeEl = tek('[data-kelime]');
+const noEl = tek('[data-sekil-no]');
+const adEl = tek('[data-sekil-ad]');
+const seritler = hepsi('.hero-seritler i');
+const durdurBtn = tek<HTMLButtonElement>('[data-parcacik-durdur]');
+const durdurYazi = tek('[data-durdur-yazi]');
+let parca: Parcaciklar | null = null;
+let aktifSekil = 0;
+let kelimeTl: gsap.core.Timeline | null = null;
+
+const seritleriYaz = (i: number, oran: number) =>
+  seritler.forEach((s, j) => { s.style.transform = `scaleX(${j < i ? 1 : j === i ? oran : 0})`; });
+
+function sekilGoster(i: number) {
+  const s = sekiller[i];
+  if (!s) return;
+  seritleriYaz(i, 0);
+  if (i === aktifSekil) return;
+  aktifSekil = i;
+  if (noEl) noEl.textContent = String(i + 1).padStart(2, '0');
+  if (!kelimeEl || !adEl) return;
+  kelimeTl?.progress(1).kill();
+  if (!hareketVar()) { kelimeEl.textContent = s.kelime; adEl.textContent = s.aciklama; return; }
+  const ic = kelimeEl.parentElement!;
+  kelimeTl = gsap.timeline()
+    .to(ic, { yPercent: -112, duration: 0.42, ease: 'power3.in' })
+    .to(adEl, { opacity: 0, y: -6, duration: 0.25, ease: 'power2.in' }, 0)
+    .add(() => { kelimeEl.textContent = s.kelime; adEl.textContent = s.aciklama; })
+    .fromTo(ic, { yPercent: 112 }, { yPercent: 0, duration: 0.95, ease: 'expo.out' })
+    .fromTo(adEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '<0.1');
 }
+
+function parcacikHazir() {
+  if (!parca && tuval && sekiller.length) {
+    parca = parcacikKur(tuval, {
+      sira: sekiller.map((s) => s.ad),
+      onSekil: (i) => sekilGoster(i),
+      onKare: (i, oran) => { const s = seritler[i]; if (s) s.style.transform = `scaleX(${oran})`; },
+    });
+  }
+  return parca;
+}
+function durdurDurumu(durdu: boolean) {
+  durdurBtn?.classList.toggle('durdu', durdu);
+  if (durdurYazi) durdurYazi.textContent = durdu ? 'Animasyonu sürdür' : 'Animasyonu durdur';
+}
+function parcacikOynat() {
+  const p = parcacikHazir();
+  if (!p) return;
+  durdurDurumu(false);
+  p.baslat(true);
+}
+function parcacikSabit() {
+  kelimeTl?.progress(1);
+  const p = parcacikHazir();
+  if (!p) return;
+  durdurDurumu(false);
+  p.sabit(aktifSekil);
+  seritleriYaz(aktifSekil, 1);
+}
+durdurBtn?.addEventListener('click', () => {
+  if (!parca || !hareketVar()) return;
+  if (parca.durdu) { parca.devam(); durdurDurumu(false); }
+  else { parca.durdur(); durdurDurumu(true); }
+});
 
 /* =====================================================================
-   2) Hareket: yalnızca hareket açıkken kurulur, kapatılınca geri alınır
+   2) Hareket açıkken: açılış, giriş ve kaydırma kurgusu
    ===================================================================== */
 
-const hero = tek('[data-hero]');
-const oynatBtn = tek<HTMLButtonElement>('[data-oynat]');
-const bastanBtn = tek<HTMLButtonElement>('[data-bastan]');
-const oynatYazi = tek('[data-oynat-yazi]');
-let ctx: gsap.Context | null = null;
-let heroTl: gsap.core.Timeline | null = null;
-let notKlon: HTMLElement | null = null;
-const heroEkleri: HTMLElement[] = [];
-
-function oynaticiDurum(d: 'oynuyor' | 'durdu' | 'bitti') {
-  if (oynatBtn) oynatBtn.dataset.durum = d;
-  if (oynatYazi) oynatYazi.textContent = d === 'oynuyor' ? 'Durdur' : 'Oynat';
-  if (hero) hero.dataset.durum = d;
-}
-
-function heroTemizle() {
-  notKlon?.remove();
-  notKlon = null;
-  heroEkleri.splice(0).forEach((e) => e.remove());
-  hero?.querySelector('.cta-sar .btn')?.classList.remove('dokun');
-}
-
-/** İmleç "tıklar": ok küçülüp büyür, ucundan bir halka yayılır. */
-function tikla(tl: gsap.core.Timeline, imlec: HTMLElement, t: number) {
-  const ok = imlec.querySelector('svg');
-  const halka = document.createElement('span');
-  halka.className = 'tik';
-  imlec.append(halka);
-  heroEkleri.push(halka);
-  if (ok) tl.to(ok, { scale: 0.78, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: '2px 2px', ease: 'power2.inOut' }, t);
-  tl.fromTo(halka, { scale: 0.3, opacity: 1 }, { scale: 1.8, opacity: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, t + 0.05);
-}
-
-/**
- * Giriş koreografisi: başlık kelimeleri yükselir, tuval çerçevesi çizilir, görseller yerleşir;
- * ardından dört "ortak tasarımcı" imleci sırayla işe koyulur:
- *  Gönüllü vurguyu seçip renklendirir · Eğitmen yuvarlak fotoğrafı hizalar ·
- *  Genç yapışkan nota yazar (altında Braille) · Sen düğmeye uzanırsın.
- */
-function heroKur(): gsap.core.Timeline | null {
-  if (!hero) return null;
-  const q = (s: string) => tek(s, hero)!;
-  const qq = (s: string) => hepsi(s, hero);
-
-  const kelimeler = qq('.kelime .ic');
-  const cip = q('.hero-metin > .cip');
-  const sonraGelen = [...qq('.hero-metin > .h-gir:not(.cip)'), q('.oynatici')];
-  const cerceveAd = q('.hero-tuval > .cerceve-ad');
-  const cerceve = q('.artboard-cerceve');
-  const fotoAna = q('.foto-ana'), fotoKucuk = q('.foto-kucuk'), fotoYuv = q('.foto-yuvarlak');
-  const not = q('.not'), notYazi = q('.not-yazi'), bilesen = q('.bilesen');
-  const vurguKutu = q('.vurgu > .secim-kutu'), renkli = q('.vurgu .renkli');
-  const imGonullu = q('.imlec-gonullu'), imEgitmen = q('.imlec-egitmen'), imGenc = q('.imlec-genc'), imSen = q('.imlec-sen');
-  const yuvKutu = q('.foto-yuvarlak > .secim-kutu'), yuvOlcu = q('.foto-yuvarlak > .olcu');
-  const kilavuzlar = qq('.kilavuz');
-  const brailleNokta = qq('.not-braille i.d');
-  const cta = q('.cta-sar .btn');
-
-  // Ölçüler, hiçbir başlangıç durumu uygulanmadan önce alınır
-  const r = (el: Element) => el.getBoundingClientRect();
-  const fark = (el: Element, x: number, y: number) => { const a = r(el); return { x: x - a.left, y: y - a.top }; };
-  const kutuR = r(vurguKutu);
-  const gBas = fark(imGonullu, kutuR.left, kutuR.top);
-  const gSon = fark(imGonullu, kutuR.right, kutuR.bottom);
-  const ctaR = r(cta);
-  const sHedef = fark(imSen, ctaR.left + ctaR.width * 0.62, ctaR.top + ctaR.height * 0.55);
-
-  // Yapışkan notun yazılışı: ekran okuyucular gerçek metni okur, görünen "yazılan" kopya gizlidir
-  heroTemizle();
-  notKlon = document.createElement('div');
-  notKlon.className = 'not-yazi not-klon';
-  notKlon.setAttribute('aria-hidden', 'true');
-  notKlon.textContent = notYazi.textContent;
-  Object.assign(notKlon.style, { left: `${notYazi.offsetLeft}px`, top: `${notYazi.offsetTop}px`, width: `${notYazi.offsetWidth}px` });
-  notYazi.before(notKlon);
-  const harfler = SplitText.create(notKlon, { type: 'words,chars', aria: 'none' }).chars;
-
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => oynaticiDurum('bitti') });
-
-  // 1 · Başlık ve metin
-  tl.from(kelimeler, { yPercent: 118, rotate: 5, transformOrigin: '0% 100%', duration: 1.05, ease: 'expo.out', stagger: 0.075 }, 0)
-    .from(cip, { y: 14, opacity: 0, duration: 0.6 }, 0.05)
-    .from(sonraGelen, { y: 22, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.55);
-
-  // 2 · Tuval: çerçeve çizilir, parçalar yerine oturur
-  tl.from(cerceveAd, { opacity: 0, x: -10, duration: 0.5 }, 0.15)
-    .fromTo(cerceve, { clipPath: 'inset(0% 100% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut' }, 0.15)
-    .from(fotoAna, { scale: 0.55, opacity: 0, duration: 1.1, ease: 'back.out(1.3)' }, 0.45)
-    .from(fotoKucuk, { scale: 0.5, opacity: 0, rotation: -12, duration: 0.9, ease: 'back.out(1.6)' }, 0.65)
-    .fromTo(fotoYuv, { x: -46, y: 34, scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.7)' }, 0.8)
-    .from(not, { scale: 0.4, opacity: 0, rotation: -14, duration: 0.9, ease: 'back.out(1.8)' }, 1.0)
-    .from(bilesen, { y: 12, scale: 0.85, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 1.3)
-    .fromTo(notYazi, { opacity: 0 }, { opacity: 0, duration: 0 }, 0);
-
-  // 3 · Gönüllü: "eşit yaşam"ı sürükleyerek seçer, renk soldan sağa dolar
-  tl.fromTo(imGonullu, { x: gBas.x + 240, y: gBas.y - 110, opacity: 0 }, { x: gBas.x, y: gBas.y, opacity: 1, duration: 0.8 }, 1.05);
-  tikla(tl, imGonullu, 1.86);
-  tl.fromTo(vurguKutu, { scaleX: 0, scaleY: 0, transformOrigin: '0% 0%' }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: 'power2.inOut' }, 1.92)
-    .to(imGonullu, { x: gSon.x, y: gSon.y, duration: 0.7, ease: 'power2.inOut' }, 1.92)
-    .fromTo(qq('.vurgu > .secim-kutu > i'), { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)', stagger: 0.04 }, 2.6)
-    .fromTo(vurguKutu, { '--eo': 0 }, { '--eo': 1, duration: 0.3 }, 2.65)
-    .fromTo(renkli, { backgroundPosition: '100% 0%' }, { backgroundPosition: '0% 0%', duration: 1, ease: 'power2.inOut' }, 2.55)
-    .to(imGonullu, { x: 0, y: 0, duration: 0.65, ease: 'power2.out' }, 2.8);
-
-  // 4 · Eğitmen: yuvarlak fotoğrafı seçip hizaya çeker, pembe kılavuzlar belirir
-  tl.fromTo(imEgitmen, { x: 190, y: 150, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.75 }, 2.4);
-  tikla(tl, imEgitmen, 3.15);
-  tl.fromTo(yuvKutu, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 3.2)
-    .fromTo(yuvOlcu, { opacity: 0, y: -6, xPercent: -50 }, { opacity: 1, y: 0, xPercent: -50, duration: 0.3 }, 3.3)
-    .to(fotoYuv, { x: 0, y: 0, duration: 0.75, ease: 'power2.inOut' }, 3.4)
-    .fromTo(kilavuzlar, { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.08 }, 3.85)
-    .to(kilavuzlar, { opacity: 0, duration: 0.3 }, 4.7);
-
-  // 5 · Genç: nota yazar, altındaki Braille noktaları kabarır
-  const yaziBas = 4.1;
-  const yaziBit = yaziBas + harfler.length * 0.045 + 0.1;
-  tl.fromTo(imGenc, { x: -150, y: 170, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.75 }, 3.45)
-    .fromTo(harfler, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.045, ease: 'none' }, yaziBas)
-    .set(notYazi, { opacity: 1 }, yaziBit)
-    .set(notKlon, { opacity: 0 }, yaziBit)
-    .fromTo(brailleNokta, { scale: 0 }, { scale: 1, duration: 0.3, ease: 'back.out(3)', stagger: 0.025 }, yaziBit);
-
-  // 6 · Yorum pimi ve balonu
-  tl.from(q('.yorum-pin'), { scale: 0, rotation: -30, transformOrigin: '0% 100%', duration: 0.55, ease: 'back.out(2.2)' }, 5.2)
-    .from(q('.yorum-balon'), { opacity: 0, x: -10, scale: 0.9, transformOrigin: '0% 0%', duration: 0.5, ease: 'back.out(1.8)' }, 5.38);
-
-  // 7 · Sen: düğmeye uzanır, düğme "basılır"
-  tl.fromTo(imSen, { x: sHedef.x - 170, y: sHedef.y + 120, opacity: 0 }, { x: sHedef.x, y: sHedef.y, opacity: 1, duration: 0.8 }, 5.35);
-  tikla(tl, imSen, 6.15);
-  tl.call(() => cta.classList.add('dokun'), undefined, 6.2)
-    .call(() => cta.classList.remove('dokun'), undefined, 7.3)
-    .to(imSen, { x: 0, y: 0, duration: 0.7, ease: 'power2.inOut' }, 6.9);
-
-  // 8 · Kısa bir "düşünme" salınımı, sonra her şey durur
-  tl.to([imGonullu, imEgitmen, imGenc, imSen], {
-    x: (i: number) => [7, -6, 8, -5][i],
-    y: (i: number) => [-5, 6, -4, 5][i],
-    duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: 0.12,
-  }, 7.5);
-
-  return tl;
-}
-
-function heroYeniden() {
-  if (!ctx || !hero) return;
-  heroTl?.revert();
-  heroTl = null;
-  ctx.add(() => { heroTl = heroKur(); });
-  oynaticiDurum('oynuyor');
-}
-
-oynatBtn?.addEventListener('click', () => {
-  if (!hareketVar() || !ctx) return;
-  if (!heroTl || heroTl.progress() === 1) { heroYeniden(); return; }
-  if (heroTl.paused()) { heroTl.play(); oynaticiDurum('oynuyor'); }
-  else { heroTl.pause(); oynaticiDurum('durdu'); }
-});
-bastanBtn?.addEventListener('click', () => { if (hareketVar()) heroYeniden(); });
-
-/* ---------- Tuvalde fare ile derinlik (yalnız ince imleçli cihazlar) ---------- */
-function paralaksKur(temizle: Temizlik) {
-  const artboard = hero ? tek('.artboard', hero) : null;
-  if (!hero || !artboard || !incePointer.matches) return;
-  let kare = 0, px = 0, py = 0;
-  const yaz = () => {
-    kare = 0;
-    artboard.style.setProperty('--px', px.toFixed(3));
-    artboard.style.setProperty('--py', py.toFixed(3));
-  };
-  const hareket = (e: PointerEvent) => {
-    const b = hero.getBoundingClientRect();
-    px = ((e.clientX - b.left) / b.width - 0.5) * 2;
-    py = ((e.clientY - b.top) / b.height - 0.5) * 2;
-    if (!kare) kare = requestAnimationFrame(yaz);
-  };
-  const birak = () => { px = 0; py = 0; if (!kare) kare = requestAnimationFrame(yaz); };
-  hero.addEventListener('pointermove', hareket);
-  hero.addEventListener('pointerleave', birak);
-  temizle.push(() => {
-    hero.removeEventListener('pointermove', hareket);
-    hero.removeEventListener('pointerleave', birak);
-    cancelAnimationFrame(kare);
-    artboard.style.removeProperty('--px');
-    artboard.style.removeProperty('--py');
+/* ---------- Açılış (yalnızca oturumun ilk ziyaretinde; tuşa ya da tıklamaya basınca geçilir) ---------- */
+let acilisTl: gsap.core.Timeline | null = null;
+function acilisOynat(): Promise<void> {
+  const el = tek('[data-acilis]');
+  if (!el || !html.classList.contains('acilista')) return Promise.resolve();
+  // Betik geç geldiyse CSS yedeği zaten kaldırıyordur
+  if (performance.now() > 3500) { html.classList.remove('acilista'); return Promise.resolve(); }
+  el.style.animation = 'none';
+  const lenis = kaydirici();
+  lenis?.stop();
+  return new Promise((devam) => {
+    let birakildi = false;
+    const birak = () => { if (!birakildi) { birakildi = true; devam(); } };
+    const sayac = tek('[data-acilis-sayac]', el);
+    const deger = { n: 0 };
+    const atla = () => acilisTl?.progress(1, false);
+    const tus = (e: KeyboardEvent) => { if (!['Tab', 'Shift', 'Alt', 'Control', 'Meta'].includes(e.key)) atla(); };
+    acilisTl = gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      onComplete: () => {
+        removeEventListener('keydown', tus);
+        el.removeEventListener('pointerdown', atla);
+        html.classList.remove('acilista');
+        gsap.set(el, { clearProps: 'all' });
+        kaydirici()?.start();
+        acilisTl = null;
+        birak();
+      },
+    });
+    acilisTl
+      .from(hepsi('.b-hucre i', el), { scale: 0, duration: 0.7, ease: 'back.out(3)', stagger: { each: 0.018, from: 'random' } }, 0)
+      .from(hepsi('.b-yazi', el), { yPercent: 110, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.35)
+      .from(hepsi('.acilis-ad span, .acilis-slogan span', el), { yPercent: 110, duration: 1.1, stagger: 0.1 }, 0.5)
+      .to(deger, { n: 100, duration: 1.8, ease: 'power2.inOut', onUpdate: () => { if (sayac) sayac.textContent = String(Math.round(deger.n)); } }, 0)
+      .addLabel('cik', 2.05)
+      .to(hepsi('.acilis-orta, .acilis-alt', el), { yPercent: -25, opacity: 0, duration: 0.6, ease: 'power3.in' }, 'cik')
+      .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'expo.inOut' }, 'cik+=0.15')
+      .add(birak, 'cik+=0.45');
+    addEventListener('keydown', tus);
+    el.addEventListener('pointerdown', atla);
   });
 }
 
-/* ---------- Sayaçlar: rakam tamburları döner (ekran okuyucu sayıyı tek seferde duyar) ---------- */
-function sayaclarKur(temizle: Temizlik) {
-  const sayaclar = hepsi('[data-sayac]');
-  if (!sayaclar.length) return;
+/* ---------- Giriş ekranı ---------- */
+let girisCtx: gsap.Context | null = null;
+function heroGiris() {
+  if (!hero) return;
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from(hepsi('.hb-ic', hero), { yPercent: 115, duration: 1.4, stagger: 0.11 }, 0)
+    .from(hepsi('.hero-cip', hero), { y: 18, opacity: 0, duration: 1 }, 0.15)
+    .from(hepsi('.hero-tuval', hero), { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0.1)
+    .from(hepsi('.hero-giris', hero), { y: 26, opacity: 0, duration: 1.2 }, 0.5)
+    .from(hepsi('.hero-btn > *', hero), { y: 26, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.6)
+    .from(hepsi('.hero-kontrol', hero), { y: 16, opacity: 0, duration: 1 }, 1)
+    .from(hepsi('.hero-asagi', hero), { opacity: 0, duration: 1 }, 1.3);
+  // Satır içi başlangıç değerleri yazıldıktan sonra CSS'teki gizleme kalkar
+  hero.classList.add('hazir');
+}
+
+/* ---------- Bölümler ---------- */
+function heroKaydirma() {
+  if (!hero) return;
+  const st = () => ({ trigger: hero, start: 'top top', end: 'bottom top', scrub: true });
+  gsap.to(hepsi('.hero-metin', hero), { yPercent: -14, ease: 'none', scrollTrigger: st() });
+  gsap.to(hepsi('.hero-sahne', hero), { yPercent: 10, scale: 0.9, opacity: 0.35, ease: 'none', scrollTrigger: st() });
+}
+
+function bantKur() {
+  const bant = tek('.bant');
+  if (!bant) return;
+  hepsi('.bant-ray', bant).forEach((ray) => {
+    const sola = (Number(ray.dataset.bant) || -1) < 0;
+    gsap.fromTo(ray.children, { xPercent: sola ? 0 : -45 }, {
+      xPercent: sola ? -45 : 0, ease: 'none',
+      scrollTrigger: { trigger: bant, start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+    });
+  });
+}
+
+function manifestoKur() {
+  const p = tek('[data-manifesto]');
+  if (!p) return;
+  // Yüksek kontrastta soluk sözcükler okunmayı zorlaştırır: yalnızca resimler canlanır
+  if (!kontrastVar()) {
+    const bol = SplitText.create(p, { type: 'words', wordsClass: 'mk', tag: 'span', aria: 'none' });
+    gsap.fromTo(bol.words, { opacity: 0.14 }, {
+      opacity: 1, ease: 'none', stagger: 0.1,
+      scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true },
+    });
+  }
+  const em = tek('em', p);
+  if (em) gsap.fromTo(em, { '--vurgu': '0%' }, { '--vurgu': '100%', ease: 'none', scrollTrigger: { trigger: em, start: 'top 72%', end: 'top 45%', scrub: true } });
+  gsap.from(hepsi('.hap', p), {
+    scale: 0, rotate: -12, ease: 'back.out(2)', stagger: 0.15,
+    scrollTrigger: { trigger: p, start: 'top 82%', end: 'center 50%', scrub: true },
+  });
+}
+
+/** Bölüm başlıkları: satırlar maskenin altından yükselir */
+function basliklarKur() {
+  hepsi('[data-satir]').forEach((h) => {
+    SplitText.create(h, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'satir',
+      aria: 'auto',
+      autoSplit: true,
+      onSplit: (s) => gsap.from(s.lines, {
+        yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.1,
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+      }),
+    });
+  });
+}
+
+/* ---------- Engelleri kaldırıyoruz: dört sahne ---------- */
+const MERDIVEN = '200,380 200,350 245,350 245,320 290,320 290,290 335,290 335,260 480,260 480,380';
+const RAMPA = '80,380 140,356 190,336 240,316 265,306 290,296 315,286 380,260 480,260 480,380';
+
+function rampaTl(s: HTMLElement) {
+  const kisi = tek('.r-kisi', s);
+  const engel = tek('.r-engel', s);
+  const tamam = tek('.r-tamam', s);
+  gsap.set(engel, { svgOrigin: '270 214' });
+  gsap.set(tamam, { svgOrigin: '430 58' });
+  return gsap.timeline({ defaults: { ease: 'power2.inOut' } })
+    .fromTo(engel, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.4, duration: 0.2 }, 0.05)
+    .fromTo(tek('.r-yuzey', s), { attr: { points: MERDIVEN } }, { attr: { points: RAMPA }, duration: 0.35 }, 0.1)
+    .fromTo(hepsi('.r-tirabzan, .r-direk', s), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, stagger: 0.05 }, 0.3)
+    .fromTo(tek('.r-kapi', s), { attr: { transform: 'translate(402 160) scale(1 1)' } }, { attr: { transform: 'translate(402 160) scale(0.16 1)' }, duration: 0.2 }, 0.42)
+    .fromTo(kisi, { attr: { transform: 'translate(10 380) rotate(0)' } }, { attr: { transform: 'translate(80 380) rotate(0)' }, duration: 0.1, ease: 'none' }, 0.5)
+    .to(kisi, { attr: { transform: 'translate(92 375.2) rotate(-21.8)' }, duration: 0.04, ease: 'none' })
+    .to(kisi, { attr: { transform: 'translate(380 260) rotate(-21.8)' }, duration: 0.3, ease: 'none' })
+    .to(kisi, { attr: { transform: 'translate(398 260) rotate(0)' }, duration: 0.05, ease: 'none' })
+    .fromTo(tamam, { scale: 0 }, { scale: 1, duration: 0.12, ease: 'back.out(3)' });
+}
+
+function yaziTl(s: HTMLElement, temizle: Temizlik) {
+  const ornek = tek('.yazi-ornek', s)!;
+  const oran = tek('[data-oran]', s)!;
+  const rozet = tek('[data-rozet]', s)!;
+  const ilk = { oran: oran.textContent, rozet: rozet.textContent };
+  const d = { v: 1.6 };
+  const yaz = () => {
+    oran.textContent = d.v.toFixed(1).replace('.', ',');
+    rozet.textContent = d.v >= 7 ? 'AAA' : d.v >= 4.5 ? 'AA' : 'Yetersiz';
+    rozet.classList.toggle('kotu', d.v < 4.5);
+  };
+  yaz();
+  temizle.push(() => { oran.textContent = ilk.oran; rozet.textContent = ilk.rozet; rozet.classList.remove('kotu'); });
+  return gsap.timeline({ defaults: { ease: 'power2.inOut' } })
+    .fromTo(ornek, { color: kontrastVar() ? '#4d4d4d' : '#c9ccd8', scale: 0.8 }, { color: getComputedStyle(ornek).color, scale: 1, duration: 0.55 }, 0.1)
+    .fromTo(d, { v: 1.6 }, { v: 18.4, duration: 0.55, onUpdate: yaz }, 0.1)
+    .fromTo(tek('.yazi-boyut b', s), { scaleX: 0.3 }, { scaleX: 0.85, duration: 0.55 }, 0.1);
+}
+
+function videoTl(s: HTMLElement) {
+  return gsap.timeline({ defaults: { ease: 'power2.out' } })
+    .fromTo(tek('.video-ilerleme b', s), { scaleX: 0.04 }, { scaleX: 0.62, duration: 0.9, ease: 'none' }, 0)
+    .fromTo(tek('.video-cc', s), { backgroundColor: 'rgba(255,255,255,0)', color: '#ffffff', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.8)' },
+      { backgroundColor: 'rgba(255,255,255,1)', color: '#000000', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0)', duration: 0.12 }, 0.12)
+    .fromTo(tek('.video-altyazi', s), { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25 }, 0.2)
+    .fromTo(tek('.video-tid', s), { opacity: 0, xPercent: 60, scale: 0.85 }, { opacity: 1, xPercent: 0, scale: 1, duration: 0.3, ease: 'back.out(1.6)' }, 0.45);
+}
+
+function betimTl(s: HTMLElement) {
+  const once = tek('.betim-once', s)!;
+  const stil = getComputedStyle(once);
+  const bol = SplitText.create(tek('.betim-sonra', s)!, { type: 'words,chars', tag: 'span', aria: 'none' });
+  return gsap.timeline()
+    .fromTo(tek('.betim-foto img', s), { filter: 'blur(14px) grayscale(1)', scale: 1.12 }, { filter: 'blur(0px) grayscale(0)', scale: 1, duration: 0.55, ease: 'power2.out' }, 0.05)
+    .fromTo(once, { color: '#ffffff', textDecorationColor: 'rgba(255,62,138,0)' }, { color: stil.color, textDecorationColor: stil.textDecorationColor, duration: 0.2 }, 0.3)
+    .fromTo(bol.chars, { opacity: 0 }, { opacity: 1, duration: 0.02, stagger: 0.5 / Math.max(1, bol.chars.length), ease: 'none' }, 0.45);
+}
+
+function engelKur(sabitle: boolean, temizle: Temizlik) {
+  const engel = tek('[data-engel]');
+  if (!engel) return;
+  const adimlar = hepsi('.engel-adim', engel);
+  const sahneTl = (a: HTMLElement) => {
+    const s = tek('.engel-sahne', a)!;
+    switch (a.dataset.adim) {
+      case 'rampa': return rampaTl(s);
+      case 'yazi': return yaziTl(s, temizle);
+      case 'video': return videoTl(s);
+      case 'betim': return betimTl(s);
+      default: return gsap.timeline();
+    }
+  };
+
+  if (!sabitle) {
+    // Dar ekran: her sahne kendi kaydırma aralığında oynar
+    adimlar.forEach((a) => {
+      const tl = sahneTl(a).pause();
+      ScrollTrigger.create({ trigger: tek('.engel-sahne', a), start: 'top 85%', end: 'bottom 55%', scrub: 0.6, animation: tl });
+      gsap.from(tek('.engel-metin', a)!.children, { y: 40, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 82%', once: true } });
+    });
+    return;
+  }
+
+  // Geniş ekran: bölüm sabitlenir, adımlar sırayla değişir; adımlar erişilebilirlik ağacında kalır (yalnızca saydamlık)
+  engel.classList.add('pinli');
+  temizle.push(() => engel.classList.remove('pinli'));
+  const gosterge = hepsi('.engel-gosterge li', engel);
+  const L = 1.8;
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+  adimlar.forEach((a, i) => {
+    const metin = tek('.engel-metin', a)!;
+    const sahne = tek('.engel-sahne', a)!;
+    const t0 = i * L;
+    if (i > 0) {
+      tl.fromTo(a, { opacity: 0 }, { opacity: 1, duration: 0.01 }, t0 - 0.01)
+        .fromTo(metin.children, { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.3, ease: 'power3.out' }, t0)
+        .fromTo(sahne, { y: 80, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, t0);
+    }
+    tl.add(sahneTl(a), t0 + 0.3);
+    if (i < adimlar.length - 1) {
+      tl.to(metin.children, { y: -50, opacity: 0, stagger: 0.04, duration: 0.25, ease: 'power2.in' }, t0 + L - 0.3)
+        .to(sahne, { y: -60, opacity: 0, scale: 0.96, duration: 0.3, ease: 'power2.in' }, t0 + L - 0.3)
+        .set(a, { opacity: 0 }, t0 + L);
+    }
+    const b = gosterge[i] && tek('b', gosterge[i]);
+    if (b) tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: L }, t0);
+  });
+  ScrollTrigger.create({
+    trigger: tek('[data-engel-pin]', engel),
+    start: 'top top',
+    end: () => '+=' + Math.round(innerHeight * adimlar.length * 1.1),
+    pin: true,
+    scrub: 0.7,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    animation: tl,
+    onUpdate: (st) => {
+      const k = Math.min(adimlar.length - 1, Math.floor(st.progress * adimlar.length));
+      gosterge.forEach((li, i) => li.classList.toggle('aktif', i === k));
+    },
+  });
+}
+
+/* ---------- Neler yapıyoruz: yatay kayan paneller ---------- */
+function yatayKur(yatayli: boolean, temizle: Temizlik) {
+  const yatay = tek('[data-yatay]');
+  if (!yatay) return;
+  const ray = tek('[data-yatay-ray]', yatay)!;
+  const paneller = hepsi('.panel', ray);
+  if (!yatayli) {
+    paneller.forEach((p) => gsap.from(p, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 90%', once: true } }));
+    return;
+  }
+  yatay.classList.add('yatayli');
+  temizle.push(() => yatay.classList.remove('yatayli'));
+  const bar = tek('.yatay-ilerleme i', yatay);
+  const mesafe = () => Math.max(0, ray.scrollWidth - document.documentElement.clientWidth);
+  const tw = gsap.to(ray, {
+    x: () => -mesafe(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: tek('.yatay-pin', yatay),
+      start: 'top top',
+      end: () => '+=' + mesafe(),
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (st) => { if (bar) bar.style.transform = `scaleX(${st.progress})`; },
+    },
+  });
+  paneller.forEach((p) => {
+    const img = tek('.panel-gorsel img', p);
+    if (img) gsap.fromTo(img, { xPercent: -6, scale: 1.18 }, { xPercent: 6, scale: 1.18, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+    gsap.from(tek('.panel-metin', p)!.children, { y: 40, opacity: 0, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 88%', end: 'left 50%', scrub: true } });
+  });
+  // Klavyeyle bir panele gelinince o panel görünecek noktaya kaydır
+  const odak = (e: FocusEvent) => {
+    const panel = (e.target as HTMLElement).closest<HTMLElement>('.panel');
+    const st = tw.scrollTrigger;
+    if (!panel || !st) return;
+    const pay = parseFloat(getComputedStyle(ray).paddingLeft) || 0;
+    const oran = gsap.utils.clamp(0, 1, (panel.offsetLeft - pay) / (mesafe() || 1));
+    const y = st.start + (st.end - st.start) * oran;
+    const l = kaydirici();
+    if (l) l.scrollTo(y, { immediate: true, force: true });
+    else scrollTo({ top: y, behavior: aninda });
+    requestAnimationFrame(() => { if (scrollX) scrollTo({ left: 0, top: scrollY, behavior: aninda }); });
+  };
+  ray.addEventListener('focusin', odak);
+  temizle.push(() => ray.removeEventListener('focusin', odak));
+}
+
+/* ---------- Kalkış panosu ---------- */
+function panoKur(c: gsap.Context) {
+  const pano = tek('[data-firsatlar]');
+  if (!pano) return;
+  const liste = tek('.pano-liste', pano)!;
+  const harfler = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789';
+  karistir = (satirlar) => c.add(() => {
+    const hedefler = satirlar.flatMap((s) => hepsi('[data-karistir]', s));
+    if (!hedefler.length) return;
+    liste.setAttribute('aria-busy', 'true');
+    const tl = gsap.timeline({ onComplete: () => liste.removeAttribute('aria-busy') });
+    hedefler.forEach((el, i) => {
+      const metin = (el.dataset.metin ??= el.textContent ?? '');
+      tl.to(el, { duration: Math.min(1.4, 0.5 + metin.length * 0.012), ease: 'none', scrambleText: { text: metin, chars: harfler, revealDelay: 0.25, speed: 0.5 } }, i * 0.025);
+    });
+  });
+  gsap.from(pano, { y: 70, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: pano, start: 'top 92%', once: true } });
+  ScrollTrigger.create({ trigger: pano, start: 'top 72%', once: true, onEnter: () => karistir?.(hepsi('.pano-satir', liste).filter((s) => !s.hidden)) });
+}
+
+/* ---------- Sayaç tamburları ---------- */
+function sayaclariHazirla(kok: HTMLElement, temizle: Temizlik) {
+  const sayaclar = hepsi('[data-sayac]', kok);
   const seritler: { el: HTMLElement; adet: number; sira: number }[] = [];
   sayaclar.forEach((s) => {
     const deger = s.dataset.sayac || s.textContent || '';
@@ -406,71 +617,72 @@ function sayaclarKur(temizle: Temizlik) {
       seritler.push({ el: serit, adet: rakamlar.length, sira: tum.length - 1 - i });
     });
   });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '.sayilar', start: 'top 88%', once: true } });
-  seritler.forEach(({ el, adet, sira }, i) => {
-    if (adet < 2) return;
-    tl.fromTo(el, { yPercent: 0 }, { yPercent: -((adet - 1) / adet) * 100, duration: 1.5 + sira * 0.15, ease: 'power3.inOut' }, (i % 3) * 0.05);
-  });
   temizle.push(() => sayaclar.forEach((s) => { s.textContent = s.dataset.sayac || ''; }));
-}
-
-/* ---------- Bölüm başlıkları: satırlar maskenin altından yükselir ---------- */
-function basliklarKur() {
-  hepsi('[data-satir]').forEach((h) => {
-    SplitText.create(h, {
-      type: 'lines',
-      mask: 'lines',
-      linesClass: 'satir',
-      aria: 'auto',
-      autoSplit: true,
-      onSplit: (s) => gsap.from(s.lines, {
-        yPercent: 108, duration: 1, ease: 'expo.out', stagger: 0.09,
-        scrollTrigger: { trigger: h, start: 'top 88%', once: true },
-      }),
+  let dondu = false;
+  return () => {
+    if (dondu) return;
+    dondu = true;
+    seritler.forEach(({ el, adet, sira }, i) => {
+      if (adet > 1) gsap.fromTo(el, { yPercent: 0 }, { yPercent: -((adet - 1) / adet) * 100, duration: 1.6 + sira * 0.15, delay: (i % 3) * 0.05, ease: 'power3.inOut' });
     });
+  };
+}
+
+/* ---------- Birlikte güçlüyüz ---------- */
+function zoomKur(sabitle: boolean, temizle: Temizlik) {
+  const zoom = tek('[data-zoom]');
+  if (!zoom) return;
+  const foto = tek('.zoom-foto', zoom)!;
+  const [zb1, zb2] = hepsi('.zb', zoom);
+  const cevir = sayaclariHazirla(zoom, temizle);
+  if (!sabitle) {
+    gsap.fromTo(foto, { clipPath: 'inset(8% 7% 8% 7% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: zoom, start: 'top bottom', end: 'top 10%', scrub: true } });
+    gsap.from([zb1, zb2], { yPercent: 50, opacity: 0, stagger: 0.12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: zoom, start: 'top 55%', once: true } });
+    ScrollTrigger.create({ trigger: tek('.zoom-sayilar', zoom), start: 'top 88%', once: true, onEnter: cevir });
+    return;
+  }
+  const koyu = getComputedStyle(html).getPropertyValue('--metin').trim() || '#0f1130';
+  const tl = gsap.timeline({
+    defaults: { ease: 'power2.inOut' },
+    scrollTrigger: { trigger: tek('.zoom-pin', zoom), start: 'top top', end: '+=160%', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
+  });
+  tl.fromTo(foto, { clipPath: 'inset(33% 36% 33% 36% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1 }, 0)
+    .fromTo(tek('img', foto), { scale: 1.4 }, { scale: 1, duration: 1 }, 0)
+    .fromTo(foto, { '--karart': 0 }, { '--karart': 1, duration: 0.5 }, 0.45)
+    .fromTo(zb1, { y: () => -innerHeight * 0.2 }, { y: 0, duration: 1 }, 0)
+    .fromTo(zb2, { y: () => innerHeight * 0.2 }, { y: 0, duration: 1 }, 0)
+    // Yazı rengi, fotoğraf karardıkça koyudan açığa döner (arada gri kalmasın)
+    .fromTo(zb1, { color: koyu }, { color: getComputedStyle(zb1).color, duration: 0.4 }, 0.5)
+    .fromTo(zb2, { color: koyu }, { color: getComputedStyle(zb2).color, duration: 0.4 }, 0.5)
+    .fromTo(hepsi('.zoom-sayilar li', zoom), { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.3, ease: 'power3.out' }, 0.95)
+    .call(cevir, [], 1.05)
+    .to({}, { duration: 0.35 });
+}
+
+/* ---------- Eurodesk: örnek yazışma ---------- */
+function sohbetKur(c: gsap.Context) {
+  const tel = tek('[data-sohbet]');
+  if (!tel) return;
+  const mesajlar = hepsi('.mesaj', tel);
+  const yaziyor = tek('.yaziyor', tel);
+  gsap.set(mesajlar, { opacity: 0, y: 18, scale: 0.96 });
+  gsap.from(tel, { y: 90, rotate: 4, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: tel, start: 'top 88%', once: true } });
+  ScrollTrigger.create({
+    trigger: tel, start: 'top 62%', once: true,
+    onEnter: () => c.add(() => {
+      const tl = gsap.timeline({ delay: 0.3 });
+      mesajlar.forEach((m) => {
+        const giden = m.classList.contains('giden');
+        if (giden && yaziyor) {
+          tl.add(() => m.before(yaziyor)).set(yaziyor, { display: 'inline-flex' }).to({}, { duration: 0.9 }).set(yaziyor, { display: 'none' });
+        }
+        tl.to(m, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)', transformOrigin: giden ? '100% 100%' : '0% 100%' }, giden ? '>' : '>+=0.45');
+      });
+    }),
   });
 }
 
-/* ---------- Çalışma alanları: her çerçeve tasarım aracındaki gibi sol üstten çizilir ---------- */
-function bentoKur() {
-  const izgara = tek('.bento');
-  if (!izgara) return;
-  const ir = izgara.getBoundingClientRect();
-  hepsi(':scope > li', izgara).forEach((li) => {
-    const kutu = tek('.bento-kutu', li), ad = tek('.cerceve-ad', li), secim = tek('.cerceve-kap > .secim-kutu', li);
-    if (!kutu || !ad || !secim) return;
-    const icerik = hepsi(':scope > *', kutu);
-    const g = Math.max(0, (li.getBoundingClientRect().left - ir.left) / Math.max(ir.width, 1)) * 0.35;
-    gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 90%', once: true } })
-      .from(ad, { opacity: 0, x: -10, duration: 0.45, ease: 'power2.out' }, g)
-      .fromTo(secim, { opacity: 1, scaleX: 0, scaleY: 0, transformOrigin: '0% 0%' }, { scaleX: 1, scaleY: 1, duration: 0.75, ease: 'power3.inOut' }, g + 0.05)
-      .fromTo(kutu, { clipPath: 'inset(0% 100% 100% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 0.75, ease: 'power3.inOut' }, g + 0.05)
-      .from(icerik, { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out', stagger: 0.05 }, g + 0.45)
-      .to(secim, { opacity: 0, duration: 0.35, ease: 'power1.out' }, g + 1.05)
-      .set([kutu, secim, ...icerik], { clearProps: 'clipPath,opacity,transform' });
-  });
-}
-
-/* ---------- Eurodesk: prototip akışı, kartlar ve bağlantı çizgileri sırayla ---------- */
-function akisKur() {
-  const akis = tek('.akis');
-  if (!akis) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: akis, start: 'top 78%', once: true } });
-  hepsi('.akis-adim', akis).forEach((a, i) => {
-    const t = i * 0.85;
-    const ad = tek('.cerceve-ad', a), kart = tek('.akis-kart', a), avatar = tek('.akis-avatar', a), noodle = tek('.noodle', a);
-    if (ad) tl.from(ad, { opacity: 0, x: -8, duration: 0.35, ease: 'power2.out' }, t);
-    if (kart) tl.from(kart, { opacity: 0, y: 26, scale: 0.94, duration: 0.6, ease: 'back.out(1.6)' }, t + 0.05);
-    if (avatar) tl.from(avatar, { scale: 0, rotation: -40, duration: 0.5, ease: 'back.out(2.4)' }, t + 0.2);
-    if (noodle) {
-      tl.fromTo(a, { '--nd': 0, '--na': 0 }, { '--nd': 1, duration: 0.2 }, t + 0.45)
-        .fromTo(noodle, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power2.inOut' }, t + 0.5)
-        .to(a, { '--na': 1, duration: 0.2 }, t + 0.9);
-    }
-  });
-}
-
-/* ---------- Projeler: üstüne yenisi geldikçe alttaki kart geri çekilir ---------- */
+/* ---------- Projeler: alttaki kart küçülüp kararır ---------- */
 function projelerKur(temizle: Temizlik) {
   const katmanlar = hepsi('.proje-katman');
   const ciftler = katmanlar.slice(0, -1).map((li, i) => ({ kart: tek('.proje-kart', li)!, sonraki: katmanlar[i + 1] }));
@@ -498,102 +710,124 @@ function projelerKur(temizle: Temizlik) {
   });
 }
 
-/* ---------- Haber ve blog kartlarında imleci izleyen "Oku" etiketi ---------- */
-function okuImleciKur(temizle: Temizlik) {
-  const alan = tek('[data-oku-alan]');
-  const etiket = alan ? tek('.oku-imleci', alan) : null;
-  if (!alan || !etiket || !incePointer.matches) return;
-  gsap.set(etiket, { opacity: 0, scale: 0.6 });
-  const x = gsap.quickTo(etiket, 'x', { duration: 0.35, ease: 'power3' });
-  const y = gsap.quickTo(etiket, 'y', { duration: 0.35, ease: 'power3' });
-  const gorunur = gsap.to(etiket, { opacity: 1, scale: 1, duration: 0.22, ease: 'power2.out', paused: true });
-  let acik = false;
-  const hareket = (e: PointerEvent) => {
-    const kart = (e.target as Element | null)?.closest?.('.haber-satir, .blog-kart');
-    if (kart && !acik) { x(e.clientX + 16, e.clientX + 16); y(e.clientY + 18, e.clientY + 18); }
-    else { x(e.clientX + 16); y(e.clientY + 18); }
-    if (!!kart !== acik) { acik = !!kart; if (acik) gorunur.play(); else gorunur.reverse(); }
-  };
-  const gizle = () => { if (acik) { acik = false; gorunur.reverse(); } };
-  alan.addEventListener('pointermove', hareket);
-  alan.addEventListener('pointerleave', gizle);
-  addEventListener('scroll', gizle, { passive: true });
-  temizle.push(() => {
-    alan.removeEventListener('pointermove', hareket);
-    alan.removeEventListener('pointerleave', gizle);
-    removeEventListener('scroll', gizle);
+function okumaKur() {
+  const k = tek('[data-kaydirak]');
+  if (!k) return;
+  gsap.from(hepsi('.okuma-kart', k), { x: 140, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: k, start: 'top 88%', once: true } });
+}
+
+/* ---------- Mıknatıslı düğmeler ve çağrı ışığı (yalnızca fare ile) ---------- */
+function miknatisKur(temizle: Temizlik) {
+  if (!incePointer.matches) return;
+  hepsi('[data-miknatis]').forEach((b) => {
+    const xTo = gsap.quickTo(b, 'x', { duration: 0.7, ease: 'elastic.out(1, 0.45)' });
+    const yTo = gsap.quickTo(b, 'y', { duration: 0.7, ease: 'elastic.out(1, 0.45)' });
+    const hareket = (e: PointerEvent) => {
+      const r = b.getBoundingClientRect();
+      xTo((e.clientX - r.left - r.width / 2) * 0.3);
+      yTo((e.clientY - r.top - r.height / 2) * 0.4);
+    };
+    const birak = () => { xTo(0); yTo(0); };
+    b.addEventListener('pointermove', hareket);
+    b.addEventListener('pointerleave', birak);
+    temizle.push(() => { b.removeEventListener('pointermove', hareket); b.removeEventListener('pointerleave', birak); });
   });
 }
 
-/* ---------- Çağrı kutusu: "Sen de katıl" imleci fareni izler ---------- */
 function cagriKur(temizle: Temizlik) {
-  const cagri = tek('[data-cagri]');
-  const im = cagri ? tek('.cagri-imlec', cagri) : null;
-  if (!cagri || !im || !incePointer.matches) return;
-  const x = gsap.quickTo(im, 'x', { duration: 0.55, ease: 'power3' });
-  const y = gsap.quickTo(im, 'y', { duration: 0.55, ease: 'power3' });
+  const c = tek('[data-cagri]');
+  if (!c) return;
+  gsap.fromTo(c, { clipPath: 'inset(10% 5% 10% 5% round 64px)' }, { clipPath: 'inset(0% 0% 0% 0% round 48px)', ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 35%', scrub: true } });
+  const isik = tek('.cagri-isik', c);
+  if (!isik || !incePointer.matches) return;
+  const xTo = gsap.quickTo(isik, 'x', { duration: 0.9, ease: 'power3' });
+  const yTo = gsap.quickTo(isik, 'y', { duration: 0.9, ease: 'power3' });
   const hareket = (e: PointerEvent) => {
-    const c = cagri.getBoundingClientRect();
-    x(e.clientX - c.left - im.offsetLeft + 8);
-    y(e.clientY - c.top - im.offsetTop + 8);
+    const r = c.getBoundingClientRect();
+    xTo(e.clientX - r.left - r.width * 0.5);
+    yTo(e.clientY - r.top - r.height * 0.45);
   };
-  const birak = () => { x(0); y(0); };
-  cagri.addEventListener('pointermove', hareket);
-  cagri.addEventListener('pointerleave', birak);
-  temizle.push(() => {
-    cagri.removeEventListener('pointermove', hareket);
-    cagri.removeEventListener('pointerleave', birak);
-  });
+  c.addEventListener('pointermove', hareket);
+  temizle.push(() => c.removeEventListener('pointermove', hareket));
 }
 
-function hareketiKur(giris: boolean) {
-  if (ctx) return;
-  const temizle: Temizlik = [];
-  ctx = gsap.context(() => {
-    if (hero) {
-      if (giris) { heroTl = heroKur(); oynaticiDurum('oynuyor'); }
-      else oynaticiDurum('bitti');
-      hero.classList.add('hazir');
-      paralaksKur(temizle);
-    }
-    sayaclarKur(temizle);
+/* ---------- Kurulum ve geri alma ---------- */
+let mm: gsap.MatchMedia | null = null;
+let sonKontrast = kontrastVar();
+
+function hareketiKur() {
+  if (mm) return;
+  mm = gsap.matchMedia();
+  // Bölümler sayfadaki sırayla kurulur ki sabitlenen bölümlerin payı doğru hesaplansın
+  mm.add({ genis: '(min-width: 960px) and (min-height: 620px)', orta: '(min-width: 761px) and (min-height: 560px)', her: '(min-width: 0px)' }, (c) => {
+    const { genis, orta } = (c.conditions ?? {}) as Record<string, boolean>;
+    const temizle: Temizlik = [];
+    heroKaydirma();
+    bantKur();
+    manifestoKur();
     basliklarKur();
-    bentoKur();
-    akisKur();
+    engelKur(genis, temizle);
+    yatayKur(genis, temizle);
+    panoKur(c);
+    zoomKur(orta, temizle);
+    sohbetKur(c);
     projelerKur(temizle);
-    okuImleciKur(temizle);
+    okumaKur();
+    miknatisKur(temizle);
     cagriKur(temizle);
     return () => {
       temizle.forEach((f) => f());
-      heroTemizle();
-      heroTl = null;
+      karistir = null;
     };
   });
 }
 
 function hareketiKaldir() {
-  ctx?.revert();
-  ctx = null;
-  if (hero) delete hero.dataset.durum;
+  girisCtx?.revert();
+  girisCtx = null;
+  mm?.revert();
+  mm = null;
+  karistir = null;
 }
 
 document.addEventListener('kged:hareket', (e) => {
+  const acik = !!(e as CustomEvent<{ acik?: boolean }>).detail?.acik;
+  acilisTl?.progress(1, false);
   hareketiKaldir();
-  if ((e as CustomEvent<{ acik?: boolean }>).detail?.acik) hareketiKur(false);
+  hero?.classList.add('hazir');
+  if (acik) { hareketiKur(); parcacikOynat(); }
+  else parcacikSabit();
 });
-// Yazı boyutu gibi ayarlar sayfa yüksekliğini değiştirir
-document.addEventListener('kged:ayar', () => { if (ctx) ScrollTrigger.refresh(); });
+// Yazı boyutu gibi ayarlar sayfa yüksekliğini, kontrast ise başlangıç renklerini değiştirir
+document.addEventListener('kged:ayar', () => {
+  const k = kontrastVar();
+  if (k !== sonKontrast) {
+    sonKontrast = k;
+    if (mm) { hareketiKaldir(); hareketiKur(); }
+  } else if (mm) ScrollTrigger.refresh();
+  parca?.yenile();
+});
 
 async function baslat() {
-  if (!hareketVar()) return;
-  // Başlık yazı tipi yüklenmeden ölçüm alınırsa imleçler yanlış yere gider
-  await Promise.race([document.fonts?.ready ?? Promise.resolve(), bekle(600)]);
-  if (!hareketVar() || ctx) return;
-  // Yedek CSS gösterimi (2,5 sn) içeriği açmaya başladıysa girişi yeniden oynatma.
-  // Saat yerine görünürlüğe bakılır: sunucu yavaşsa yedek sayaç da geç başlar.
-  const ornek = hero?.querySelector<HTMLElement>('.h-gir');
-  const gec = ornek ? parseFloat(getComputedStyle(ornek).opacity) > 0.05 : true;
+  const hareketsizBasla = () => { hero?.classList.add('hazir'); parcacikSabit(); };
+  if (!hareketVar()) return hareketsizBasla();
+  // Başlık yazı tipi yüklenmeden ölçülürse satırlar ve sabitlemeler kayar
+  await Promise.race([document.fonts?.ready ?? Promise.resolve(), bekle(700)]);
+  if (!hareketVar()) return hareketsizBasla();
+  const acilisVar = html.classList.contains('acilista');
+  // Yedek CSS gösterimi içeriği açmaya başladıysa girişi yeniden oynatma
+  const ornek = hero && tek('.hero-giris', hero);
+  const gec = !acilisVar && ornek ? parseFloat(getComputedStyle(ornek).opacity) > 0.05 : false;
   const asagida = hero ? scrollY > hero.offsetHeight * 0.6 : true;
-  hareketiKur(!gec && !asagida);
+  hareketiKur();
+  if (acilisVar) {
+    await acilisOynat();
+    // Açılış sırasında kaydırma çubuğu gizli olabilir: ölçüleri yenile
+    ScrollTrigger.refresh();
+  }
+  if (!hareketVar()) return;
+  if (hero && !gec && !asagida) girisCtx = gsap.context(() => heroGiris());
+  else hero?.classList.add('hazir');
+  parcacikOynat();
 }
 baslat();

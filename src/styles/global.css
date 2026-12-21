@@ -134,23 +134,38 @@ hr { border: 0; border-top: 1px solid var(--cizgi); margin: 2rem 0; }
 .dar { width: min(100% - 2.5rem, 800px); margin-inline: auto; }
 main:focus { outline: none; }
 
-/* ---------- Sayfa geçişleri (View Transitions) ----------
-   Sayfa bir tuval çerçevesi gibi küçülür; yeni sayfa tıklanan noktadan
-   açılan bir daireyle gelir. Hareketsiz modda betik geçişi atlar. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
-.site-header { view-transition-name: ust-bar; }
-.erisim-yuzen { view-transition-name: erisim-dugme; }
-::view-transition { background: var(--zemin-3); }
-::view-transition-old(root) { animation: vt-eski .55s cubic-bezier(.65, 0, .35, 1) both; transform-origin: var(--vt-x, 50%) var(--vt-y, 40%); }
-::view-transition-new(root) { animation: vt-yeni .8s cubic-bezier(.22, 1, .36, 1) both; }
-::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
-@keyframes vt-eski { to { transform: scale(.94); opacity: .55; border-radius: 28px; } }
-@keyframes vt-yeni {
-  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 40%)); }
-  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 40%)); }
-}
+/* ---------- Sayfa geçiş perdesi ----------
+   Bağlantıya basınca sütunlar aşağıdan yükselip sayfayı kapatır (perde-kapan); yeni sayfa
+   perdenin arkasından açılır (perde-giris). Yalnızca hareket açıkken eklenir; açılış CSS ile
+   oynadığı için betik yüklenmese de perde kalkar. Perde hiçbir zaman tıklamayı engellemez. */
+.perde { position: fixed; inset: 0; z-index: 900; display: flex; pointer-events: none; visibility: hidden; }
+.perde i { flex: 1; height: 100%; margin-right: -1px; background: var(--perde, #0f1130); transform: scaleY(0); }
+.perde i:nth-child(2n) { --perde: #14174a; }
+.perde-yazi { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 1.5rem; color: #fff; font: 800 clamp(1.9rem, 1rem + 4vw, 4.6rem)/1.05 var(--font-baslik); letter-spacing: -.04em; text-align: center; opacity: 0; text-wrap: balance; }
+.perde-yazi span:not(:empty)::after { content: ''; display: block; width: 1.6em; height: .14em; margin: .35em auto 0; border-radius: 9px; background: linear-gradient(90deg, var(--mavi), var(--mor), var(--pembe)); }
+html.perde-kapan .perde, html.perde-giris .perde { visibility: visible; }
+html.perde-kapan .perde i { transform-origin: 50% 100%; animation: perde-kapan .5s cubic-bezier(.76, 0, .24, 1) calc(var(--i) * 30ms) both; }
+html.perde-kapan .perde-yazi { animation: perde-yazi-gir .45s .2s cubic-bezier(.2, .8, .2, 1) both; }
+html.perde-giris .perde i { transform-origin: 50% 0%; animation: perde-acil .72s cubic-bezier(.76, 0, .24, 1) calc(.2s + var(--i) * 45ms) both; }
+html.perde-giris .perde-yazi { animation: perde-yazi-cik .45s .05s cubic-bezier(.5, 0, .75, 0) both; }
+@keyframes perde-kapan { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes perde-acil { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes perde-yazi-gir { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes perde-yazi-cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-36px); } }
+html[data-kontrast='yuksek'] .perde i { --perde: #000; }
+html[data-kontrast='yuksek'] .perde-yazi { color: #ffff00; }
+
+/* ---------- Yumuşak kaydırma ve imleç halkası (betik: scripts/sahne.ts) ---------- */
+html.lenis { scroll-behavior: auto; }
+.imlec-halka { position: fixed; left: 0; top: 0; z-index: 950; width: 0; height: 0; pointer-events: none; }
+.imlec-halka::before { content: ''; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--metin); opacity: 0; transform: scale(.5); transition: opacity .3s, transform .4s var(--egri), background-color .3s, border-color .3s; }
+.imlec-halka.gorunur::before { opacity: .45; transform: scale(1); }
+.imlec-halka.uzerinde::before { opacity: 1; transform: scale(1.55); border-color: var(--mor); background-color: rgb(106 72 255 / .1); }
+.imlec-halka.basili::before { transform: scale(.8); }
+.imlec-halka span { position: absolute; left: 0; top: 0; padding: .55rem .9rem; border-radius: 999px; background: var(--metin); color: #fff; font: 700 .82rem/1 var(--font); white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(.4); transition: opacity .25s, transform .4s var(--egri); }
+.imlec-halka.etiketli span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.imlec-halka.etiketli::before { opacity: 0; }
+html[data-kontrast='yuksek'] .imlec-halka, html.buyuk-imlec .imlec-halka, html.hareketsiz .imlec-halka { display: none; }
 
 /* ---------- Görünür olunca beliren öğeler ---------- */
 html.js:not(.hareketsiz) [data-anim] { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--egri), transform .8s var(--egri); transition-delay: calc(var(--sira, 0) * 90ms); }
@@ -536,7 +551,7 @@ html[data-kontrast='yuksek'] .sayfa-bas::after { display: none; }
 html.js:not(.hareketsiz) .sb-h1 .secim-kutu { animation: sb-secim 2.8s .3s linear both; transform-origin: 0 0; }
 html.js:not(.hareketsiz) .sb-imlec { animation: sb-imlec 2.8s .3s linear both; }
 html.js:not(.hareketsiz) .sb-ikon { animation: sb-ikon .8s .05s var(--egri-yay) both; }
-html.vt-gecis .sb-ikon { animation: none; }
+html.perde-giris .sb-ikon { animation-delay: .7s; }
 /* İmleç başlığın sol üst köşesine gelir, sürükleyerek seçer, sonra çekilir */
 @keyframes sb-imlec {
   0% { opacity: 0; left: -10%; top: -90%; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
