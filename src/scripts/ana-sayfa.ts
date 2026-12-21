@@ -23,6 +23,10 @@ const hepsi = <T extends Element = HTMLElement>(s: string, k: ParentNode = docum
 const bekle = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const aninda = 'instant' as ScrollBehavior;
 type Temizlik = (() => void)[];
+const DONUSUM = ['opacity', 'transform', 'translate', 'rotate', 'scale'];
+/** Sabitlenen bir bölüm geri alınırken ScrollTrigger zaman çizelgesini başa sarıp satır içi değer bırakabiliyor: bunları siler */
+const stilSil = (els: (Element | null | undefined)[], ozellikler = DONUSUM) =>
+  els.forEach((e) => { if (e instanceof HTMLElement || e instanceof SVGElement) ozellikler.forEach((o) => e.style.removeProperty(o)); });
 
 // Yumuşak kaydırma açıkken ScrollTrigger her karede onunla eşitlenir
 let lenisBirak: (() => void) | null = null;
@@ -484,8 +488,13 @@ function engelKur(sabitle: boolean, temizle: Temizlik) {
 
   // Geniş ekran: bölüm sabitlenir, adımlar sırayla değişir; adımlar erişilebilirlik ağacında kalır (yalnızca saydamlık)
   engel.classList.add('pinli');
-  temizle.push(() => engel.classList.remove('pinli'));
   const gosterge = hepsi('.engel-gosterge li', engel);
+  temizle.push(() => {
+    engel.classList.remove('pinli');
+    gosterge.forEach((li) => li.classList.remove('aktif'));
+    adimlar.forEach((a) => stilSil([a, tek('.engel-sahne', a), ...(tek('.engel-metin', a)?.children ?? [])]));
+    stilSil(gosterge.map((li) => tek('b', li)));
+  });
   const L = 1.8;
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
   adimlar.forEach((a, i) => {
@@ -533,8 +542,8 @@ function yatayKur(yatayli: boolean, temizle: Temizlik) {
     return;
   }
   yatay.classList.add('yatayli');
-  temizle.push(() => yatay.classList.remove('yatayli'));
   const bar = tek('.yatay-ilerleme i', yatay);
+  temizle.push(() => { yatay.classList.remove('yatayli'); stilSil([ray, bar]); });
   const mesafe = () => Math.max(0, ray.scrollWidth - document.documentElement.clientWidth);
   const tw = gsap.to(ray, {
     x: () => -mesafe(),
