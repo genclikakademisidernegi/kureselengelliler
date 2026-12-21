@@ -13,7 +13,7 @@ oldUrl: https://girisimciengelli.org.tr/bursa-kapsayici-bir-gelecek-icin-uluslar
 
 **Bursa, Kapsayıcı Bir Gelecek İçin Uluslararası Gençlik Değişimine Ev Sahipliği Yaptı**
 
-**BURSA** – Küresel Girişimci Engelliler Derneği koordinasyonunda ve Türkiye Ulusal Ajansı desteğiyle hayata geçirilen        “**Kapsayıcı Öğrenme ve Etkileşim Yoluyla Sosyal Hareketlilik”** isimliErasmus+ Projesi**(Social Mobility Through Inclusive Learning and Engagement – S.M.I.L.E.)**, 3–9 Şubat 2026 tarihleri arasında Bursa’da başarıyla gerçekleştirildi.
+**BURSA** – Küresel Girişimci Engelliler Derneği koordinasyonunda ve Türkiye Ulusal Ajansı desteğiyle hayata geçirilen        “**Kapsayıcı Öğrenme ve Etkileşim Yoluyla Sosyal Hareketlilik”** isimliErasmus+ Projesi **(Social Mobility Through Inclusive Learning and Engagement – S.M.I.L.E.)**, 3–9 Şubat 2026 tarihleri arasında Bursa’da başarıyla gerçekleştirildi.
 
 Türkiye’nin ev sahipliğinde düzenlenen proje, *Çek Cumhuriyeti, Litvanya, Tunus, Arnavutluk* ve *Azerbaycan*’dan gelen gençleri Bursa’da bir araya getirerek kapsayıcılık, erişilebilirlik, spor, sanat, kültür ve hak savunuculuğu ekseninde güçlü bir uluslararası öğrenme süreci ortaya koydu.
 

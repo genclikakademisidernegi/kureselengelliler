@@ -251,7 +251,7 @@ Yönetim kurulu aşağıdaki hususları yerine getirir.
 
 **Denetim Kurulunun Teşkili, Görev ve Yetkileri**
 
-**Madde 11-**Denetim Kurulu, 3 (üç) asıl ve (üç) yedek üye olarak genel kurulca seçilir.
+**Madde 11-** Denetim Kurulu, 3 (üç) asıl ve (üç) yedek üye olarak genel kurulca seçilir.
 
 Denetim kurulu asıl üyeliğinde istifa veya başka sebeplerden dolayı boşalma olduğu takdirde genel kurulda aldığı oy çokluğu sırasına göre yedek üyelerin göreve çağrılması mecburidir.
 
@@ -283,7 +283,7 @@ Denetim kurulu, gerektiğinde genel kurulun toplantıya çağrılmasını isteye
 
 **Derneğin Defter Tutma Esas ve Usulleri ve Tutulacak Defterler \***
 
-**Madde 13-**Defter tutma esasları;
+**Madde 13-** Defter tutma esasları;
 
 Dernekte, işletme hesabı esasına göre defter tutulur. Ancak, yıllık brüt gelirin Dernekler Yönetmeliğinin 31. Maddesinde belirtilen haddi aşması durumunda takip eden hesap döneminden başlayarak bilanço esasına göre defter tutulur.
 
@@ -327,7 +327,7 @@ Dernekte, tutulması zorunlu olan defterler (Büyük Defter hariç), kullanmaya 
 
 **Derneğin Gelir ve Gider İşlemleri\***
 
-**Madde 14-**Gelir ve gider belgeleri;
+**Madde 14-** Gelir ve gider belgeleri;
 
 Dernek gelirleri, (Dernekler Yönetmeliği EK- 17’de örneği bulunan) “Alındı Belgesi” ile tahsil edilir. Dernek gelirlerinin bankalar aracılığı ile tahsili halinde banka tarafından düzenlenen dekont veya hesap özeti gibi belgeler alındı belgesi yerine geçer.
 
@@ -359,7 +359,7 @@ Defterler hariç olmak üzere, dernek tarafından kullanılan alındı belgeleri
 
 **Bildirim Yükümlülüğü          \***
 
-**Madde 16-**Mülki amirliğe yapılacak bildirimler;
+**Madde 16-** Mülki amirliğe yapılacak bildirimler;
 
 ***Genel Kurul Sonuç Bildirimi***
 
@@ -383,17 +383,17 @@ Dernek tüzüğünde yapılan değişiklikler de tüzük değişikliğinin yapı
 
 **Derneğin İç Denetimi**
 
-**Madde 17-**Dernekte genel kurul, yönetim kurulu veya denetim kurulu tarafından iç denetim yapılabileceği gibi, bağımsız denetim kuruluşlarına da denetim yaptırılabilir. Genel kurul, yönetim kurulu veya bağımsız denetim kuruluşlarınca denetim yapılmış olması, denetim kurulunun yükümlülüğünü ortadan kaldırmaz.
+**Madde 17-** Dernekte genel kurul, yönetim kurulu veya denetim kurulu tarafından iç denetim yapılabileceği gibi, bağımsız denetim kuruluşlarına da denetim yaptırılabilir. Genel kurul, yönetim kurulu veya bağımsız denetim kuruluşlarınca denetim yapılmış olması, denetim kurulunun yükümlülüğünü ortadan kaldırmaz.
 
 Denetim kurulu tarafından en geç yılda bir defa derneğin denetimi gerçekleştirilir. Genel kurul veya yönetim kurulu, gerek görülen hallerde denetim yapabilir veya bağımsız denetim kuruluşlarına denetim yaptırabilir.
 
 **Derneğin Borçlanma Usulleri**
 
-**Madde 18-**Dernek amacını gerçekleştirmek ve faaliyetlerini yürütebilmek için ihtiyaç duyulması halinde yönetim kurulu kararı ile borçlanma yapabilir. Bu borçlanma kredili mal ve hizmet alımı konularında olabileceği gibi nakit olarak ta yapılabilir. Ancak bu borçlanma, derneğin gelir kaynakları ile karşılanamayacak miktarlarda ve derneği ödeme güçlüğüne düşürecek nitelikte yapılamaz.
+**Madde 18-** Dernek amacını gerçekleştirmek ve faaliyetlerini yürütebilmek için ihtiyaç duyulması halinde yönetim kurulu kararı ile borçlanma yapabilir. Bu borçlanma kredili mal ve hizmet alımı konularında olabileceği gibi nakit olarak ta yapılabilir. Ancak bu borçlanma, derneğin gelir kaynakları ile karşılanamayacak miktarlarda ve derneği ödeme güçlüğüne düşürecek nitelikte yapılamaz.
 
 **Derneğin Şubelerinin Kuruluşu**
 
-**Madde 19-**Dernek, gerekli görülen yerlerde genel kurul kararıyla şube açabilir. Bu amaçla dernek yönetim kurulunca yetki verilen en az üç kişilik kurucular kurulu, Dernekler Yönetmeliği’nde belirtilen şube kuruluş bildirimini ve gerekli belgeleri, şube açılacak yerin en büyük mülki amirliğine verir.
+**Madde 19-** Dernek, gerekli görülen yerlerde genel kurul kararıyla şube açabilir. Bu amaçla dernek yönetim kurulunca yetki verilen en az üç kişilik kurucular kurulu, Dernekler Yönetmeliği’nde belirtilen şube kuruluş bildirimini ve gerekli belgeleri, şube açılacak yerin en büyük mülki amirliğine verir.
 
 **Şubelerin Görev ve Yetkileri**
 
@@ -401,7 +401,7 @@ Denetim kurulu tarafından en geç yılda bir defa derneğin denetimi gerçekle�
 
 **Şubelerin Organları ve Şubelere Uygulanacak Hükümler**
 
-**Madde 21-**Şubenin organları, genel kurul, yönetim kurulu ve denetim kurulu’dur.
+**Madde 21-** Şubenin organları, genel kurul, yönetim kurulu ve denetim kurulu’dur.
 
 Genel kurul, şubenin kayıtlı üyelerinden oluşur. Yönetim kurulu, 7 (yedi) asıl ve 7 (yedi) yedek, denetim kurulu ise 3 (üç) asıl ve 3 (üç) yedek üye olarak şube genel kurulunca seçilir.
 
@@ -409,7 +409,7 @@ Bu organların görev ve yetkileri ile bu tüzükte yer alan dernekle ilgili di�
 
 **Şubelerin Genel Kurullarının Toplanma Zamanı ve Genel Merkez Genel Kurulunda Nasıl Temsil Edileceği**
 
-**Madde 22-**Şubeler, genel kurul olağan toplantılarını genel merkez genel kurulu toplantısından en az iki ay önce bitirmek zorundadırlar.
+**Madde 22-** Şubeler, genel kurul olağan toplantılarını genel merkez genel kurulu toplantısından en az iki ay önce bitirmek zorundadırlar.
 
 Şubelerin olağan genel kurulu, 3 yılda bir, Kasım ayı içerisinde, şube yönetim kurulunca belirlenecek gün yer ve saatte toplanır.
 
@@ -423,11 +423,11 @@ Genel merkez genel kuruluna en son şube genel kurulunda seçilen delegeler kat�
 
 **Temsilcilik Açma**
 
-**Madde 23-**Dernek, gerekli gördüğü yerlerde dernek faaliyetlerini yürütmek amacıyla yönetim kurulu kararıyla temsilcilik açabilir. Temsilciliğin adresi, yönetim kurulu kararıyla temsilci olarak görevlendirilen kişi veya kişiler tarafından o yerin mülkî idare amirliğine yazılı olarak bildirilir. Temsilcilik, dernek genel kurulunda temsil edilmez. Şubeler temsilcilik açamazlar.
+**Madde 23-** Dernek, gerekli gördüğü yerlerde dernek faaliyetlerini yürütmek amacıyla yönetim kurulu kararıyla temsilcilik açabilir. Temsilciliğin adresi, yönetim kurulu kararıyla temsilci olarak görevlendirilen kişi veya kişiler tarafından o yerin mülkî idare amirliğine yazılı olarak bildirilir. Temsilcilik, dernek genel kurulunda temsil edilmez. Şubeler temsilcilik açamazlar.
 
 **Tüzüğün Ne Şekilde Değiştirileceği**
 
-**Madde 24-**Tüzük değişikliği genel kurul kararı ile yapılabilir.
+**Madde 24-** Tüzük değişikliği genel kurul kararı ile yapılabilir.
 
 Genel kurulda tüzük değişikliği yapılabilmesi için genel kurula katılma ve oy kullanma hakkı bulunan üyelerin 2/3 çoğunluğu aranır. Çoğunluğun sağlanamaması sebebiyle toplantının ertelenmesi durumunda ikinci toplantıda çoğunluk aranmaz. Ancak, bu toplantıya katılan üye sayısı, yönetim ve denetim kurulları üye tam sayısının iki katından az olamaz.
 

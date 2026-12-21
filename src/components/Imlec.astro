@@ -1,8 +1,0 @@
----
-// Tasarım aracındaki çok oyunculu imleç: renkli ok ve ad etiketi.
-// Süs öğesidir; ad, CSS ile yazılır ki ekran okuyucular ve sesli okuma duymasın.
-interface Props { ad: string; renk?: 'mavi' | 'mor' | 'pembe' | 'yesil' | 'turuncu' | 'sari'; class?: string; style?: string }
-const { ad, renk = 'mavi', class: cls = '', style = '' } = Astro.props;
-const koyuYazi = ['pembe', 'yesil', 'turuncu', 'sari'].includes(renk);
----
-<span class={`imlec ${cls}`.trim()} data-ad={ad} style={`--ik: var(--${renk});${koyuYazi ? ' --ik-metin: #0f1130;' : ''}${style ? ' ' + style : ''}`} aria-hidden="true"><svg viewBox="0 0 22 22" focusable="false"><path d="M2 2 19.6 9.1c.7.3.7 1.2-.1 1.5l-6.6 1.9c-.3.1-.6.4-.7.7l-1.9 6.6c-.3.8-1.2.8-1.5.1Z" /></svg></span>

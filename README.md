@@ -99,3 +99,17 @@ python scripts/1_wp_json_indir.py scrape/raw
 python scripts/2_html_ve_medya_indir.py scrape
 python scripts/3_donustur.py .
 ```
+
+## Üçüncü taraf bileşenler ve lisanslar
+
+Sitenin kendi kodu ve içeriği derneğe aittir. Aşağıdaki açık kaynaklı bileşenler kendi lisanslarıyla kullanılır:
+
+| Bileşen | Ne için | Lisans |
+| --- | --- | --- |
+| [Astro](https://astro.build) | Site üretici | MIT |
+| [GSAP](https://gsap.com) (ScrollTrigger, SplitText, Flip) | Kaydırmaya bağlı animasyonlar | [GSAP Standard License](https://gsap.com/standard-license) (ücretsiz) |
+| [Lenis](https://github.com/darkroomengineering/lenis) | Yumuşak kaydırma | MIT |
+| [Lucide](https://lucide.dev) | Arayüz simgeleri | ISC |
+| [Material Symbols](https://github.com/google/material-design-icons) | Parçacık sahnesindeki simge silüetleri (`src/scripts/akis/ikonlar.ts`) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [Lexend](https://www.lexend.com) ve [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) | Yazı tipleri | SIL Open Font License 1.1 |
+| [Natural Earth](https://www.naturalearthdata.com) (world-atlas paketi üzerinden) | Noktalı dünya küresinin kara maskesi (`src/scripts/akis/kara.ts`) | Kamu malı (world-atlas: ISC) |

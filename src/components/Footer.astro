@@ -47,7 +47,7 @@ const tel = site.contact.phone.replace(/\s/g, '');
       <div>
         <h2>İletişim</h2>
         <ul>
-          <li><address style="font-style:normal;color:var(--metin-2)">{site.contact.address}</address></li>
+          <li><address>{site.contact.address}</address></li>
           <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
           <li><a href={`tel:${tel}`}>{site.contact.phone}</a></li>
           <li><a href={url('/uye-ol/')}>Dernek üyelik formu</a></li>

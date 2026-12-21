@@ -1,7 +1,6 @@
 ---
-// İç sayfa başlığı: nokta ızgaralı tuval, sayfa simgesi ve başlığı seçen bir imleç.
+// İç sayfa başlığı: sayfa konumu, sayfa simgesi ve başlık.
 import Icon from './Icon.astro';
-import Imlec from './Imlec.astro';
 import { url } from '../lib/util';
 import { sayfaIkonu } from '../data/menu';
 interface Props { title: string; aciklama?: string; kirinti?: { title: string; href?: string }[]; ikon?: string; renk?: string }
@@ -21,7 +20,7 @@ const si = sayfaIkonu(yol);
     </nav>
     <div class="sb-baslik">
       <span class={`ikon-kutu sb-ikon renk-${renk ?? si.renk}`} aria-hidden="true"><Icon name={ikon ?? si.ikon} size={28} /></span>
-      <h1><span class="sb-h1">{title}<span class="secim-kutu" data-ad="Başlık" aria-hidden="true"><i></i><i></i><i></i><i></i></span><Imlec ad="Sen" renk="mor" class="sb-imlec" /></span></h1>
+      <h1><span class="sb-h1">{title}</span></h1>
     </div>
     {aciklama && <p>{aciklama}</p>}
     <slot />

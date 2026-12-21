@@ -18,6 +18,7 @@ const oneCikanGorsel = '/uploads/2026/03/WhatsApp-Image-2026-03-28-at-14.52.52.j
     </a>
 
     <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+      <i class="menu-iz" aria-hidden="true"></i>
       <ul>
         {anaMenu.map((o) => (
           'mega' in o ? (
@@ -76,13 +77,39 @@ const oneCikanGorsel = '/uploads/2026/03/WhatsApp-Image-2026-03-28-at-14.52.52.j
   const mega = document.getElementById('mega-kurumsal')!;
   const megaAc = document.querySelector<HTMLButtonElement>('.mega-ac')!;
   const megaLi = megaAc.parentElement!;
-  const masaustu = matchMedia('(min-width: 1300px)');
+  const masaustu = matchMedia('(min-width: 1200px)');
   const fareli = matchMedia('(hover: hover) and (pointer: fine)');
   let zaman: number | undefined;
+
+  // Fareyle gezinirken bağlantıların arkasında kayan iz (yalnız masaüstü ve fare)
+  const menu = document.getElementById('ana-menu')!;
+  const iz = menu.querySelector<HTMLElement>('.menu-iz');
+  const izGoster = (el: HTMLElement) => {
+    if (!iz || !masaustu.matches) return;
+    const n = menu.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const ilk = !iz.classList.contains('acik');
+    if (ilk) iz.style.transition = 'opacity .3s'; // ilk görünüşte kaymadan belirsin
+    iz.style.setProperty('--iz-x', `${r.left - n.left}px`);
+    iz.style.setProperty('--iz-w', `${r.width}px`);
+    iz.classList.add('acik');
+    if (ilk) requestAnimationFrame(() => requestAnimationFrame(() => { iz.style.transition = ''; }));
+  };
+  const izGizle = () => iz?.classList.remove('acik');
+  if (iz) {
+    const izAyar = () => menu.classList.toggle('izli', masaustu.matches && fareli.matches);
+    izAyar(); masaustu.addEventListener('change', izAyar); fareli.addEventListener('change', izAyar);
+    for (const el of menu.querySelectorAll<HTMLElement>(':scope > ul > li > a, :scope > ul > li > .mega-ac')) {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') izGoster(el); });
+    }
+    menu.querySelector('ul')!.addEventListener('pointerleave', () => {
+      if (megaAc.getAttribute('aria-expanded') === 'true' && masaustu.matches) izGoster(megaAc); else izGizle();
+    });
+  }
 
   const megaAyarla = (acik: boolean) => {
     megaAc.setAttribute('aria-expanded', String(acik));
     mega.classList.toggle('acik', acik);
+    if (!acik && !menu.matches(':hover')) izGizle();
   };
   megaAc.addEventListener('click', () => megaAyarla(megaAc.getAttribute('aria-expanded') !== 'true'));
   // Fareyle üzerine gelince aç (yalnız masaüstü)

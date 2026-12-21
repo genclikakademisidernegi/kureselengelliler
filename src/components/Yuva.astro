@@ -1,0 +1,58 @@
+---
+// Parçacık yuvası: ana sayfadaki parçacık sahnesi biçimlerini bu kutulara oturtur (scripts/akis).
+// Sahne çalışmıyorsa (hareket kapalı ya da WebGL yok) aynı simgenin noktalı, durağan hâli görünür.
+// Tümüyle süstür: ekran okuyuculara okunmaz.
+import { IKON } from '../scripts/akis/ikonlar';
+import { karaMi } from '../scripts/akis/kara';
+interface Props { sekil?: string; class?: string; [k: string]: unknown }
+const { sekil = '', class: cls, ...kalan } = Astro.props;
+const yol = sekil !== 'kure' && sekil in IKON ? IKON[sekil as keyof typeof IKON] : null;
+const metin = sekil.startsWith('metin:') ? sekil.slice(6) : null;
+// 12 yıldızlı halka (Avrupa bayrağındaki gibi dik duran yıldızlar)
+const yildiz = (cx: number, cy: number, dis: number, ic: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? ic : dis, a = -Math.PI / 2 + (i * Math.PI) / 5;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+const yildizlar = sekil === 'yildizlar'
+  ? Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return yildiz(480 + 379 * Math.sin(a), -480 - 379 * Math.cos(a), 65, 27); })
+  : null;
+const dolgu = { fill: 'url(#yedek-renk)', mask: 'url(#yedek-maske)' };
+// Durağan dünya: parçacık küresiyle aynı bakış (Avrupa ortada), dik izdüşüm.
+// Nokta maskesinin 24 birimlik ızgarasındaki her göze bakılır; kara gözleri dolu, deniz gözleri soluk çizilir.
+function dunya(enlem0 = 46, boylam0 = 16, R = 446) {
+  const G = 24, f0 = (enlem0 * Math.PI) / 180, derece = 180 / Math.PI;
+  const yollar = { kara: '', deniz: '' };
+  for (let sy = G / 2; sy < 960; sy += G) {
+    let tur: 'kara' | 'deniz' | null = null, bas = 0;
+    for (let sx = G / 2; sx < 960 + G; sx += G) {
+      const x = (sx - 480) / R, y = (480 - sy) / R, p2 = x * x + y * y;
+      let simdi: 'kara' | 'deniz' | null = null;
+      if (sx < 960 && p2 < 1) {
+        const p = Math.sqrt(p2), c = Math.asin(p);
+        const enlem = p ? Math.asin(Math.cos(c) * Math.sin(f0) + (y * Math.sin(c) * Math.cos(f0)) / p) * derece : enlem0;
+        const boylam = boylam0 + Math.atan2(x * Math.sin(c), p * Math.cos(c) * Math.cos(f0) - y * Math.sin(c) * Math.sin(f0)) * derece;
+        simdi = karaMi(enlem, ((boylam + 540) % 360) - 180) ? 'kara' : 'deniz';
+      }
+      if (simdi !== tur) {
+        const sol = sx - G / 2;
+        if (tur) yollar[tur] += `M${bas} ${sy - G / 2 - 960}h${sol - bas}v${G}h${bas - sol}z`;
+        tur = simdi; bas = sol;
+      }
+    }
+  }
+  return yollar;
+}
+const kure = sekil === 'kure' ? dunya() : null;
+---
+<div class:list={['yuva', cls]} aria-hidden="true" {...kalan}>
+  {(yol || metin || yildizlar || kure) && (
+    <svg class="yuva-yedek" viewBox="0 -960 960 960" focusable="false">
+      {yol && <path d={yol} {...dolgu} />}
+      {metin && <text x="480" y="-290" text-anchor="middle" font-size="560" {...dolgu}>{metin}</text>}
+      {yildizlar && <g {...dolgu}>{yildizlar.map((p) => <polygon points={p} />)}</g>}
+      {kure && <><path class="yedek-deniz" d={kure.deniz} {...dolgu} /><path d={kure.kara} {...dolgu} /></>}
+    </svg>
+  )}
+  <slot />
+</div>

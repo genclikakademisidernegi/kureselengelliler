@@ -69,7 +69,7 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
   <body>
     <!-- Sayfa geçiş perdesi (süs; yalnızca geçiş sırasında görünür) -->
     <div class="perde" data-perde aria-hidden="true">
-      <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i>
+      <i></i><i></i>
       <p class="perde-yazi"><span data-perde-yazi></span></p>
     </div>
     <script is:inline>
@@ -431,6 +431,10 @@ const gorsel = new URL(url(image || '/logo.png'), Astro.site);
       if (gozlemci && !html.classList.contains('hareketsiz')) document.querySelectorAll<HTMLElement>('[data-say]').forEach((el) => { el.textContent = '0'; });
       document.querySelectorAll<HTMLElement>('[data-anim], [data-say-grup]').forEach((el) => {
         if (gozlemci) gozlemci.observe(el); else el.classList.add('gorundu');
+      });
+      // Klavyeyle odaklanılan şey görünmez kalmasın: henüz belirmemiş bir bloğun içine odak girerse blok hemen görünür
+      document.addEventListener('focusin', (e) => {
+        (e.target as HTMLElement).closest?.('[data-anim]:not(.gorundu)')?.classList.add('gorundu');
       });
 
       /* ---------------- Üst bar: gölge ve sayfa ilerleme çizgisi ---------------- */
